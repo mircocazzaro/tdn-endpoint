@@ -1,0 +1,54 @@
+# Ambiente degli esperimenti HDN (Fase 2 in poi): un Central e tre endpoint su una rete Docker privata.
+#
+# NON e' il compose di produzione di Central (quello apre un tunnel ssh e pubblica porte): questo ha un nome di progetto
+# proprio (hdnexp), non pubblica nulla all'esterno e puo' essere distrutto e ricreato senza toccare altri container.
+#
+# Posizione attesa sul server:   ~/hdn-exp/tdn-endpoint/experiments/phase2/compose.yml
+#                                ~/hdn-exp/central-tdn            (branch hdn-v1-central)
+#
+#   cp .env.example .env        # e imposta HDN_MANAGER_PASSWORD
+#   docker compose build
+#   docker compose up -d
+name: hdnexp
+
+x-endpoint: &endpoint
+  build: ../..                       # radice del repo tdn-endpoint
+  image: hdnexp-endpoint
+  restart: "no"
+  networks: [hdn]
+  cpus: ${ENDPOINT_CPUS:-4}
+  mem_limit: ${ENDPOINT_MEM:-8g}
+  # Nessuna porta pubblicata: Ontop (8080) e il servizio di query (8084) non devono essere raggiungibili da fuori
+  # (README dell'endpoint, "network isolation is mandatory"). Si raggiungono dagli altri container.
+
+services:
+  central:
+    build: ../../../central-tdn
+    image: hdnexp-central
+    restart: "no"
+    networks: [hdn]
+    cpus: ${CENTRAL_CPUS:-4}
+    mem_limit: ${CENTRAL_MEM:-8g}
+    environment:
+      HDN_MANAGER_PASSWORD: ${HDN_MANAGER_PASSWORD:?imposta HDN_MANAGER_PASSWORD in .env}
+    volumes:
+      - central-state:/app/state
+    ports:
+      - "127.0.0.1:${CENTRAL_PORT:-18070}:8000"     # solo loopback: si raggiunge con un tunnel ssh
+
+  ep-a:
+    <<: *endpoint
+    hostname: ep-a
+  ep-b:
+    <<: *endpoint
+    hostname: ep-b
+  ep-c:
+    <<: *endpoint
+    hostname: ep-c
+
+networks:
+  hdn:
+    name: hdnexp_net
+
+volumes:
+  central-state:
