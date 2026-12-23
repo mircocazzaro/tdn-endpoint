@@ -1,0 +1,39 @@
+@prefix : <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:Wellbore a owl:Class .
+:ExplorationWellbore a owl:Class .
+:DevelopmentWellbore a owl:Class .
+:ShallowWellbore a owl:Class .
+:Company a owl:Class .
+:Field a owl:Class .
+:drillingOperatorCompany a owl:ObjectProperty .
+:explorationWellboreForField a owl:ObjectProperty .
+:developmentWellboreForField a owl:ObjectProperty .
+:wellborePurpose a owl:DatatypeProperty .
+:wellboreDrillingDays a owl:DatatypeProperty .
+:wellborePlannedContent a owl:DatatypeProperty .
+:shortName a owl:DatatypeProperty .
+:DevelopmentWellbore rdfs:subClassOf :Wellbore .
+:ExplorationWellbore rdfs:subClassOf :Wellbore .
+:ShallowWellbore rdfs:subClassOf :Wellbore .
+:Company rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :shortName ; owl:someValuesFrom rdfs:Literal ] .
+:DevelopmentWellbore rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :developmentWellboreForField ; owl:someValuesFrom owl:Thing ] .
+:DevelopmentWellbore rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :drillingOperatorCompany ; owl:someValuesFrom owl:Thing ] .
+:ExplorationWellbore rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :drillingOperatorCompany ; owl:someValuesFrom owl:Thing ] .
+:ExplorationWellbore rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :explorationWellboreForField ; owl:someValuesFrom owl:Thing ] .
+:ExplorationWellbore rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :wellboreDrillingDays ; owl:someValuesFrom rdfs:Literal ] .
+:ExplorationWellbore rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :wellborePurpose ; owl:someValuesFrom rdfs:Literal ] .
+:drillingOperatorCompany rdfs:range :Company .
+:wellborePlannedContent rdfs:domain :DevelopmentWellbore .
+:explorationWellboreForField rdfs:domain :ExplorationWellbore .
+:explorationWellboreForField rdfs:range :Field .
+:developmentWellboreForField rdfs:domain :DevelopmentWellbore .
+:developmentWellboreForField rdfs:range :Field .
+:wellboreDrillingDays rdfs:domain :ExplorationWellbore .
+:wellborePurpose rdfs:domain :ExplorationWellbore .
+:shortName rdfs:domain :Company .
+:DevelopmentWellbore owl:disjointWith :ExplorationWellbore .
+:DevelopmentWellbore owl:disjointWith :ShallowWellbore .
+:ExplorationWellbore owl:disjointWith :ShallowWellbore .

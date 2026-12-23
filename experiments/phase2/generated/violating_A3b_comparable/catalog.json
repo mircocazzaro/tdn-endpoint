@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "prologue": "",
+ "templates": [
+  {
+   "key": "V_A3b_comparable",
+   "level": 1,
+   "description": "The decisive query on a federation that breaks A3(b) (A3b_comparable)",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?c WHERE {\n  ?w1 a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w2 a <http://sws.ifi.uio.no/vocab/npd-v2#DevelopmentWellbore> .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n}"
+  }
+ ]
+}

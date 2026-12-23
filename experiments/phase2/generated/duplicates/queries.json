@@ -1,0 +1,24 @@
+[
+ {
+  "id": "D01_duplicate_source_rows",
+  "title": "Rows repeated in a site's table are one fact in the virtual graph: COUNT(*) counts solutions, not rows",
+  "category": "duplicates",
+  "phase1_ontology": false,
+  "query": {
+   "head": [],
+   "bodies": [
+    "ExplorationWellbore(?w), wellboreDrillingDays(?w,?d)"
+   ],
+   "agg": {
+    "fn": "COUNT",
+    "arg": "*",
+    "as": "?n"
+   }
+  },
+  "sparql": "SELECT (COUNT(*) AS ?n) WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n}",
+  "expect": {
+   "class": "exact",
+   "plan_equals_global": true
+  }
+ }
+]

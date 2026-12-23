@@ -44,3 +44,23 @@ Il risultato di ogni query viene confrontato con l'oracolo indipendente della Fa
 (risultato, tempi, tuple scambiate per endpoint).
 
 Quando un passo fallisce lo script si ferma: incolla le ultime righe dell'errore.
+
+## Passo 3: tutte le federazioni
+
+Oltre a *decisive* (3 query) e *base* (34 query), `site_files.py` genera:
+
+| Federazione | Contenuto | Cosa mostra |
+|---|---|---|
+| `duplicates` | la base con righe ripetute nelle tabelle di un sito | il conteggio conta soluzioni, non righe |
+| `vertical` | un sito ha le operazioni dei pozzi, l'altro la geologia (5 query) | il join passa dallo stesso pozzo, senza profilo locale |
+| `violating_A3a`, `_A3b_comparable`, `_A3b_leak`, `_A3c`, `_A4` | la base con **un'ipotesi violata** | **controllo negativo**: l'endpoint reale non ha il classificatore e non controlla A1–A4, quindi risponde comunque |
+
+Nei controlli negativi il risultato conta come informazione: `oracle_violated` elenca le ipotesi che un classificatore avrebbe
+rilevato, mentre il sistema reale non rifiuta nulla. Per la verticale i siti si chiamano O e G: `smoke.sh vertical O=ep-a G=ep-b`.
+
+Tutte le federazioni in sequenza:
+
+```bash
+cd ~/hdn-exp/tdn-endpoint && git pull
+cd experiments/phase2 && ./run_all.sh
+```

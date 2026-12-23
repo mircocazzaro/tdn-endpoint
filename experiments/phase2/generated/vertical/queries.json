@@ -1,0 +1,103 @@
+[
+ {
+  "id": "W01_vertical_join",
+  "title": "WILDCAT wellbores of company 5: the operator is at O, the purpose at G",
+  "category": "vertical",
+  "phase1_ontology": true,
+  "query": {
+   "head": [
+    "?w"
+   ],
+   "bodies": [
+    "ExplorationWellbore(?w), drillingOperatorCompany(?w,npd:company/5), wellborePurpose(?w,WILDCAT)"
+   ]
+  },
+  "sparql": "SELECT DISTINCT ?w WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> <urn:npd:npd:company/5> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose> \"WILDCAT\" .\n}",
+  "expect": {
+   "class": "decomposed",
+   "local_equals_global": false,
+   "plan_equals_global": true
+  }
+ },
+ {
+  "id": "W02_vertical_per_company",
+  "title": "Purposes of the wellbores of each company",
+  "category": "vertical",
+  "phase1_ontology": true,
+  "query": {
+   "head": [
+    "?c",
+    "?p"
+   ],
+   "bodies": [
+    "ExplorationWellbore(?w), drillingOperatorCompany(?w,?c), wellborePurpose(?w,?p)"
+   ]
+  },
+  "sparql": "SELECT DISTINCT ?c ?p WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose> ?p .\n}",
+  "expect": {
+   "class": "decomposed",
+   "local_equals_global": false,
+   "plan_equals_global": true
+  }
+ },
+ {
+  "id": "W03_vertical_aggregate",
+  "title": "Mean drilling days of the wellbores of company 5",
+  "category": "vertical",
+  "phase1_ontology": false,
+  "query": {
+   "head": [],
+   "bodies": [
+    "ExplorationWellbore(?w), drillingOperatorCompany(?w,npd:company/5), wellboreDrillingDays(?w,?d)"
+   ],
+   "agg": {
+    "fn": "AVG",
+    "arg": "?d",
+    "as": "?avg"
+   }
+  },
+  "sparql": "SELECT (AVG(?d) AS ?avg) WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> <urn:npd:npd:company/5> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n}",
+  "expect": {
+   "plan_equals_global": true
+  }
+ },
+ {
+  "id": "W04_vertical_single_group",
+  "title": "Operators of exploration wellbores: one group, one site",
+  "category": "vertical",
+  "phase1_ontology": false,
+  "query": {
+   "head": [
+    "?c"
+   ],
+   "bodies": [
+    "ExplorationWellbore(?w), drillingOperatorCompany(?w,?c)"
+   ]
+  },
+  "sparql": "SELECT DISTINCT ?c WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n}",
+  "expect": {
+   "class": "exact",
+   "local_equals_global": true,
+   "plan_equals_global": true
+  }
+ },
+ {
+  "id": "W05_vertical_ontology_crosses_groups",
+  "title": "The same query with the ontology: wellboreDrillingDays implies ExplorationWellbore, a disjunct that crosses the groups, so the query is no longer exact",
+  "category": "vertical",
+  "phase1_ontology": true,
+  "query": {
+   "head": [
+    "?c"
+   ],
+   "bodies": [
+    "ExplorationWellbore(?w), drillingOperatorCompany(?w,?c)"
+   ]
+  },
+  "sparql": "SELECT DISTINCT ?c WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n}",
+  "expect": {
+   "class": "decomposed",
+   "plan_equals_global": true
+  }
+ }
+]

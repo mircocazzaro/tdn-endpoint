@@ -1,0 +1,50 @@
+{
+ "version": 1,
+ "reference_predicates": [
+  "http://sws.ifi.uio.no/vocab/npd-v2#shortName"
+ ],
+ "local_positions": [
+  {
+   "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+   "index": 1
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany",
+   "index": 1
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#explorationWellboreForField",
+   "index": 1
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#developmentWellboreForField",
+   "index": 1
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose",
+   "index": 1
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays",
+   "index": 1
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#wellborePlannedContent",
+   "index": 1
+  }
+ ],
+ "site_prefixes": [
+  {
+   "site": 1,
+   "prefix": "urn:npd:A:"
+  },
+  {
+   "site": 2,
+   "prefix": "urn:npd:B:"
+  },
+  {
+   "site": 3,
+   "prefix": "urn:npd:A:C:"
+  }
+ ]
+}

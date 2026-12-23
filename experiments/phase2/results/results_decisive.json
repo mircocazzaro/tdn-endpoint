@@ -1,0 +1,242 @@
+[
+ {
+  "id": "J01_decisive",
+  "title": "Decisive: companies with an exploration AND a development wellbore; company 9 has one at A and one at B",
+  "category": "cross-site join",
+  "oracle_global": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ],
+   [
+    "npd:company/9"
+   ]
+  ],
+  "oracle_local": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ]
+  ],
+  "hdn_v1": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ],
+   [
+    "npd:company/9"
+   ]
+  ],
+  "equal_to_global": true,
+  "local_equals_global": false,
+  "runs": [
+   {
+    "wall_ms": 364,
+    "timings": {
+     "dispatch_ms": 318,
+     "merge_ms": 0,
+     "total_ms": 355,
+     "algebra_ms": 0.5,
+     "expanded_rows": 4
+    },
+    "error": "",
+    "endpoints": [
+     {
+      "name": "A",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 309,
+      "tuples": 4,
+      "memberships": 5
+     },
+     {
+      "name": "B",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 295,
+      "tuples": 2,
+      "memberships": 3
+     }
+    ],
+    "used": [
+     "A",
+     "B"
+    ],
+    "rows": [
+     [
+      "npd:company/5"
+     ],
+     [
+      "npd:company/6"
+     ],
+     [
+      "npd:company/9"
+     ]
+    ],
+    "components": [
+     "b0.c0",
+     "b0.c1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "U02_union_with_cross_site_disjunct",
+  "title": "A local disjunct and a disjunct that needs two sites",
+  "category": "union",
+  "oracle_global": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ],
+   [
+    "npd:company/9"
+   ]
+  ],
+  "oracle_local": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ]
+  ],
+  "hdn_v1": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ],
+   [
+    "npd:company/9"
+   ]
+  ],
+  "equal_to_global": true,
+  "local_equals_global": false,
+  "runs": [
+   {
+    "wall_ms": 241,
+    "timings": {
+     "dispatch_ms": 148,
+     "merge_ms": 0,
+     "total_ms": 223,
+     "algebra_ms": 0.3,
+     "expanded_rows": 6
+    },
+    "error": "",
+    "endpoints": [
+     {
+      "name": "A",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 142,
+      "tuples": 4,
+      "memberships": 6
+     },
+     {
+      "name": "B",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 144,
+      "tuples": 2,
+      "memberships": 4
+     }
+    ],
+    "used": [
+     "A",
+     "B"
+    ],
+    "rows": [
+     [
+      "npd:company/5"
+     ],
+     [
+      "npd:company/6"
+     ],
+     [
+      "npd:company/9"
+     ]
+    ],
+    "components": [
+     "b0.c0",
+     "b1.c0",
+     "b1.c1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F03_filter_across_components_decisive",
+  "title": "The cross-component filter where the two wells are at different sites (company 6: 30 days at B, 80 at A)",
+  "category": "filter",
+  "oracle_global": [
+   [
+    "B:wellbore/b1",
+    "A:wellbore/a4"
+   ]
+  ],
+  "oracle_local": [],
+  "hdn_v1": [
+   [
+    "B:wellbore/b1",
+    "A:wellbore/a4"
+   ]
+  ],
+  "equal_to_global": true,
+  "local_equals_global": false,
+  "runs": [
+   {
+    "wall_ms": 228,
+    "timings": {
+     "dispatch_ms": 153,
+     "merge_ms": 0,
+     "total_ms": 213,
+     "algebra_ms": 0.6,
+     "expanded_rows": 6
+    },
+    "error": "",
+    "endpoints": [
+     {
+      "name": "A",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 152,
+      "tuples": 3,
+      "memberships": 6
+     },
+     {
+      "name": "B",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 149,
+      "tuples": 1,
+      "memberships": 2
+     }
+    ],
+    "used": [
+     "A",
+     "B"
+    ],
+    "rows": [
+     [
+      "B:wellbore/b1",
+      "A:wellbore/a4"
+     ]
+    ],
+    "components": [
+     "b0.c0",
+     "b0.c1"
+    ]
+   }
+  ]
+ }
+]

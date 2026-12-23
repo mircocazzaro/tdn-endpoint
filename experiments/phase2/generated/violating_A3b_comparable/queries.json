@@ -1,0 +1,23 @@
+[
+ {
+  "id": "V_A3b_comparable",
+  "title": "The decisive query on a federation that breaks A3(b) (A3b_comparable)",
+  "category": "assumption violated",
+  "phase1_ontology": true,
+  "query": {
+   "head": [
+    "?c"
+   ],
+   "bodies": [
+    "ExplorationWellbore(?w1), drillingOperatorCompany(?w1,?c), DevelopmentWellbore(?w2), drillingOperatorCompany(?w2,?c)"
+   ]
+  },
+  "sparql": "SELECT DISTINCT ?c WHERE {\n  ?w1 a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w2 a <http://sws.ifi.uio.no/vocab/npd-v2#DevelopmentWellbore> .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n}",
+  "expect": {
+   "class": "rejected",
+   "violated": [
+    "A3(b)"
+   ]
+  }
+ }
+]

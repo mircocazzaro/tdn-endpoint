@@ -1,0 +1,52 @@
+[PrefixDeclaration]
+:		http://sws.ifi.uio.no/vocab/npd-v2#
+owl:		http://www.w3.org/2002/07/owl#
+rdf:		http://www.w3.org/1999/02/22-rdf-syntax-ns#
+rdfs:		http://www.w3.org/2000/01/rdf-schema#
+xsd:		http://www.w3.org/2001/XMLSchema#
+
+[MappingDeclaration] @collection [[
+mappingId	m0_ExplorationWellbore
+target		<urn:npd:A:C:wellbore/{id}> a :ExplorationWellbore .
+source		SELECT * FROM wellbore_exploration
+
+mappingId	m1_wellborePurpose
+target		<urn:npd:A:C:wellbore/{id}> :wellborePurpose "{wlbPurpose}"^^xsd:string .
+source		SELECT * FROM wellbore_exploration
+
+mappingId	m2_wellboreDrillingDays
+target		<urn:npd:A:C:wellbore/{id}> :wellboreDrillingDays "{wlbDrillingDays}"^^xsd:integer .
+source		SELECT * FROM wellbore_exploration
+
+mappingId	m3_drillingOperatorCompany
+target		<urn:npd:A:C:wellbore/{id}> :drillingOperatorCompany <urn:npd:npd:company/{wlbOperator}> .
+source		SELECT * FROM wellbore_exploration
+
+mappingId	m4_explorationWellboreForField
+target		<urn:npd:A:C:wellbore/{id}> :explorationWellboreForField <urn:npd:npd:field/{wlbField}> .
+source		SELECT * FROM wellbore_exploration
+
+mappingId	m5_DevelopmentWellbore
+target		<urn:npd:A:C:wellbore/{id}> a :DevelopmentWellbore .
+source		SELECT * FROM wellbore_development
+
+mappingId	m6_drillingOperatorCompany
+target		<urn:npd:A:C:wellbore/{id}> :drillingOperatorCompany <urn:npd:npd:company/{wlbOperator}> .
+source		SELECT * FROM wellbore_development
+
+mappingId	m7_developmentWellboreForField
+target		<urn:npd:A:C:wellbore/{id}> :developmentWellboreForField <urn:npd:npd:field/{wlbField}> .
+source		SELECT * FROM wellbore_development
+
+mappingId	m8_wellborePlannedContent
+target		<urn:npd:A:C:wellbore/{id}> :wellborePlannedContent "{wlbPlannedContent}"^^xsd:string .
+source		SELECT * FROM wellbore_development
+
+mappingId	m9_Company
+target		<urn:npd:npd:company/{id}> a :Company .
+source		SELECT * FROM company
+
+mappingId	m10_shortName
+target		<urn:npd:npd:company/{id}> :shortName "{cmpShortName}"^^xsd:string .
+source		SELECT * FROM company
+]]

@@ -1,0 +1,555 @@
+{
+ "kind": "V",
+ "name": "NPD vertical federation",
+ "sites": [
+  "O",
+  "G"
+ ],
+ "siteInfo": {
+  "O": {
+   "name": "Operations site O",
+   "prefix": "",
+   "engine": "PostgreSQL",
+   "tables": {
+    "wellbore_operations": {
+     "cols": [
+      "id",
+      "wlbOperator",
+      "wlbField"
+     ],
+     "rows": [
+      [
+       "v1",
+       5,
+       11
+      ],
+      [
+       "v2",
+       6,
+       11
+      ],
+      [
+       "v3",
+       5,
+       12
+      ],
+      [
+       "v4",
+       7,
+       13
+      ]
+     ]
+    },
+    "company": {
+     "cols": [
+      "id",
+      "cmpShortName"
+     ],
+     "rows": [
+      [
+       5,
+       "EQN"
+      ],
+      [
+       6,
+       "AKERBP"
+      ],
+      [
+       7,
+       "VAR"
+      ],
+      [
+       8,
+       "LUNDIN"
+      ],
+      [
+       9,
+       "DNO"
+      ]
+     ]
+    }
+   },
+   "mappings": [
+    {
+     "pred": "ExplorationWellbore",
+     "table": "wellbore_operations",
+     "args": [
+      {
+       "tpl": "npd:wellbore/{id}"
+      }
+     ]
+    },
+    {
+     "pred": "drillingOperatorCompany",
+     "table": "wellbore_operations",
+     "args": [
+      {
+       "tpl": "npd:wellbore/{id}"
+      },
+      {
+       "tpl": "npd:company/{wlbOperator}"
+      }
+     ]
+    },
+    {
+     "pred": "explorationWellboreForField",
+     "table": "wellbore_operations",
+     "args": [
+      {
+       "tpl": "npd:wellbore/{id}"
+      },
+      {
+       "tpl": "npd:field/{wlbField}"
+      }
+     ]
+    },
+    {
+     "pred": "Company",
+     "table": "company",
+     "args": [
+      {
+       "tpl": "npd:company/{id}"
+      }
+     ]
+    },
+    {
+     "pred": "shortName",
+     "table": "company",
+     "args": [
+      {
+       "tpl": "npd:company/{id}"
+      },
+      {
+       "col": "cmpShortName"
+      }
+     ]
+    }
+   ]
+  },
+  "G": {
+   "name": "Geology site G",
+   "prefix": "",
+   "engine": "DuckDB",
+   "tables": {
+    "wellbore_geology": {
+     "cols": [
+      "id",
+      "wlbPurpose",
+      "wlbDrillingDays"
+     ],
+     "rows": [
+      [
+       "v1",
+       "WILDCAT",
+       40
+      ],
+      [
+       "v2",
+       "APPRAISAL",
+       30
+      ],
+      [
+       "v3",
+       "WILDCAT",
+       60
+      ],
+      [
+       "v4",
+       "WILDCAT",
+       80
+      ]
+     ]
+    },
+    "company": {
+     "cols": [
+      "id",
+      "cmpShortName"
+     ],
+     "rows": [
+      [
+       5,
+       "EQN"
+      ],
+      [
+       6,
+       "AKERBP"
+      ],
+      [
+       7,
+       "VAR"
+      ],
+      [
+       8,
+       "LUNDIN"
+      ],
+      [
+       9,
+       "DNO"
+      ]
+     ]
+    }
+   },
+   "mappings": [
+    {
+     "pred": "wellborePurpose",
+     "table": "wellbore_geology",
+     "args": [
+      {
+       "tpl": "npd:wellbore/{id}"
+      },
+      {
+       "col": "wlbPurpose"
+      }
+     ]
+    },
+    {
+     "pred": "wellboreDrillingDays",
+     "table": "wellbore_geology",
+     "args": [
+      {
+       "tpl": "npd:wellbore/{id}"
+      },
+      {
+       "col": "wlbDrillingDays"
+      }
+     ]
+    },
+    {
+     "pred": "Company",
+     "table": "company",
+     "args": [
+      {
+       "tpl": "npd:company/{id}"
+      }
+     ]
+    },
+    {
+     "pred": "shortName",
+     "table": "company",
+     "args": [
+      {
+       "tpl": "npd:company/{id}"
+      },
+      {
+       "col": "cmpShortName"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "groups": {
+  "operations": {
+   "host": "O",
+   "preds": [
+    "ExplorationWellbore",
+    "drillingOperatorCompany",
+    "explorationWellboreForField"
+   ]
+  },
+  "geology": {
+   "host": "G",
+   "preds": [
+    "wellborePurpose",
+    "wellboreDrillingDays"
+   ]
+  }
+ },
+ "localPositions": [],
+ "refPreds": [
+  "Company",
+  "shortName"
+ ],
+ "signature": {
+  "Wellbore": [
+   "iri"
+  ],
+  "ExplorationWellbore": [
+   "iri"
+  ],
+  "DevelopmentWellbore": [
+   "iri"
+  ],
+  "ShallowWellbore": [
+   "iri"
+  ],
+  "Company": [
+   "iri"
+  ],
+  "Field": [
+   "iri"
+  ],
+  "drillingOperatorCompany": [
+   "iri",
+   "iri"
+  ],
+  "explorationWellboreForField": [
+   "iri",
+   "iri"
+  ],
+  "developmentWellboreForField": [
+   "iri",
+   "iri"
+  ],
+  "wellborePurpose": [
+   "iri",
+   "lit"
+  ],
+  "wellboreDrillingDays": [
+   "iri",
+   "lit"
+  ],
+  "wellborePlannedContent": [
+   "iri",
+   "lit"
+  ],
+  "shortName": [
+   "iri",
+   "lit"
+  ]
+ },
+ "ontology": [
+  {
+   "lhs": {
+    "k": "A",
+    "n": "DevelopmentWellbore"
+   },
+   "rhs": {
+    "k": "A",
+    "n": "Wellbore"
+   },
+   "note": "subclass"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "ExplorationWellbore"
+   },
+   "rhs": {
+    "k": "A",
+    "n": "Wellbore"
+   },
+   "note": "subclass"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "ShallowWellbore"
+   },
+   "rhs": {
+    "k": "A",
+    "n": "Wellbore"
+   },
+   "note": "subclass"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "Company"
+   },
+   "rhs": {
+    "k": "E",
+    "r": "shortName",
+    "inv": false
+   },
+   "note": "existential restriction"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "DevelopmentWellbore"
+   },
+   "rhs": {
+    "k": "E",
+    "r": "developmentWellboreForField",
+    "inv": false
+   },
+   "note": "existential restriction"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "DevelopmentWellbore"
+   },
+   "rhs": {
+    "k": "E",
+    "r": "drillingOperatorCompany",
+    "inv": false
+   },
+   "note": "existential restriction"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "ExplorationWellbore"
+   },
+   "rhs": {
+    "k": "E",
+    "r": "drillingOperatorCompany",
+    "inv": false
+   },
+   "note": "existential restriction"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "ExplorationWellbore"
+   },
+   "rhs": {
+    "k": "E",
+    "r": "explorationWellboreForField",
+    "inv": false
+   },
+   "note": "existential restriction"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "ExplorationWellbore"
+   },
+   "rhs": {
+    "k": "E",
+    "r": "wellboreDrillingDays",
+    "inv": false
+   },
+   "note": "existential restriction"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "ExplorationWellbore"
+   },
+   "rhs": {
+    "k": "E",
+    "r": "wellborePurpose",
+    "inv": false
+   },
+   "note": "existential restriction"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "drillingOperatorCompany",
+    "inv": true
+   },
+   "rhs": {
+    "k": "A",
+    "n": "Company"
+   },
+   "note": "range"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "wellborePlannedContent",
+    "inv": false
+   },
+   "rhs": {
+    "k": "A",
+    "n": "DevelopmentWellbore"
+   },
+   "note": "domain"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "explorationWellboreForField",
+    "inv": false
+   },
+   "rhs": {
+    "k": "A",
+    "n": "ExplorationWellbore"
+   },
+   "note": "domain"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "explorationWellboreForField",
+    "inv": true
+   },
+   "rhs": {
+    "k": "A",
+    "n": "Field"
+   },
+   "note": "range"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "developmentWellboreForField",
+    "inv": false
+   },
+   "rhs": {
+    "k": "A",
+    "n": "DevelopmentWellbore"
+   },
+   "note": "domain"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "developmentWellboreForField",
+    "inv": true
+   },
+   "rhs": {
+    "k": "A",
+    "n": "Field"
+   },
+   "note": "range"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "wellboreDrillingDays",
+    "inv": false
+   },
+   "rhs": {
+    "k": "A",
+    "n": "ExplorationWellbore"
+   },
+   "note": "domain"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "wellborePurpose",
+    "inv": false
+   },
+   "rhs": {
+    "k": "A",
+    "n": "ExplorationWellbore"
+   },
+   "note": "domain"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "shortName",
+    "inv": false
+   },
+   "rhs": {
+    "k": "A",
+    "n": "Company"
+   },
+   "note": "domain"
+  }
+ ],
+ "negative": [
+  {
+   "a": "DevelopmentWellbore",
+   "b": "ExplorationWellbore",
+   "note": "disjointWith"
+  },
+  {
+   "a": "DevelopmentWellbore",
+   "b": "ShallowWellbore",
+   "note": "disjointWith"
+  },
+  {
+   "a": "ExplorationWellbore",
+   "b": "ShallowWellbore",
+   "note": "disjointWith"
+  }
+ ]
+}

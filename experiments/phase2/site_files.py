@@ -13,6 +13,7 @@ For each federation ("decisive", "base") it writes to generated/<name>/:
 
     python experiments/phase2/site_files.py
 """
+import copy
 import json
 import re
 import shutil
@@ -27,7 +28,15 @@ from lib import cases as suite, npd, oracle   # noqa: E402
 OUT = HERE / "generated"
 NPDV = "http://sws.ifi.uio.no/vocab/npd-v2#"
 RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
-SLUGS = {"NPD decisive example (2 sites)": "decisive", "NPD base federation (3 sites)": "base"}
+SLUGS = {"NPD decisive example (2 sites)": "decisive", "NPD base federation (3 sites)": "base",
+         "NPD base federation with duplicated source rows": "duplicates",
+         "NPD vertical federation": "vertical",
+         # negative controls: the federation breaks an assumption the real endpoint never checks
+         "NPD base federation, violating A3a": "violating_A3a",
+         "NPD base federation, violating A3b_comparable": "violating_A3b_comparable",
+         "NPD base federation, violating A3b_leak": "violating_A3b_leak",
+         "NPD base federation, violating A3c": "violating_A3c",
+         "NPD base federation, violating A4": "violating_A4"}
 PLACEHOLDER = re.compile(r"\{[A-Za-z_][A-Za-z0-9_]*\}")
 
 
@@ -36,9 +45,8 @@ def eligible(case):
 
     Left out: MEDIAN (not SPARQL); queries with a Company or Field class atom (the endpoint's profile is per
     predicate, and a class atom is an rdf:type atom: it cannot say that companies are shared while wellbores are
-    local); the federations that break assumptions, the vertical one and the regression cases (they test the
-    prototype)."""
-    if case["federation"]["name"] not in SLUGS or case["category"] in ("assumption violated", "vertical", "regression"):
+    local); the regression cases (they test the prototype)."""
+    if case["federation"]["name"] not in SLUGS or case["category"] == "regression":
         return False
     q = case["query"]
     if (q.get("agg") or {}).get("fn") == "MEDIAN":
@@ -137,6 +145,9 @@ def catalog(selected):
 
 
 def profile(fed):
+    if fed["kind"] == "V":
+        # a vertical federation has no local positions: every wellbore IRI is the same pseudonym at both sites
+        return {"version": 1, "reference_predicates": [NPDV + "shortName"], "local_positions": [], "site_prefixes": []}
     local = []
     for pos in fed["localPositions"]:
         name, idx = pos.split("/")
@@ -178,6 +189,9 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for name, slug in SLUGS.items():
         selected = [c for c in all_cases if c["federation"]["name"] == name]
-        fed = next(c["federation"] for c in selected if c["federation"]["ontology"])   # the variant with the axioms
+        fed = next((c["federation"] for c in selected if c["federation"]["ontology"]), None)   # the variant with the axioms
+        if fed is None:        # Phase 1 ran these without the ontology; the endpoints always have it
+            fed = copy.deepcopy(selected[0]["federation"])
+            fed["ontology"], fed["negative"] = npd.ontology()
         d = write_federation(slug, fed, selected)
         print(f"{slug}: {len(selected)} queries, {len(fed['sites'])} sites -> {d.relative_to(HERE)}")

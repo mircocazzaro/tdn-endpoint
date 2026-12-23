@@ -1,0 +1,8 @@
+{
+ "version": 1,
+ "reference_predicates": [
+  "http://sws.ifi.uio.no/vocab/npd-v2#shortName"
+ ],
+ "local_positions": [],
+ "site_prefixes": []
+}

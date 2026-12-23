@@ -1,0 +1,28 @@
+[PrefixDeclaration]
+:		http://sws.ifi.uio.no/vocab/npd-v2#
+owl:		http://www.w3.org/2002/07/owl#
+rdf:		http://www.w3.org/1999/02/22-rdf-syntax-ns#
+rdfs:		http://www.w3.org/2000/01/rdf-schema#
+xsd:		http://www.w3.org/2001/XMLSchema#
+
+[MappingDeclaration] @collection [[
+mappingId	m0_ExplorationWellbore
+target		<urn:npd:npd:wellbore/{id}> a :ExplorationWellbore .
+source		SELECT * FROM wellbore_operations
+
+mappingId	m1_drillingOperatorCompany
+target		<urn:npd:npd:wellbore/{id}> :drillingOperatorCompany <urn:npd:npd:company/{wlbOperator}> .
+source		SELECT * FROM wellbore_operations
+
+mappingId	m2_explorationWellboreForField
+target		<urn:npd:npd:wellbore/{id}> :explorationWellboreForField <urn:npd:npd:field/{wlbField}> .
+source		SELECT * FROM wellbore_operations
+
+mappingId	m3_Company
+target		<urn:npd:npd:company/{id}> a :Company .
+source		SELECT * FROM company
+
+mappingId	m4_shortName
+target		<urn:npd:npd:company/{id}> :shortName "{cmpShortName}"^^xsd:string .
+source		SELECT * FROM company
+]]

@@ -64,6 +64,7 @@ queries = json.loads((Path(a.dir) / "queries.json").read_text(encoding="utf-8"))
 if a.only:
     queries = [q for q in queries if q["id"] in a.only.split(",")]
 
+violated = [list(v) for v in oracle.check_assumptions(fed, True)]   # what a classifier would reject
 out = []
 for q in queries:
     glob = oracle.global_answer(fed, q["query"], True)
@@ -83,7 +84,8 @@ for q in queries:
             "components": [c["id"] for b in (ex["plan"] or {"bgps": []})["bgps"] for c in b["components"]],
         })
     last = runs[-1]
-    out.append({"id": q["id"], "title": q["title"], "category": q["category"], "oracle_global": glob,
+    out.append({"id": q["id"], "title": q["title"], "category": q["category"], "oracle_violated": violated,
+                "oracle_global": glob,
                 "oracle_local": local, "hdn_v1": last["rows"], "equal_to_global": last["rows"] == glob,
                 "local_equals_global": local == glob, "runs": runs})
     print(f"{q['id']:42s} v1==global: {last['rows'] == glob!s:5s} local==global: {local == glob!s:5s} "

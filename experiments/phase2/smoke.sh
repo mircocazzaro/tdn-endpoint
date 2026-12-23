@@ -19,6 +19,7 @@ mkdir -p results
 MAP=""
 for s in "${SITES[@]}"; do
   svc="ep-$(echo "$s" | tr 'A-Z' 'a-z')"
+  case "$s" in *=*) svc="${s#*=}"; s="${s%%=*}" ;; esac      # SITE=service, e.g. O=ep-a
   echo "== configuring site $s on $svc"
   docker compose exec -T -u root "$svc" rm -rf /tmp/p2     # docker cp creates it as root
   docker compose cp "generated/$FED" "$svc:/tmp/p2"
