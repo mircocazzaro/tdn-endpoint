@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "prologue": "",
+ "templates": [
+  {
+   "key": "J01_decisive",
+   "level": 1,
+   "description": "Decisive: companies with an exploration AND a development wellbore; company 9 has one at A and one at B",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?c WHERE {\n  ?w1 a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w2 a <http://sws.ifi.uio.no/vocab/npd-v2#DevelopmentWellbore> .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n}"
+  },
+  {
+   "key": "U02_union_with_cross_site_disjunct",
+   "level": 1,
+   "description": "A local disjunct and a disjunct that needs two sites",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?c WHERE {\n{\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose> \"APPRAISAL\" .\n} UNION {\n  ?w1 a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w2 a <http://sws.ifi.uio.no/vocab/npd-v2#DevelopmentWellbore> .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n}\n}"
+  },
+  {
+   "key": "F03_filter_across_components_decisive",
+   "level": 1,
+   "description": "The cross-component filter where the two wells are at different sites (company 6: 30 days at B, 80 at A)",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?w1 ?w2 WHERE {\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d1 .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d2 .\n  FILTER(?d1 < ?d2)\n}"
+  }
+ ]
+}

@@ -24,3 +24,23 @@ Per spegnere e ripartire da zero (solo i nostri container e volumi, progetto `hd
 ```bash
 docker compose down -v
 ```
+
+## Passo 2: dare un contenuto agli endpoint e provare il caso decisivo
+
+`site_files.py` (già eseguito, il suo output è in `generated/`) produce, per la federazione *decisive* (2 siti) e *base*
+(3 siti): dati e mapping Ontop di ogni sito, ontologia, catalogo, profilo di federazione, query e federazione di
+riferimento. Per rigenerarli serve la Fase 1 (`python experiments/phase2/site_files.py`, dal tuo PC).
+
+```bash
+cd ~/hdn-exp/tdn-endpoint && git pull
+cd experiments/phase2
+./smoke.sh decisive A B --only J01_decisive     # solo la query decisiva
+./smoke.sh decisive A B                         # le 3 query della federazione decisiva
+```
+
+`smoke.sh` copia i file nei container, costruisce il database DuckDB di ogni sito, installa mapping, ontologia, catalogo,
+profilo e livello di disclosure (L6), avvia Ontop, registra gli endpoint in Central ed esegue le query con il protocollo v1.
+Il risultato di ogni query viene confrontato con l'oracolo indipendente della Fase 1 e salvato in `results/results_<federazione>.json`
+(risultato, tempi, tuple scambiate per endpoint).
+
+Quando un passo fallisce lo script si ferma: incolla le ultime righe dell'errore.

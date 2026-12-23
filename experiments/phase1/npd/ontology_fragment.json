@@ -1,0 +1,280 @@
+{
+ "source": "npd-benchmark/ontology/npd-v2-ql.owl (ontop/npd-benchmark, commit of the clone)",
+ "namespace": "http://sws.ifi.uio.no/vocab/npd-v2#",
+ "classes": [
+  "Wellbore",
+  "ExplorationWellbore",
+  "DevelopmentWellbore",
+  "ShallowWellbore",
+  "Company",
+  "Field"
+ ],
+ "roles": [
+  "drillingOperatorCompany",
+  "explorationWellboreForField",
+  "developmentWellboreForField"
+ ],
+ "attributes": [
+  "wellborePurpose",
+  "wellboreDrillingDays",
+  "wellborePlannedContent",
+  "shortName"
+ ],
+ "axioms": [
+  {
+   "lhs": {
+    "k": "A",
+    "n": "DevelopmentWellbore"
+   },
+   "rhs": {
+    "k": "A",
+    "n": "Wellbore"
+   },
+   "note": "subclass"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "ExplorationWellbore"
+   },
+   "rhs": {
+    "k": "A",
+    "n": "Wellbore"
+   },
+   "note": "subclass"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "ShallowWellbore"
+   },
+   "rhs": {
+    "k": "A",
+    "n": "Wellbore"
+   },
+   "note": "subclass"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "Company"
+   },
+   "rhs": {
+    "k": "E",
+    "r": "shortName",
+    "inv": false
+   },
+   "note": "existential restriction"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "DevelopmentWellbore"
+   },
+   "rhs": {
+    "k": "E",
+    "r": "developmentWellboreForField",
+    "inv": false
+   },
+   "note": "existential restriction"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "DevelopmentWellbore"
+   },
+   "rhs": {
+    "k": "E",
+    "r": "drillingOperatorCompany",
+    "inv": false
+   },
+   "note": "existential restriction"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "ExplorationWellbore"
+   },
+   "rhs": {
+    "k": "E",
+    "r": "drillingOperatorCompany",
+    "inv": false
+   },
+   "note": "existential restriction"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "ExplorationWellbore"
+   },
+   "rhs": {
+    "k": "E",
+    "r": "explorationWellboreForField",
+    "inv": false
+   },
+   "note": "existential restriction"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "ExplorationWellbore"
+   },
+   "rhs": {
+    "k": "E",
+    "r": "wellboreDrillingDays",
+    "inv": false
+   },
+   "note": "existential restriction"
+  },
+  {
+   "lhs": {
+    "k": "A",
+    "n": "ExplorationWellbore"
+   },
+   "rhs": {
+    "k": "E",
+    "r": "wellborePurpose",
+    "inv": false
+   },
+   "note": "existential restriction"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "drillingOperatorCompany",
+    "inv": true
+   },
+   "rhs": {
+    "k": "A",
+    "n": "Company"
+   },
+   "note": "range"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "wellborePlannedContent",
+    "inv": false
+   },
+   "rhs": {
+    "k": "A",
+    "n": "DevelopmentWellbore"
+   },
+   "note": "domain"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "explorationWellboreForField",
+    "inv": false
+   },
+   "rhs": {
+    "k": "A",
+    "n": "ExplorationWellbore"
+   },
+   "note": "domain"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "explorationWellboreForField",
+    "inv": true
+   },
+   "rhs": {
+    "k": "A",
+    "n": "Field"
+   },
+   "note": "range"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "developmentWellboreForField",
+    "inv": false
+   },
+   "rhs": {
+    "k": "A",
+    "n": "DevelopmentWellbore"
+   },
+   "note": "domain"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "developmentWellboreForField",
+    "inv": true
+   },
+   "rhs": {
+    "k": "A",
+    "n": "Field"
+   },
+   "note": "range"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "wellboreDrillingDays",
+    "inv": false
+   },
+   "rhs": {
+    "k": "A",
+    "n": "ExplorationWellbore"
+   },
+   "note": "domain"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "wellborePurpose",
+    "inv": false
+   },
+   "rhs": {
+    "k": "A",
+    "n": "ExplorationWellbore"
+   },
+   "note": "domain"
+  },
+  {
+   "lhs": {
+    "k": "E",
+    "r": "shortName",
+    "inv": false
+   },
+   "rhs": {
+    "k": "A",
+    "n": "Company"
+   },
+   "note": "domain"
+  }
+ ],
+ "negative": [
+  {
+   "a": "DevelopmentWellbore",
+   "b": "ExplorationWellbore",
+   "note": "disjointWith"
+  },
+  {
+   "a": "DevelopmentWellbore",
+   "b": "ShallowWellbore",
+   "note": "disjointWith"
+  },
+  {
+   "a": "ExplorationWellbore",
+   "b": "ShallowWellbore",
+   "note": "disjointWith"
+  }
+ ],
+ "excluded": {
+  "role inclusions (subPropertyOf) in the vocabulary": [
+   {
+    "sub": "developmentWellboreForField",
+    "super": "wellboreForField"
+   },
+   {
+    "sub": "explorationWellboreForField",
+    "super": "wellboreForField"
+   }
+  ],
+  "inverse-role axioms in the vocabulary": []
+ }
+}

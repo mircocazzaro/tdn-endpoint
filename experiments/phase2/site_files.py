@@ -1,0 +1,183 @@
+"""Generate, from a Phase 1 federation, the files that configure real HDN endpoints and Central.
+
+For each federation ("decisive", "base") it writes to generated/<name>/:
+
+  site_<S>.sql      the tables of site S (DuckDB statements)
+  site_<S>.obda     the Ontop mapping of site S (same IRIs as the Phase 1 oracle: "urn:npd:" + template)
+  ontology.ttl      the NPD DL-Lite fragment as OWL (Turtle), loaded by every endpoint
+  catalog.json      the catalog of query templates every endpoint installs (one template per query)
+  profile.json      the federation profile of the planner: local positions, reference predicates, site prefixes
+  queries.json      the queries (SPARQL text, the CQ they come from, what the theory predicts)
+  federation.json   the federation in the engine/oracle format, to compute the reference answers
+  oracle.py         a copy of the independent oracle (it needs only rdflib)
+
+    python experiments/phase2/site_files.py
+"""
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PHASE1 = HERE.parent / "phase1"
+sys.path.insert(0, str(PHASE1))
+from lib import cases as suite, npd, oracle   # noqa: E402
+
+OUT = HERE / "generated"
+NPDV = "http://sws.ifi.uio.no/vocab/npd-v2#"
+RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+SLUGS = {"NPD decisive example (2 sites)": "decisive", "NPD base federation (3 sites)": "base"}
+PLACEHOLDER = re.compile(r"\{[A-Za-z_][A-Za-z0-9_]*\}")
+
+
+def eligible(case):
+    """Queries a real HDN endpoint can take part in.
+
+    Left out: MEDIAN (not SPARQL); queries with a Company or Field class atom (the endpoint's profile is per
+    predicate, and a class atom is an rdf:type atom: it cannot say that companies are shared while wellbores are
+    local); the federations that break assumptions, the vertical one and the regression cases (they test the
+    prototype)."""
+    if case["federation"]["name"] not in SLUGS or case["category"] in ("assumption violated", "vertical", "regression"):
+        return False
+    q = case["query"]
+    if (q.get("agg") or {}).get("fn") == "MEDIAN":
+        return False
+    predicates = [p for b in q["bodies"] for p, _ in oracle.parse_atoms(b)]
+    return not any(p in ("Company", "Field") for p in predicates)
+
+
+# --- data and mapping ----------------------------------------------------------------------------------------------
+
+def sql_value(v):
+    return str(v) if isinstance(v, (int, float)) else "'" + str(v).replace("'", "''") + "'"
+
+
+def site_sql(info):
+    out = []
+    for name, t in info["tables"].items():
+        cols = []
+        for i, c in enumerate(t["cols"]):
+            isint = bool(t["rows"]) and all(isinstance(r[i], int) for r in t["rows"])
+            cols.append(f"{c} {'INTEGER' if isint else 'VARCHAR'}")
+        out.append(f"CREATE TABLE {name} ({', '.join(cols)})")
+        out += [f"INSERT INTO {name} VALUES ({', '.join(sql_value(v) for v in r)})" for r in t["rows"]]
+    return out
+
+
+MAP_HEAD = """[PrefixDeclaration]
+:\t\thttp://sws.ifi.uio.no/vocab/npd-v2#
+owl:\t\thttp://www.w3.org/2002/07/owl#
+rdf:\t\thttp://www.w3.org/1999/02/22-rdf-syntax-ns#
+rdfs:\t\thttp://www.w3.org/2000/01/rdf-schema#
+xsd:\t\thttp://www.w3.org/2001/XMLSchema#
+
+[MappingDeclaration] @collection [[
+"""
+
+
+def site_mapping(fed, site):
+    info = fed["siteInfo"][site]
+    sig = fed["signature"]
+    blocks = []
+    for i, m in enumerate(info["mappings"]):
+        t = info["tables"][m["table"]]
+
+        def term(a):
+            if "tpl" in a:
+                return f"<urn:npd:{a['tpl']}>"
+            idx = t["cols"].index(a["col"])
+            isint = bool(t["rows"]) and all(isinstance(r[idx], int) for r in t["rows"])
+            return f'"{{{a["col"]}}}"^^xsd:{"integer" if isint else "string"}'
+        subj = term(m["args"][0])
+        target = f"{subj} a :{m['pred']} ." if len(m["args"]) == 1 else f"{subj} :{m['pred']} {term(m['args'][1])} ."
+        assert len(sig[m["pred"]]) == len(m["args"])
+        blocks.append(f"mappingId\tm{i}_{m['pred']}\ntarget\t\t{target}\nsource\t\tSELECT * FROM {m['table']}\n")
+    return MAP_HEAD + "\n".join(blocks) + "]]\n"
+
+
+def ontology_ttl(fed):
+    doc = json.loads(npd.ONTOLOGY_FILE.read_text(encoding="utf-8"))
+    obj = set(doc["roles"])
+    lines = ["@prefix : <http://sws.ifi.uio.no/vocab/npd-v2#> .", "@prefix owl: <http://www.w3.org/2002/07/owl#> .",
+             "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .", ""]
+    lines += [f":{c} a owl:Class ." for c in doc["classes"]]
+    lines += [f":{r} a owl:ObjectProperty ." for r in doc["roles"]]
+    lines += [f":{a} a owl:DatatypeProperty ." for a in doc["attributes"]]
+    for ax in doc["axioms"]:
+        l, r = ax["lhs"], ax["rhs"]
+        if l["k"] == "A" and r["k"] == "A":
+            lines.append(f":{l['n']} rdfs:subClassOf :{r['n']} .")
+        elif l["k"] == "E" and r["k"] == "A":
+            lines.append(f":{l['r']} {'rdfs:range' if l['inv'] else 'rdfs:domain'} :{r['n']} .")
+        elif l["k"] == "A" and r["k"] == "E":
+            filler = "owl:Thing" if r["r"] in obj else "rdfs:Literal"
+            lines.append(f":{l['n']} rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :{r['r']} ; "
+                         f"owl:someValuesFrom {filler} ] .")
+    lines += [f":{n['a']} owl:disjointWith :{n['b']} ." for n in doc["negative"]]
+    return "\n".join(lines) + "\n"
+
+
+# --- catalog, profile, queries ---------------------------------------------------------------------------------------
+
+def hdn_sparql(case):
+    return oracle.to_sparql(case["query"], case["federation"]["signature"], guard=False)
+
+
+def catalog(selected):
+    templates, seen = [], {}
+    for c in selected:
+        text = hdn_sparql(c)
+        assert not PLACEHOLDER.search(text), (c["id"], "looks like a template placeholder")
+        if text in seen:
+            continue
+        seen[text] = c["id"]
+        templates.append({"key": c["id"][:40], "level": 1, "description": c["title"][:500], "params": {}, "sparql": text})
+    return {"version": 1, "prologue": "", "templates": templates}
+
+
+def profile(fed):
+    local = []
+    for pos in fed["localPositions"]:
+        name, idx = pos.split("/")
+        if name in npd.CLASSES:
+            entry = {"predicate": RDF_TYPE, "index": int(idx)}      # class atoms are rdf:type atoms
+        else:
+            entry = {"predicate": NPDV + name, "index": int(idx)}
+        if entry not in local:
+            local.append(entry)
+    prefixes = [{"site": i, "prefix": "urn:npd:" + fed["siteInfo"][s]["prefix"]}
+                for i, s in enumerate(fed["sites"], start=1)]
+    # Company is a class: a reference atom is identified by its predicate, so only shortName can be declared
+    return {"version": 1, "reference_predicates": [NPDV + "shortName"], "local_positions": local,
+            "site_prefixes": prefixes}
+
+
+def write_federation(slug, fed, selected):
+    d = OUT / slug
+    if d.exists():
+        shutil.rmtree(d)
+    d.mkdir(parents=True)
+    for s in fed["sites"]:
+        (d / f"site_{s}.sql").write_text("\n".join(site_sql(fed["siteInfo"][s])) + "\n", encoding="utf-8")
+        (d / f"site_{s}.obda").write_text(site_mapping(fed, s), encoding="utf-8")
+    (d / "ontology.ttl").write_text(ontology_ttl(fed), encoding="utf-8")
+    (d / "catalog.json").write_text(json.dumps(catalog(selected), indent=1) + "\n", encoding="utf-8")
+    (d / "profile.json").write_text(json.dumps(profile(fed), indent=1) + "\n", encoding="utf-8")
+    (d / "federation.json").write_text(json.dumps(fed, indent=1) + "\n", encoding="utf-8")
+    (d / "queries.json").write_text(json.dumps([{
+        "id": c["id"], "title": c["title"], "category": c["category"], "phase1_ontology": c["ontology"],
+        "query": c["query"], "sparql": hdn_sparql(c), "expect": c.get("expect", {}),
+    } for c in selected], indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    shutil.copy(PHASE1 / "lib" / "oracle.py", d / "oracle.py")
+    return d
+
+
+if __name__ == "__main__":
+    all_cases = [c for c in suite.build() if eligible(c)]
+    OUT.mkdir(exist_ok=True)
+    for name, slug in SLUGS.items():
+        selected = [c for c in all_cases if c["federation"]["name"] == name]
+        fed = next(c["federation"] for c in selected if c["federation"]["ontology"])   # the variant with the axioms
+        d = write_federation(slug, fed, selected)
+        print(f"{slug}: {len(selected)} queries, {len(fed['sites'])} sites -> {d.relative_to(HERE)}")
