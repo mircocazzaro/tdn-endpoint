@@ -1,0 +1,124 @@
+[
+ {
+  "id": "V_A3b_leak",
+  "title": "The decisive query on a federation that breaks A3(b) (A3b_leak)",
+  "category": "assumption violated",
+  "oracle_violated": [
+   [
+    "A3(b)",
+    "shared value 'A:company/6' starts with a site prefix"
+   ],
+   [
+    "A3(b)",
+    "shared value 'A:company/9' starts with a site prefix"
+   ],
+   [
+    "A3(b)",
+    "shared value 'A:company/5' starts with a site prefix"
+   ],
+   [
+    "A3(b)",
+    "shared value 'A:company/7' starts with a site prefix"
+   ],
+   [
+    "A3(b)",
+    "shared value 'A:company/8' starts with a site prefix"
+   ],
+   [
+    "A3(c)",
+    "the reference layer differs between sites"
+   ]
+  ],
+  "oracle_global": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ],
+   [
+    "npd:company/8"
+   ]
+  ],
+  "oracle_local": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ]
+  ],
+  "hdn_v1": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ],
+   [
+    "npd:company/8"
+   ]
+  ],
+  "equal_to_global": true,
+  "local_equals_global": false,
+  "runs": [
+   {
+    "wall_ms": 383,
+    "timings": {
+     "dispatch_ms": 316,
+     "merge_ms": 0,
+     "total_ms": 375,
+     "algebra_ms": 0.3,
+     "expanded_rows": 6
+    },
+    "error": "",
+    "endpoints": [
+     {
+      "name": "A",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 312,
+      "tuples": 4,
+      "memberships": 6
+     },
+     {
+      "name": "B",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 279,
+      "tuples": 4,
+      "memberships": 4
+     },
+     {
+      "name": "C",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 289,
+      "tuples": 3,
+      "memberships": 3
+     }
+    ],
+    "used": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      "npd:company/5"
+     ],
+     [
+      "npd:company/6"
+     ],
+     [
+      "npd:company/8"
+     ]
+    ],
+    "components": [
+     "b0.c0",
+     "b0.c1"
+    ]
+   }
+  ]
+ }
+]

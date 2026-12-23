@@ -1,0 +1,107 @@
+{
+ "decisive": {
+  "queries": 3,
+  "equal_to_global": 3,
+  "local_differs_from_global": 3,
+  "median_total_ms_warm": 223.5,
+  "median_tuples": 6,
+  "assumptions_violated_per_oracle": []
+ },
+ "base": {
+  "queries": 34,
+  "equal_to_global": 34,
+  "local_differs_from_global": 14,
+  "median_total_ms_warm": 166,
+  "median_tuples": 8.0,
+  "assumptions_violated_per_oracle": []
+ },
+ "duplicates": {
+  "queries": 1,
+  "equal_to_global": 1,
+  "local_differs_from_global": 0,
+  "median_total_ms_warm": 242,
+  "median_tuples": 3,
+  "assumptions_violated_per_oracle": []
+ },
+ "vertical": {
+  "queries": 5,
+  "equal_to_global": 5,
+  "local_differs_from_global": 3,
+  "median_total_ms_warm": 136.0,
+  "median_tuples": 12,
+  "assumptions_violated_per_oracle": []
+ },
+ "violating_A3a": {
+  "queries": 1,
+  "equal_to_global": 1,
+  "local_differs_from_global": 1,
+  "median_total_ms_warm": 373,
+  "median_tuples": 11,
+  "assumptions_violated_per_oracle": [
+   "A3(a)",
+   "A3(b)"
+  ]
+ },
+ "violating_A3b_comparable": {
+  "queries": 1,
+  "equal_to_global": 1,
+  "local_differs_from_global": 1,
+  "median_total_ms_warm": 353,
+  "median_tuples": 11,
+  "assumptions_violated_per_oracle": [
+   "A3(b)"
+  ]
+ },
+ "violating_A3b_leak": {
+  "queries": 1,
+  "equal_to_global": 1,
+  "local_differs_from_global": 1,
+  "median_total_ms_warm": 375,
+  "median_tuples": 11,
+  "assumptions_violated_per_oracle": [
+   "A3(b)",
+   "A3(c)"
+  ]
+ },
+ "violating_A3c": {
+  "queries": 1,
+  "equal_to_global": 1,
+  "local_differs_from_global": 1,
+  "median_total_ms_warm": 365,
+  "median_tuples": 11,
+  "assumptions_violated_per_oracle": [
+   "A3(c)"
+  ]
+ },
+ "violating_A4": {
+  "queries": 1,
+  "equal_to_global": 1,
+  "local_differs_from_global": 1,
+  "median_total_ms_warm": 371,
+  "median_tuples": 11,
+  "assumptions_violated_per_oracle": [
+   "A4"
+  ]
+ },
+ "violating_A3a_collision": {
+  "queries": 2,
+  "equal_to_global": 0,
+  "local_differs_from_global": 2,
+  "median_total_ms_warm": 209,
+  "median_tuples": 6.5,
+  "assumptions_violated_per_oracle": [
+   "A3(a)",
+   "A3(b)"
+  ]
+ },
+ "overall": {
+  "federations": 10,
+  "queries": 50,
+  "equal_to_global": 48,
+  "different_from_global": [
+   "X01_count_exploration_wells",
+   "X02_purpose_and_days"
+  ],
+  "errors": []
+ }
+}

@@ -3,6 +3,7 @@
   "id": "J01_decisive",
   "title": "Decisive: companies with an exploration AND a development wellbore; company 9 has one at A and one at B",
   "category": "cross-site join",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "npd:company/5"
@@ -37,12 +38,12 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 364,
+    "wall_ms": 357,
     "timings": {
-     "dispatch_ms": 318,
+     "dispatch_ms": 303,
      "merge_ms": 0,
-     "total_ms": 355,
-     "algebra_ms": 0.5,
+     "total_ms": 348,
+     "algebra_ms": 0.4,
      "expanded_rows": 4
     },
     "error": "",
@@ -51,7 +52,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 309,
+      "elapsed_ms": 299,
       "tuples": 4,
       "memberships": 5
      },
@@ -59,7 +60,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 295,
+      "elapsed_ms": 278,
       "tuples": 2,
       "memberships": 3
      }
@@ -90,6 +91,7 @@
   "id": "U02_union_with_cross_site_disjunct",
   "title": "A local disjunct and a disjunct that needs two sites",
   "category": "union",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "npd:company/5"
@@ -124,11 +126,11 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 241,
+    "wall_ms": 243,
     "timings": {
-     "dispatch_ms": 148,
+     "dispatch_ms": 155,
      "merge_ms": 0,
-     "total_ms": 223,
+     "total_ms": 227,
      "algebra_ms": 0.3,
      "expanded_rows": 6
     },
@@ -138,7 +140,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 142,
+      "elapsed_ms": 153,
       "tuples": 4,
       "memberships": 6
      },
@@ -146,7 +148,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 144,
+      "elapsed_ms": 153,
       "tuples": 2,
       "memberships": 4
      }
@@ -178,6 +180,7 @@
   "id": "F03_filter_across_components_decisive",
   "title": "The cross-component filter where the two wells are at different sites (company 6: 30 days at B, 80 at A)",
   "category": "filter",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "B:wellbore/b1",
@@ -195,11 +198,11 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 228,
+    "wall_ms": 235,
     "timings": {
-     "dispatch_ms": 153,
+     "dispatch_ms": 159,
      "merge_ms": 0,
-     "total_ms": 213,
+     "total_ms": 220,
      "algebra_ms": 0.6,
      "expanded_rows": 6
     },
@@ -209,7 +212,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 152,
+      "elapsed_ms": 158,
       "tuples": 3,
       "memberships": 6
      },
@@ -217,7 +220,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 149,
+      "elapsed_ms": 141,
       "tuples": 1,
       "memberships": 2
      }

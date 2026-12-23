@@ -1,0 +1,416 @@
+[
+ {
+  "id": "W01_vertical_join",
+  "title": "WILDCAT wellbores of company 5: the operator is at O, the purpose at G",
+  "category": "vertical",
+  "oracle_violated": [],
+  "oracle_global": [
+   [
+    "npd:wellbore/v1"
+   ],
+   [
+    "npd:wellbore/v3"
+   ]
+  ],
+  "oracle_local": [],
+  "hdn_v1": [
+   [
+    "npd:wellbore/v1"
+   ],
+   [
+    "npd:wellbore/v3"
+   ]
+  ],
+  "equal_to_global": true,
+  "local_equals_global": false,
+  "runs": [
+   {
+    "wall_ms": 283,
+    "timings": {
+     "dispatch_ms": 230,
+     "merge_ms": 0,
+     "total_ms": 274,
+     "algebra_ms": 0.2,
+     "expanded_rows": 2
+    },
+    "error": "",
+    "endpoints": [
+     {
+      "name": "O",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 217,
+      "tuples": 4,
+      "memberships": 6
+     },
+     {
+      "name": "G",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 225,
+      "tuples": 4,
+      "memberships": 7
+     }
+    ],
+    "used": [
+     "O",
+     "G"
+    ],
+    "rows": [
+     [
+      "npd:wellbore/v1"
+     ],
+     [
+      "npd:wellbore/v3"
+     ]
+    ],
+    "components": [
+     "b0.c0",
+     "b0.c1",
+     "b0.c2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "W02_vertical_per_company",
+  "title": "Purposes of the wellbores of each company",
+  "category": "vertical",
+  "oracle_violated": [],
+  "oracle_global": [
+   [
+    "npd:company/5",
+    "WILDCAT"
+   ],
+   [
+    "npd:company/6",
+    "APPRAISAL"
+   ],
+   [
+    "npd:company/7",
+    "WILDCAT"
+   ]
+  ],
+  "oracle_local": [],
+  "hdn_v1": [
+   [
+    "npd:company/5",
+    "WILDCAT"
+   ],
+   [
+    "npd:company/6",
+    "APPRAISAL"
+   ],
+   [
+    "npd:company/7",
+    "WILDCAT"
+   ]
+  ],
+  "equal_to_global": true,
+  "local_equals_global": false,
+  "runs": [
+   {
+    "wall_ms": 156,
+    "timings": {
+     "dispatch_ms": 108,
+     "merge_ms": 0,
+     "total_ms": 149,
+     "algebra_ms": 0.4,
+     "expanded_rows": 4
+    },
+    "error": "",
+    "endpoints": [
+     {
+      "name": "O",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 106,
+      "tuples": 8,
+      "memberships": 8
+     },
+     {
+      "name": "G",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 99,
+      "tuples": 8,
+      "memberships": 8
+     }
+    ],
+    "used": [
+     "O",
+     "G"
+    ],
+    "rows": [
+     [
+      "npd:company/5",
+      "WILDCAT"
+     ],
+     [
+      "npd:company/6",
+      "APPRAISAL"
+     ],
+     [
+      "npd:company/7",
+      "WILDCAT"
+     ]
+    ],
+    "components": [
+     "b0.c0",
+     "b0.c1",
+     "b0.c2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "W03_vertical_aggregate",
+  "title": "Mean drilling days of the wellbores of company 5",
+  "category": "vertical",
+  "oracle_violated": [],
+  "oracle_global": [
+   [
+    50
+   ]
+  ],
+  "oracle_local": [
+   [
+    0
+   ]
+  ],
+  "hdn_v1": [
+   [
+    50
+   ]
+  ],
+  "equal_to_global": true,
+  "local_equals_global": false,
+  "runs": [
+   {
+    "wall_ms": 186,
+    "timings": {
+     "dispatch_ms": 117,
+     "merge_ms": 0,
+     "total_ms": 173,
+     "algebra_ms": 0.3,
+     "expanded_rows": 2
+    },
+    "error": "",
+    "endpoints": [
+     {
+      "name": "O",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 98,
+      "tuples": 4,
+      "memberships": 6
+     },
+     {
+      "name": "G",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 113,
+      "tuples": 8,
+      "memberships": 8
+     }
+    ],
+    "used": [
+     "O",
+     "G"
+    ],
+    "rows": [
+     [
+      50
+     ]
+    ],
+    "components": [
+     "b0.c0",
+     "b0.c1",
+     "b0.c2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "W04_vertical_single_group",
+  "title": "Operators of exploration wellbores: one group, one site",
+  "category": "vertical",
+  "oracle_violated": [],
+  "oracle_global": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ],
+   [
+    "npd:company/7"
+   ]
+  ],
+  "oracle_local": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ],
+   [
+    "npd:company/7"
+   ]
+  ],
+  "hdn_v1": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ],
+   [
+    "npd:company/7"
+   ]
+  ],
+  "equal_to_global": true,
+  "local_equals_global": true,
+  "runs": [
+   {
+    "wall_ms": 129,
+    "timings": {
+     "dispatch_ms": 87,
+     "merge_ms": 0,
+     "total_ms": 123,
+     "algebra_ms": 0.2,
+     "expanded_rows": 4
+    },
+    "error": "",
+    "endpoints": [
+     {
+      "name": "O",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 85,
+      "tuples": 8,
+      "memberships": 8
+     },
+     {
+      "name": "G",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 74,
+      "tuples": 4,
+      "memberships": 4
+     }
+    ],
+    "used": [
+     "O",
+     "G"
+    ],
+    "rows": [
+     [
+      "npd:company/5"
+     ],
+     [
+      "npd:company/6"
+     ],
+     [
+      "npd:company/7"
+     ]
+    ],
+    "components": [
+     "b0.c0",
+     "b0.c1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "W05_vertical_ontology_crosses_groups",
+  "title": "The same query with the ontology: wellboreDrillingDays implies ExplorationWellbore, a disjunct that crosses the groups, so the query is no longer exact",
+  "category": "vertical",
+  "oracle_violated": [],
+  "oracle_global": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ],
+   [
+    "npd:company/7"
+   ]
+  ],
+  "oracle_local": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ],
+   [
+    "npd:company/7"
+   ]
+  ],
+  "hdn_v1": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ],
+   [
+    "npd:company/7"
+   ]
+  ],
+  "equal_to_global": true,
+  "local_equals_global": true,
+  "runs": [
+   {
+    "wall_ms": 129,
+    "timings": {
+     "dispatch_ms": 88,
+     "merge_ms": 0,
+     "total_ms": 123,
+     "algebra_ms": 0.2,
+     "expanded_rows": 4
+    },
+    "error": "",
+    "endpoints": [
+     {
+      "name": "O",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 86,
+      "tuples": 8,
+      "memberships": 8
+     },
+     {
+      "name": "G",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 72,
+      "tuples": 4,
+      "memberships": 4
+     }
+    ],
+    "used": [
+     "O",
+     "G"
+    ],
+    "rows": [
+     [
+      "npd:company/5"
+     ],
+     [
+      "npd:company/6"
+     ],
+     [
+      "npd:company/7"
+     ]
+    ],
+    "components": [
+     "b0.c0",
+     "b0.c1"
+    ]
+   }
+  ]
+ }
+]

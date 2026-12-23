@@ -3,6 +3,7 @@
   "id": "L01_wildcat_wells",
   "title": "Exploration wellbores with purpose WILDCAT",
   "category": "local",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "A:wellbore/a1"
@@ -58,11 +59,11 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 1050,
+    "wall_ms": 258,
     "timings": {
-     "dispatch_ms": 995,
+     "dispatch_ms": 200,
      "merge_ms": 0,
-     "total_ms": 1043,
+     "total_ms": 251,
      "algebra_ms": 0.3,
      "expanded_rows": 5
     },
@@ -72,7 +73,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 188,
+      "elapsed_ms": 175,
       "tuples": 3,
       "memberships": 3
      },
@@ -80,7 +81,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 195,
+      "elapsed_ms": 180,
       "tuples": 1,
       "memberships": 1
      },
@@ -88,7 +89,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 983,
+      "elapsed_ms": 194,
       "tuples": 1,
       "memberships": 1
      }
@@ -125,6 +126,7 @@
   "id": "L02_wells_of_company",
   "title": "Wellbores drilled by company 5",
   "category": "local",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "A:wellbore/a1"
@@ -180,12 +182,12 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 140,
+    "wall_ms": 147,
     "timings": {
-     "dispatch_ms": 99,
+     "dispatch_ms": 107,
      "merge_ms": 0,
-     "total_ms": 135,
-     "algebra_ms": 0.2,
+     "total_ms": 142,
+     "algebra_ms": 0.3,
      "expanded_rows": 5
     },
     "error": "",
@@ -194,7 +196,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 91,
+      "elapsed_ms": 104,
       "tuples": 3,
       "memberships": 3
      },
@@ -202,7 +204,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 90,
+      "elapsed_ms": 103,
       "tuples": 1,
       "memberships": 1
      },
@@ -210,7 +212,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 92,
+      "elapsed_ms": 99,
       "tuples": 1,
       "memberships": 1
      }
@@ -247,6 +249,7 @@
   "id": "L03_purpose_and_operator",
   "title": "Appraisal exploration wellbores and their operator",
   "category": "local",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "A:wellbore/a3",
@@ -293,11 +296,11 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 216,
+    "wall_ms": 206,
     "timings": {
-     "dispatch_ms": 153,
+     "dispatch_ms": 152,
      "merge_ms": 0,
-     "total_ms": 208,
+     "total_ms": 198,
      "algebra_ms": 0.2,
      "expanded_rows": 3
     },
@@ -307,7 +310,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 152,
+      "elapsed_ms": 138,
       "tuples": 2,
       "memberships": 2
      },
@@ -315,7 +318,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 146,
+      "elapsed_ms": 149,
       "tuples": 1,
       "memberships": 1
      },
@@ -323,7 +326,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 146,
+      "elapsed_ms": 138,
       "tuples": 0,
       "memberships": 0
      }
@@ -357,6 +360,7 @@
   "id": "L04_join_through_reference",
   "title": "Operator short name: the join goes through the replicated reference layer",
   "category": "local",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "A:wellbore/a1",
@@ -547,11 +551,11 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 173,
+    "wall_ms": 169,
     "timings": {
-     "dispatch_ms": 119,
+     "dispatch_ms": 121,
      "merge_ms": 0,
-     "total_ms": 167,
+     "total_ms": 162,
      "algebra_ms": 0.7,
      "expanded_rows": 15
     },
@@ -561,7 +565,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 115,
+      "elapsed_ms": 107,
       "tuples": 12,
       "memberships": 12
      },
@@ -569,7 +573,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 115,
+      "elapsed_ms": 117,
       "tuples": 10,
       "memberships": 10
      },
@@ -577,7 +581,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 103,
+      "elapsed_ms": 117,
       "tuples": 8,
       "memberships": 8
      }
@@ -660,6 +664,7 @@
   "id": "L06_wellbore_via_ontology",
   "title": "Wellbore(?w): the subclasses of Wellbore answer through the ontology",
   "category": "local",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "A:wellbore/a1"
@@ -807,9 +812,9 @@
    {
     "wall_ms": 151,
     "timings": {
-     "dispatch_ms": 88,
+     "dispatch_ms": 82,
      "merge_ms": 0,
-     "total_ms": 147,
+     "total_ms": 146,
      "algebra_ms": 0.5,
      "expanded_rows": 15
     },
@@ -819,7 +824,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 85,
+      "elapsed_ms": 81,
       "tuples": 7,
       "memberships": 7
      },
@@ -827,7 +832,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 81,
+      "elapsed_ms": 74,
       "tuples": 5,
       "memberships": 5
      },
@@ -835,7 +840,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 82,
+      "elapsed_ms": 71,
       "tuples": 3,
       "memberships": 3
      }
@@ -902,6 +907,7 @@
   "id": "J02_both_kinds_three_sites",
   "title": "The same query on the three-site base federation",
   "category": "cross-site join",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "npd:company/5"
@@ -942,12 +948,12 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 217,
+    "wall_ms": 256,
     "timings": {
-     "dispatch_ms": 151,
+     "dispatch_ms": 190,
      "merge_ms": 0,
-     "total_ms": 209,
-     "algebra_ms": 0.5,
+     "total_ms": 247,
+     "algebra_ms": 0.4,
      "expanded_rows": 13
     },
     "error": "",
@@ -956,7 +962,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 142,
+      "elapsed_ms": 160,
       "tuples": 4,
       "memberships": 6
      },
@@ -964,7 +970,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 144,
+      "elapsed_ms": 148,
       "tuples": 4,
       "memberships": 4
      },
@@ -972,7 +978,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 146,
+      "elapsed_ms": 184,
       "tuples": 3,
       "memberships": 3
      }
@@ -1007,6 +1013,7 @@
   "id": "J03_shared_field",
   "title": "Fields that have both an exploration and a development wellbore",
   "category": "cross-site join",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "npd:field/11"
@@ -1041,11 +1048,11 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 166,
+    "wall_ms": 153,
     "timings": {
-     "dispatch_ms": 116,
+     "dispatch_ms": 111,
      "merge_ms": 0,
-     "total_ms": 160,
+     "total_ms": 147,
      "algebra_ms": 0.4,
      "expanded_rows": 12
     },
@@ -1055,7 +1062,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 112,
+      "elapsed_ms": 110,
       "tuples": 4,
       "memberships": 6
      },
@@ -1063,7 +1070,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 99,
+      "elapsed_ms": 108,
       "tuples": 4,
       "memberships": 4
      },
@@ -1071,7 +1078,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 110,
+      "elapsed_ms": 103,
       "tuples": 3,
       "memberships": 3
      }
@@ -1103,6 +1110,7 @@
   "id": "J04_three_components",
   "title": "Companies with a WILDCAT exploration, an OIL development and an APPRAISAL exploration wellbore",
   "category": "cross-site join",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "npd:company/5"
@@ -1122,11 +1130,11 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 323,
+    "wall_ms": 321,
     "timings": {
-     "dispatch_ms": 198,
+     "dispatch_ms": 204,
      "merge_ms": 0,
-     "total_ms": 305,
+     "total_ms": 304,
      "algebra_ms": 0.2,
      "expanded_rows": 4
     },
@@ -1136,7 +1144,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 196,
+      "elapsed_ms": 177,
       "tuples": 4,
       "memberships": 6
      },
@@ -1144,7 +1152,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 173,
+      "elapsed_ms": 200,
       "tuples": 4,
       "memberships": 4
      },
@@ -1152,7 +1160,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 173,
+      "elapsed_ms": 183,
       "tuples": 3,
       "memberships": 3
      }
@@ -1179,6 +1187,7 @@
   "id": "J05_join_and_reference",
   "title": "Short names of companies with both kinds of wellbore: two components and a reference atom",
   "category": "cross-site join",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "AKERBP"
@@ -1219,11 +1228,11 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 180,
+    "wall_ms": 189,
     "timings": {
-     "dispatch_ms": 107,
+     "dispatch_ms": 116,
      "merge_ms": 0,
-     "total_ms": 170,
+     "total_ms": 180,
      "algebra_ms": 0.4,
      "expanded_rows": 13
     },
@@ -1233,7 +1242,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 106,
+      "elapsed_ms": 107,
       "tuples": 9,
       "memberships": 11
      },
@@ -1241,7 +1250,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 102,
+      "elapsed_ms": 112,
       "tuples": 9,
       "memberships": 9
      },
@@ -1249,7 +1258,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 96,
+      "elapsed_ms": 95,
       "tuples": 8,
       "memberships": 8
      }
@@ -1285,6 +1294,7 @@
   "id": "J06_same_drilling_days",
   "title": "Pairs of exploration wellbores with the same drilling days (join on a shared literal)",
   "category": "cross-site join",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "A:wellbore/a1",
@@ -1407,12 +1417,12 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 162,
+    "wall_ms": 165,
     "timings": {
-     "dispatch_ms": 108,
+     "dispatch_ms": 119,
      "merge_ms": 0,
-     "total_ms": 155,
-     "algebra_ms": 0.8,
+     "total_ms": 159,
+     "algebra_ms": 0.9,
      "expanded_rows": 10
     },
     "error": "",
@@ -1421,7 +1431,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 107,
+      "elapsed_ms": 104,
       "tuples": 5,
       "memberships": 10
      },
@@ -1429,7 +1439,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 98,
+      "elapsed_ms": 115,
       "tuples": 2,
       "memberships": 4
      },
@@ -1437,7 +1447,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 95,
+      "elapsed_ms": 87,
       "tuples": 1,
       "memberships": 2
      }
@@ -1500,6 +1510,7 @@
   "id": "J07_two_kinds_exist",
   "title": "ASK: is there a WILDCAT exploration wellbore and a GAS development wellbore? (no shared variable)",
   "category": "cross-site join",
+  "oracle_violated": [],
   "oracle_global": [
    []
   ],
@@ -1513,11 +1524,11 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 194,
+    "wall_ms": 190,
     "timings": {
-     "dispatch_ms": 125,
+     "dispatch_ms": 116,
      "merge_ms": 0,
-     "total_ms": 185,
+     "total_ms": 179,
      "algebra_ms": 0.1,
      "expanded_rows": 10
     },
@@ -1527,7 +1538,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 124,
+      "elapsed_ms": 100,
       "tuples": 4,
       "memberships": 4
      },
@@ -1535,7 +1546,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 99,
+      "elapsed_ms": 96,
       "tuples": 2,
       "memberships": 2
      },
@@ -1543,7 +1554,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 95,
+      "elapsed_ms": 109,
       "tuples": 1,
       "memberships": 1
      }
@@ -1567,6 +1578,7 @@
   "id": "U01_union_local",
   "title": "Companies with a WILDCAT exploration or a GAS development wellbore",
   "category": "union",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "npd:company/5"
@@ -1604,11 +1616,11 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 255,
+    "wall_ms": 256,
     "timings": {
-     "dispatch_ms": 148,
+     "dispatch_ms": 150,
      "merge_ms": 0,
-     "total_ms": 240,
+     "total_ms": 241,
      "algebra_ms": 0.4,
      "expanded_rows": 7
     },
@@ -1618,7 +1630,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 130,
+      "elapsed_ms": 149,
       "tuples": 4,
       "memberships": 4
      },
@@ -1626,7 +1638,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 125,
+      "elapsed_ms": 124,
       "tuples": 2,
       "memberships": 2
      },
@@ -1634,7 +1646,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 143,
+      "elapsed_ms": 128,
       "tuples": 1,
       "memberships": 1
      }
@@ -1666,6 +1678,7 @@
   "id": "F01_filter_inside_component",
   "title": "Exploration wellbores drilled for at least 50 days",
   "category": "filter",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "A:wellbore/a2",
@@ -1712,12 +1725,12 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 187,
+    "wall_ms": 202,
     "timings": {
-     "dispatch_ms": 83,
+     "dispatch_ms": 91,
      "merge_ms": 0,
-     "total_ms": 172,
-     "algebra_ms": 0.6,
+     "total_ms": 187,
+     "algebra_ms": 0.7,
      "expanded_rows": 8
     },
     "error": "",
@@ -1726,7 +1739,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 75,
+      "elapsed_ms": 89,
       "tuples": 5,
       "memberships": 5
      },
@@ -1734,7 +1747,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 81,
+      "elapsed_ms": 87,
       "tuples": 2,
       "memberships": 2
      },
@@ -1742,7 +1755,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 78,
+      "elapsed_ms": 77,
       "tuples": 1,
       "memberships": 1
      }
@@ -1776,6 +1789,7 @@
   "id": "F02_filter_across_components",
   "title": "Pairs of wellbores of the same company where the first took fewer drilling days than the second",
   "category": "filter",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "A:wellbore/a1",
@@ -1822,12 +1836,12 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 262,
+    "wall_ms": 248,
     "timings": {
-     "dispatch_ms": 156,
+     "dispatch_ms": 140,
      "merge_ms": 0,
-     "total_ms": 247,
-     "algebra_ms": 1.2,
+     "total_ms": 234,
+     "algebra_ms": 1.3,
      "expanded_rows": 16
     },
     "error": "",
@@ -1836,7 +1850,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 155,
+      "elapsed_ms": 139,
       "tuples": 5,
       "memberships": 10
      },
@@ -1844,7 +1858,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 142,
+      "elapsed_ms": 129,
       "tuples": 2,
       "memberships": 4
      },
@@ -1852,7 +1866,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 131,
+      "elapsed_ms": 132,
       "tuples": 1,
       "memberships": 2
      }
@@ -1891,6 +1905,7 @@
   "id": "Z01_no_such_company",
   "title": "Wellbores of a company that appears nowhere",
   "category": "empty",
+  "oracle_violated": [],
   "oracle_global": [],
   "oracle_local": [],
   "hdn_v1": [],
@@ -1898,11 +1913,11 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 121,
+    "wall_ms": 124,
     "timings": {
-     "dispatch_ms": 80,
+     "dispatch_ms": 81,
      "merge_ms": 0,
-     "total_ms": 116,
+     "total_ms": 119,
      "algebra_ms": 0.1,
      "expanded_rows": 0
     },
@@ -1912,7 +1927,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 70,
+      "elapsed_ms": 78,
       "tuples": 0,
       "memberships": 0
      },
@@ -1920,7 +1935,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 76,
+      "elapsed_ms": 71,
       "tuples": 0,
       "memberships": 0
      },
@@ -1928,7 +1943,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 73,
+      "elapsed_ms": 76,
       "tuples": 0,
       "memberships": 0
      }
@@ -1949,6 +1964,7 @@
   "id": "Z02_empty_cross_site_join",
   "title": "A join across components that has no answer (no INJECTION purpose anywhere)",
   "category": "empty",
+  "oracle_violated": [],
   "oracle_global": [],
   "oracle_local": [],
   "hdn_v1": [],
@@ -1956,11 +1972,11 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 195,
+    "wall_ms": 189,
     "timings": {
-     "dispatch_ms": 121,
+     "dispatch_ms": 114,
      "merge_ms": 0,
-     "total_ms": 184,
+     "total_ms": 179,
      "algebra_ms": 0.1,
      "expanded_rows": 0
     },
@@ -1970,7 +1986,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 119,
+      "elapsed_ms": 105,
       "tuples": 2,
       "memberships": 2
      },
@@ -1986,7 +2002,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 99,
+      "elapsed_ms": 103,
       "tuples": 2,
       "memberships": 2
      }
@@ -2008,6 +2024,7 @@
   "id": "G01_avg_unequal_sites",
   "title": "Mean drilling days: sites of size 5, 2 and 1",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     44.375
@@ -2027,12 +2044,12 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 175,
+    "wall_ms": 171,
     "timings": {
-     "dispatch_ms": 95,
+     "dispatch_ms": 89,
      "merge_ms": 0,
-     "total_ms": 164,
-     "algebra_ms": 0.5,
+     "total_ms": 160,
+     "algebra_ms": 0.6,
      "expanded_rows": 8
     },
     "error": "",
@@ -2041,7 +2058,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 93,
+      "elapsed_ms": 71,
       "tuples": 5,
       "memberships": 5
      },
@@ -2049,7 +2066,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 77,
+      "elapsed_ms": 87,
       "tuples": 2,
       "memberships": 2
      },
@@ -2057,7 +2074,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 79,
+      "elapsed_ms": 75,
       "tuples": 1,
       "memberships": 1
      }
@@ -2082,6 +2099,7 @@
   "id": "G02_count_distinct_shared_values",
   "title": "Number of distinct operator companies (shared codes)",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     5
@@ -2101,12 +2119,12 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 188,
+    "wall_ms": 161,
     "timings": {
-     "dispatch_ms": 88,
+     "dispatch_ms": 91,
      "merge_ms": 0,
-     "total_ms": 179,
-     "algebra_ms": 0.5,
+     "total_ms": 151,
+     "algebra_ms": 0.4,
      "expanded_rows": 15
     },
     "error": "",
@@ -2115,7 +2133,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 77,
+      "elapsed_ms": 80,
       "tuples": 4,
       "memberships": 4
      },
@@ -2123,7 +2141,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 74,
+      "elapsed_ms": 89,
       "tuples": 4,
       "memberships": 4
      },
@@ -2131,7 +2149,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 82,
+      "elapsed_ms": 72,
       "tuples": 3,
       "memberships": 3
      }
@@ -2156,6 +2174,7 @@
   "id": "G03_count_distinct_local",
   "title": "Number of distinct exploration wellbores (local codes)",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     8
@@ -2175,12 +2194,12 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 149,
+    "wall_ms": 152,
     "timings": {
-     "dispatch_ms": 79,
+     "dispatch_ms": 80,
      "merge_ms": 0,
-     "total_ms": 139,
-     "algebra_ms": 0.3,
+     "total_ms": 142,
+     "algebra_ms": 0.4,
      "expanded_rows": 8
     },
     "error": "",
@@ -2189,7 +2208,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 78,
+      "elapsed_ms": 74,
       "tuples": 5,
       "memberships": 5
      },
@@ -2197,7 +2216,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 72,
+      "elapsed_ms": 76,
       "tuples": 2,
       "memberships": 2
      },
@@ -2205,7 +2224,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 71,
+      "elapsed_ms": 75,
       "tuples": 1,
       "memberships": 1
      }
@@ -2230,6 +2249,7 @@
   "id": "G04_count_per_purpose",
   "title": "COUNT of drilling-day values per purpose",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "APPRAISAL",
@@ -2264,12 +2284,12 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 209,
+    "wall_ms": 221,
     "timings": {
-     "dispatch_ms": 102,
+     "dispatch_ms": 111,
      "merge_ms": 0,
-     "total_ms": 194,
-     "algebra_ms": 0.5,
+     "total_ms": 205,
+     "algebra_ms": 0.6,
      "expanded_rows": 8
     },
     "error": "",
@@ -2278,7 +2298,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 100,
+      "elapsed_ms": 95,
       "tuples": 5,
       "memberships": 5
      },
@@ -2286,7 +2306,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 91,
+      "elapsed_ms": 106,
       "tuples": 2,
       "memberships": 2
      },
@@ -2294,7 +2314,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 89,
+      "elapsed_ms": 88,
       "tuples": 1,
       "memberships": 1
      }
@@ -2324,6 +2344,7 @@
   "id": "G05_sum_per_purpose",
   "title": "SUM of drilling days per purpose",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "APPRAISAL",
@@ -2358,12 +2379,12 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 199,
+    "wall_ms": 192,
     "timings": {
-     "dispatch_ms": 88,
+     "dispatch_ms": 80,
      "merge_ms": 0,
-     "total_ms": 184,
-     "algebra_ms": 0.7,
+     "total_ms": 176,
+     "algebra_ms": 0.9,
      "expanded_rows": 8
     },
     "error": "",
@@ -2372,7 +2393,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 87,
+      "elapsed_ms": 79,
       "tuples": 5,
       "memberships": 5
      },
@@ -2380,7 +2401,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 73,
+      "elapsed_ms": 72,
       "tuples": 2,
       "memberships": 2
      },
@@ -2388,7 +2409,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 81,
+      "elapsed_ms": 73,
       "tuples": 1,
       "memberships": 1
      }
@@ -2418,6 +2439,7 @@
   "id": "G06_min_per_purpose",
   "title": "MIN of drilling days per purpose",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "APPRAISAL",
@@ -2452,11 +2474,11 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 193,
+    "wall_ms": 189,
     "timings": {
-     "dispatch_ms": 88,
+     "dispatch_ms": 80,
      "merge_ms": 0,
-     "total_ms": 178,
+     "total_ms": 173,
      "algebra_ms": 0.5,
      "expanded_rows": 8
     },
@@ -2466,7 +2488,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 76,
+      "elapsed_ms": 73,
       "tuples": 5,
       "memberships": 5
      },
@@ -2474,7 +2496,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 74,
+      "elapsed_ms": 78,
       "tuples": 2,
       "memberships": 2
      },
@@ -2482,7 +2504,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 83,
+      "elapsed_ms": 69,
       "tuples": 1,
       "memberships": 1
      }
@@ -2512,6 +2534,7 @@
   "id": "G07_max_per_purpose",
   "title": "MAX of drilling days per purpose",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "APPRAISAL",
@@ -2546,12 +2569,12 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 192,
+    "wall_ms": 190,
     "timings": {
-     "dispatch_ms": 85,
+     "dispatch_ms": 80,
      "merge_ms": 0,
-     "total_ms": 177,
-     "algebra_ms": 0.5,
+     "total_ms": 174,
+     "algebra_ms": 0.8,
      "expanded_rows": 8
     },
     "error": "",
@@ -2560,7 +2583,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 75,
+      "elapsed_ms": 79,
       "tuples": 5,
       "memberships": 5
      },
@@ -2568,7 +2591,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 75,
+      "elapsed_ms": 69,
       "tuples": 2,
       "memberships": 2
      },
@@ -2576,7 +2599,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 80,
+      "elapsed_ms": 70,
       "tuples": 1,
       "memberships": 1
      }
@@ -2606,6 +2629,7 @@
   "id": "G09_having",
   "title": "Companies with at least 2 wellbores: each has one per site, so a local HAVING removes them",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "npd:company/5",
@@ -2660,12 +2684,12 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 260,
+    "wall_ms": 240,
     "timings": {
-     "dispatch_ms": 101,
+     "dispatch_ms": 79,
      "merge_ms": 0,
-     "total_ms": 238,
-     "algebra_ms": 1.8,
+     "total_ms": 217,
+     "algebra_ms": 1.3,
      "expanded_rows": 15
     },
     "error": "",
@@ -2674,7 +2698,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 99,
+      "elapsed_ms": 73,
       "tuples": 7,
       "memberships": 7
      },
@@ -2682,7 +2706,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 80,
+      "elapsed_ms": 75,
       "tuples": 5,
       "memberships": 5
      },
@@ -2728,6 +2752,7 @@
   "id": "G10_count_over_join",
   "title": "Number of (exploration, development) wellbore pairs of the same company: eager counting",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     13
@@ -2747,12 +2772,12 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 166,
+    "wall_ms": 167,
     "timings": {
-     "dispatch_ms": 92,
+     "dispatch_ms": 87,
      "merge_ms": 0,
-     "total_ms": 157,
-     "algebra_ms": 0.3,
+     "total_ms": 155,
+     "algebra_ms": 0.4,
      "expanded_rows": 13
     },
     "error": "",
@@ -2761,7 +2786,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 90,
+      "elapsed_ms": 80,
       "tuples": 4,
       "memberships": 6
      },
@@ -2769,7 +2794,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 75,
+      "elapsed_ms": 83,
       "tuples": 4,
       "memberships": 4
      },
@@ -2777,7 +2802,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 84,
+      "elapsed_ms": 74,
       "tuples": 3,
       "memberships": 3
      }
@@ -2803,6 +2828,7 @@
   "id": "G11_avg_over_join",
   "title": "Mean drilling days over those pairs: no merge is exact, the join is rebuilt",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     48.077
@@ -2822,12 +2848,12 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 246,
+    "wall_ms": 221,
     "timings": {
-     "dispatch_ms": 119,
+     "dispatch_ms": 115,
      "merge_ms": 0,
-     "total_ms": 199,
-     "algebra_ms": 0.7,
+     "total_ms": 206,
+     "algebra_ms": 0.8,
      "expanded_rows": 13
     },
     "error": "",
@@ -2836,7 +2862,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 118,
+      "elapsed_ms": 108,
       "tuples": 7,
       "memberships": 7
      },
@@ -2844,7 +2870,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 113,
+      "elapsed_ms": 111,
       "tuples": 4,
       "memberships": 4
      },
@@ -2852,7 +2878,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 111,
+      "elapsed_ms": 108,
       "tuples": 3,
       "memberships": 3
      }
@@ -2878,6 +2904,7 @@
   "id": "G12_replicated_reference_in_a_bag",
   "title": "Wellbores per operator short name: the replicated reference layer must not multiply the count",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "AKERBP",
@@ -2948,12 +2975,12 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 168,
+    "wall_ms": 176,
     "timings": {
-     "dispatch_ms": 90,
+     "dispatch_ms": 93,
      "merge_ms": 0,
-     "total_ms": 157,
-     "algebra_ms": 0.8,
+     "total_ms": 165,
+     "algebra_ms": 1.0,
      "expanded_rows": 15
     },
     "error": "",
@@ -2962,7 +2989,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 87,
+      "elapsed_ms": 91,
       "tuples": 9,
       "memberships": 9
      },
@@ -2978,7 +3005,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 84,
+      "elapsed_ms": 86,
       "tuples": 8,
       "memberships": 8
      }
@@ -3021,6 +3048,7 @@
   "id": "G13_core_keeps_the_bag",
   "title": "Wellbore pairs per company with COUNT(*): the core folds the second wellbore onto the first, the bag semantics must still count pairs",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     "npd:company/5",
@@ -3091,12 +3119,12 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 189,
+    "wall_ms": 204,
     "timings": {
-     "dispatch_ms": 106,
+     "dispatch_ms": 118,
      "merge_ms": 0,
-     "total_ms": 178,
-     "algebra_ms": 1.2,
+     "total_ms": 192,
+     "algebra_ms": 1.4,
      "expanded_rows": 55
     },
     "error": "",
@@ -3105,7 +3133,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 105,
+      "elapsed_ms": 95,
       "tuples": 4,
       "memberships": 8
      },
@@ -3113,7 +3141,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 100,
+      "elapsed_ms": 115,
       "tuples": 4,
       "memberships": 8
      },
@@ -3121,7 +3149,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 95,
+      "elapsed_ms": 113,
       "tuples": 3,
       "memberships": 6
      }
@@ -3164,6 +3192,7 @@
   "id": "D02_same_value_at_every_site",
   "title": "The same drilling-day value at several sites: DISTINCT must keep one, the bag must keep them all",
   "category": "duplicates",
+  "oracle_violated": [],
   "oracle_global": [
    [
     7
@@ -3183,12 +3212,12 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 151,
+    "wall_ms": 163,
     "timings": {
-     "dispatch_ms": 79,
+     "dispatch_ms": 90,
      "merge_ms": 0,
-     "total_ms": 142,
-     "algebra_ms": 0.3,
+     "total_ms": 153,
+     "algebra_ms": 0.4,
      "expanded_rows": 8
     },
     "error": "",
@@ -3197,7 +3226,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 76,
+      "elapsed_ms": 89,
       "tuples": 5,
       "memberships": 5
      },
@@ -3205,7 +3234,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 71,
+      "elapsed_ms": 81,
       "tuples": 2,
       "memberships": 2
      },
@@ -3213,7 +3242,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 73,
+      "elapsed_ms": 71,
       "tuples": 1,
       "memberships": 1
      }
@@ -3238,6 +3267,7 @@
   "id": "DV01_bag_count_with_ontology",
   "title": "COUNT(*) of exploration wellbores with drilling days, ontology on: 8 (Ontop 8; 104 before P5). P5: before the fix the prototype summed the disjuncts of the rewriting; Ontop 5.3.0 gives the value of the oracle",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     8
@@ -3259,10 +3289,10 @@
    {
     "wall_ms": 169,
     "timings": {
-     "dispatch_ms": 106,
+     "dispatch_ms": 103,
      "merge_ms": 0,
-     "total_ms": 161,
-     "algebra_ms": 0.2,
+     "total_ms": 159,
+     "algebra_ms": 0.5,
      "expanded_rows": 8
     },
     "error": "",
@@ -3271,7 +3301,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 93,
+      "elapsed_ms": 97,
       "tuples": 1,
       "memberships": 1
      },
@@ -3279,7 +3309,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 96,
+      "elapsed_ms": 99,
       "tuples": 1,
       "memberships": 1
      },
@@ -3287,7 +3317,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 100,
+      "elapsed_ms": 97,
       "tuples": 1,
       "memberships": 1
      }
@@ -3312,6 +3342,7 @@
   "id": "DV02_bag_sum_with_ontology",
   "title": "SUM of drilling days, ontology on: 355 (Ontop 355; 1775 before P5). P5: before the fix the prototype summed the disjuncts of the rewriting; Ontop 5.3.0 gives the value of the oracle",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     355
@@ -3331,12 +3362,12 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 150,
+    "wall_ms": 162,
     "timings": {
-     "dispatch_ms": 77,
+     "dispatch_ms": 78,
      "merge_ms": 0,
-     "total_ms": 139,
-     "algebra_ms": 0.7,
+     "total_ms": 151,
+     "algebra_ms": 0.6,
      "expanded_rows": 8
     },
     "error": "",
@@ -3345,7 +3376,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 72,
+      "elapsed_ms": 74,
       "tuples": 5,
       "memberships": 5
      },
@@ -3353,7 +3384,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 73,
+      "elapsed_ms": 70,
       "tuples": 2,
       "memberships": 2
      },
@@ -3361,7 +3392,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 69,
+      "elapsed_ms": 72,
       "tuples": 1,
       "memberships": 1
      }
@@ -3386,6 +3417,7 @@
   "id": "DV04_count_over_join_with_ontology",
   "title": "COUNT(*) of (exploration, development) pairs of the same company, ontology on: components joined through the saturated graphs",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     13
@@ -3405,11 +3437,11 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 170,
+    "wall_ms": 176,
     "timings": {
-     "dispatch_ms": 96,
+     "dispatch_ms": 99,
      "merge_ms": 0,
-     "total_ms": 160,
+     "total_ms": 166,
      "algebra_ms": 0.3,
      "expanded_rows": 13
     },
@@ -3419,7 +3451,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 95,
+      "elapsed_ms": 82,
       "tuples": 4,
       "memberships": 6
      },
@@ -3427,7 +3459,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 89,
+      "elapsed_ms": 87,
       "tuples": 4,
       "memberships": 4
      },
@@ -3435,7 +3467,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 87,
+      "elapsed_ms": 94,
       "tuples": 3,
       "memberships": 3
      }
@@ -3461,6 +3493,7 @@
   "id": "G14_avg_with_ontology",
   "title": "AVG is unaffected by the duplicated solutions of the rewriting (they weigh every value alike)",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     44.375
@@ -3480,12 +3513,12 @@
   "local_equals_global": false,
   "runs": [
    {
-    "wall_ms": 145,
+    "wall_ms": 162,
     "timings": {
-     "dispatch_ms": 72,
+     "dispatch_ms": 80,
      "merge_ms": 0,
-     "total_ms": 134,
-     "algebra_ms": 0.5,
+     "total_ms": 152,
+     "algebra_ms": 0.6,
      "expanded_rows": 8
     },
     "error": "",
@@ -3494,7 +3527,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 71,
+      "elapsed_ms": 70,
       "tuples": 5,
       "memberships": 5
      },
@@ -3502,7 +3535,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 66,
+      "elapsed_ms": 68,
       "tuples": 2,
       "memberships": 2
      },
@@ -3510,7 +3543,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 64,
+      "elapsed_ms": 74,
       "tuples": 1,
       "memberships": 1
      }
@@ -3535,6 +3568,7 @@
   "id": "G15_min_with_ontology",
   "title": "MIN ignores duplicated solutions",
   "category": "aggregate",
+  "oracle_violated": [],
   "oracle_global": [
    [
     25
@@ -3554,12 +3588,12 @@
   "local_equals_global": true,
   "runs": [
    {
-    "wall_ms": 221,
+    "wall_ms": 146,
     "timings": {
-     "dispatch_ms": 140,
+     "dispatch_ms": 73,
      "merge_ms": 0,
-     "total_ms": 210,
-     "algebra_ms": 0.4,
+     "total_ms": 135,
+     "algebra_ms": 0.3,
      "expanded_rows": 8
     },
     "error": "",
@@ -3568,7 +3602,7 @@
       "name": "A",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 122,
+      "elapsed_ms": 71,
       "tuples": 5,
       "memberships": 5
      },
@@ -3576,7 +3610,7 @@
       "name": "B",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 137,
+      "elapsed_ms": 68,
       "tuples": 2,
       "memberships": 2
      },
@@ -3584,7 +3618,7 @@
       "name": "C",
       "status": "usable",
       "detail": "",
-      "elapsed_ms": 64,
+      "elapsed_ms": 66,
       "tuples": 1,
       "memberships": 1
      }

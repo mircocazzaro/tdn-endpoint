@@ -1,0 +1,113 @@
+[
+ {
+  "id": "V_A3c",
+  "title": "The decisive query on a federation that breaks A3(c) (A3c)",
+  "category": "assumption violated",
+  "oracle_violated": [
+   [
+    "A3(c)",
+    "the reference layer differs between sites"
+   ]
+  ],
+  "oracle_global": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ],
+   [
+    "npd:company/7"
+   ],
+   [
+    "npd:company/8"
+   ]
+  ],
+  "oracle_local": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ]
+  ],
+  "hdn_v1": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ],
+   [
+    "npd:company/7"
+   ],
+   [
+    "npd:company/8"
+   ]
+  ],
+  "equal_to_global": true,
+  "local_equals_global": false,
+  "runs": [
+   {
+    "wall_ms": 373,
+    "timings": {
+     "dispatch_ms": 309,
+     "merge_ms": 0,
+     "total_ms": 365,
+     "algebra_ms": 0.4,
+     "expanded_rows": 13
+    },
+    "error": "",
+    "endpoints": [
+     {
+      "name": "A",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 305,
+      "tuples": 4,
+      "memberships": 6
+     },
+     {
+      "name": "B",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 284,
+      "tuples": 4,
+      "memberships": 4
+     },
+     {
+      "name": "C",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 292,
+      "tuples": 3,
+      "memberships": 3
+     }
+    ],
+    "used": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      "npd:company/5"
+     ],
+     [
+      "npd:company/6"
+     ],
+     [
+      "npd:company/7"
+     ],
+     [
+      "npd:company/8"
+     ]
+    ],
+    "components": [
+     "b0.c0",
+     "b0.c1"
+    ]
+   }
+  ]
+ }
+]

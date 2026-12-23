@@ -1,0 +1,77 @@
+[
+ {
+  "id": "D01_duplicate_source_rows",
+  "title": "Rows repeated in a site's table are one fact in the virtual graph: COUNT(*) counts solutions, not rows",
+  "category": "duplicates",
+  "oracle_violated": [],
+  "oracle_global": [
+   [
+    8
+   ]
+  ],
+  "oracle_local": [
+   [
+    8
+   ]
+  ],
+  "hdn_v1": [
+   [
+    8
+   ]
+  ],
+  "equal_to_global": true,
+  "local_equals_global": true,
+  "runs": [
+   {
+    "wall_ms": 250,
+    "timings": {
+     "dispatch_ms": 189,
+     "merge_ms": 0,
+     "total_ms": 242,
+     "algebra_ms": 0.2,
+     "expanded_rows": 8
+    },
+    "error": "",
+    "endpoints": [
+     {
+      "name": "A",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 181,
+      "tuples": 1,
+      "memberships": 1
+     },
+     {
+      "name": "B",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 185,
+      "tuples": 1,
+      "memberships": 1
+     },
+     {
+      "name": "C",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 172,
+      "tuples": 1,
+      "memberships": 1
+     }
+    ],
+    "used": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      8
+     ]
+    ],
+    "components": [
+     "b0.c0"
+    ]
+   }
+  ]
+ }
+]

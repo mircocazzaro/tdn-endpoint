@@ -1,0 +1,145 @@
+[
+ {
+  "id": "V_A3a",
+  "title": "The decisive query on a federation that breaks A3(a) (A3a)",
+  "category": "assumption violated",
+  "oracle_violated": [
+   [
+    "A3(a)",
+    "C: (ExplorationWellbore, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (wellborePurpose, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (wellboreDrillingDays, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (drillingOperatorCompany, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (explorationWellboreForField, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (DevelopmentWellbore, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (developmentWellboreForField, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (wellborePlannedContent, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(b)",
+    "local constants of different sites can coincide (A3(a) fails)"
+   ]
+  ],
+  "oracle_global": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ],
+   [
+    "npd:company/7"
+   ],
+   [
+    "npd:company/8"
+   ]
+  ],
+  "oracle_local": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ]
+  ],
+  "hdn_v1": [
+   [
+    "npd:company/5"
+   ],
+   [
+    "npd:company/6"
+   ],
+   [
+    "npd:company/7"
+   ],
+   [
+    "npd:company/8"
+   ]
+  ],
+  "equal_to_global": true,
+  "local_equals_global": false,
+  "runs": [
+   {
+    "wall_ms": 381,
+    "timings": {
+     "dispatch_ms": 317,
+     "merge_ms": 0,
+     "total_ms": 373,
+     "algebra_ms": 0.4,
+     "expanded_rows": 13
+    },
+    "error": "",
+    "endpoints": [
+     {
+      "name": "A",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 313,
+      "tuples": 4,
+      "memberships": 6
+     },
+     {
+      "name": "B",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 278,
+      "tuples": 4,
+      "memberships": 4
+     },
+     {
+      "name": "C",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 297,
+      "tuples": 3,
+      "memberships": 3
+     }
+    ],
+    "used": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      "npd:company/5"
+     ],
+     [
+      "npd:company/6"
+     ],
+     [
+      "npd:company/7"
+     ],
+     [
+      "npd:company/8"
+     ]
+    ],
+    "components": [
+     "b0.c0",
+     "b0.c1"
+    ]
+   }
+  ]
+ }
+]

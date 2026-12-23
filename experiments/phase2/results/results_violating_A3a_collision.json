@@ -1,0 +1,488 @@
+[
+ {
+  "id": "X01_count_exploration_wells",
+  "title": "COUNT(*) of exploration wellbores: x1 is one entity globally, two at the sites",
+  "category": "assumption violated (exposed)",
+  "oracle_violated": [
+   [
+    "A3(a)",
+    "A: (ExplorationWellbore, 1) is not filled by a template with prefix 'A:'"
+   ],
+   [
+    "A3(a)",
+    "A: (wellborePurpose, 1) is not filled by a template with prefix 'A:'"
+   ],
+   [
+    "A3(a)",
+    "A: (wellboreDrillingDays, 1) is not filled by a template with prefix 'A:'"
+   ],
+   [
+    "A3(a)",
+    "A: (drillingOperatorCompany, 1) is not filled by a template with prefix 'A:'"
+   ],
+   [
+    "A3(a)",
+    "A: (explorationWellboreForField, 1) is not filled by a template with prefix 'A:'"
+   ],
+   [
+    "A3(a)",
+    "A: (DevelopmentWellbore, 1) is not filled by a template with prefix 'A:'"
+   ],
+   [
+    "A3(a)",
+    "A: (developmentWellboreForField, 1) is not filled by a template with prefix 'A:'"
+   ],
+   [
+    "A3(a)",
+    "A: (wellborePlannedContent, 1) is not filled by a template with prefix 'A:'"
+   ],
+   [
+    "A3(a)",
+    "C: (ExplorationWellbore, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (wellborePurpose, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (wellboreDrillingDays, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (drillingOperatorCompany, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (explorationWellboreForField, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (DevelopmentWellbore, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (developmentWellboreForField, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (wellborePlannedContent, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(b)",
+    "local constants of different sites can coincide (A3(a) fails)"
+   ]
+  ],
+  "oracle_global": [
+   [
+    9
+   ]
+  ],
+  "oracle_local": [
+   [
+    10
+   ]
+  ],
+  "hdn_v1": [
+   [
+    10
+   ]
+  ],
+  "equal_to_global": false,
+  "local_equals_global": false,
+  "runs": [
+   {
+    "wall_ms": 235,
+    "timings": {
+     "dispatch_ms": 183,
+     "merge_ms": 0,
+     "total_ms": 228,
+     "algebra_ms": 0.4,
+     "expanded_rows": 10
+    },
+    "error": "",
+    "endpoints": [
+     {
+      "name": "A",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 179,
+      "tuples": 1,
+      "memberships": 1
+     },
+     {
+      "name": "B",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 166,
+      "tuples": 1,
+      "memberships": 1
+     },
+     {
+      "name": "C",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 170,
+      "tuples": 1,
+      "memberships": 1
+     }
+    ],
+    "used": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      10
+     ]
+    ],
+    "components": [
+     "b0.c0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "X02_purpose_and_days",
+  "title": "(purpose, days) pairs of one wellbore: the global graph combines the two sites' values of x1",
+  "category": "assumption violated (exposed)",
+  "oracle_violated": [
+   [
+    "A3(a)",
+    "A: (ExplorationWellbore, 1) is not filled by a template with prefix 'A:'"
+   ],
+   [
+    "A3(a)",
+    "A: (wellborePurpose, 1) is not filled by a template with prefix 'A:'"
+   ],
+   [
+    "A3(a)",
+    "A: (wellboreDrillingDays, 1) is not filled by a template with prefix 'A:'"
+   ],
+   [
+    "A3(a)",
+    "A: (drillingOperatorCompany, 1) is not filled by a template with prefix 'A:'"
+   ],
+   [
+    "A3(a)",
+    "A: (explorationWellboreForField, 1) is not filled by a template with prefix 'A:'"
+   ],
+   [
+    "A3(a)",
+    "A: (DevelopmentWellbore, 1) is not filled by a template with prefix 'A:'"
+   ],
+   [
+    "A3(a)",
+    "A: (developmentWellboreForField, 1) is not filled by a template with prefix 'A:'"
+   ],
+   [
+    "A3(a)",
+    "A: (wellborePlannedContent, 1) is not filled by a template with prefix 'A:'"
+   ],
+   [
+    "A3(a)",
+    "C: (ExplorationWellbore, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (wellborePurpose, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (wellboreDrillingDays, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (drillingOperatorCompany, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (explorationWellboreForField, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (DevelopmentWellbore, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (developmentWellboreForField, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(a)",
+    "C: (wellborePlannedContent, 1) is not filled by a template with prefix 'C:'"
+   ],
+   [
+    "A3(b)",
+    "local constants of different sites can coincide (A3(a) fails)"
+   ]
+  ],
+  "oracle_global": [
+   [
+    "B:wellbore/b1",
+    "WILDCAT",
+    60
+   ],
+   [
+    "B:wellbore/b2",
+    "APPRAISAL",
+    30
+   ],
+   [
+    "wellbore/a1",
+    "WILDCAT",
+    40
+   ],
+   [
+    "wellbore/a2",
+    "WILDCAT",
+    55
+   ],
+   [
+    "wellbore/a3",
+    "APPRAISAL",
+    30
+   ],
+   [
+    "wellbore/a4",
+    "WILDCAT",
+    70
+   ],
+   [
+    "wellbore/a5",
+    "APPRAISAL",
+    25
+   ],
+   [
+    "wellbore/c1",
+    "WILDCAT",
+    45
+   ],
+   [
+    "wellbore/x1",
+    "APPRAISAL",
+    40
+   ],
+   [
+    "wellbore/x1",
+    "APPRAISAL",
+    60
+   ],
+   [
+    "wellbore/x1",
+    "WILDCAT",
+    40
+   ],
+   [
+    "wellbore/x1",
+    "WILDCAT",
+    60
+   ]
+  ],
+  "oracle_local": [
+   [
+    "B:wellbore/b1",
+    "WILDCAT",
+    60
+   ],
+   [
+    "B:wellbore/b2",
+    "APPRAISAL",
+    30
+   ],
+   [
+    "wellbore/a1",
+    "WILDCAT",
+    40
+   ],
+   [
+    "wellbore/a2",
+    "WILDCAT",
+    55
+   ],
+   [
+    "wellbore/a3",
+    "APPRAISAL",
+    30
+   ],
+   [
+    "wellbore/a4",
+    "WILDCAT",
+    70
+   ],
+   [
+    "wellbore/a5",
+    "APPRAISAL",
+    25
+   ],
+   [
+    "wellbore/c1",
+    "WILDCAT",
+    45
+   ],
+   [
+    "wellbore/x1",
+    "APPRAISAL",
+    60
+   ],
+   [
+    "wellbore/x1",
+    "WILDCAT",
+    40
+   ]
+  ],
+  "hdn_v1": [
+   [
+    "B:wellbore/b1",
+    "WILDCAT",
+    60
+   ],
+   [
+    "B:wellbore/b2",
+    "APPRAISAL",
+    30
+   ],
+   [
+    "wellbore/a1",
+    "WILDCAT",
+    40
+   ],
+   [
+    "wellbore/a2",
+    "WILDCAT",
+    55
+   ],
+   [
+    "wellbore/a3",
+    "APPRAISAL",
+    30
+   ],
+   [
+    "wellbore/a4",
+    "WILDCAT",
+    70
+   ],
+   [
+    "wellbore/a5",
+    "APPRAISAL",
+    25
+   ],
+   [
+    "wellbore/c1",
+    "WILDCAT",
+    45
+   ],
+   [
+    "wellbore/x1",
+    "APPRAISAL",
+    60
+   ],
+   [
+    "wellbore/x1",
+    "WILDCAT",
+    40
+   ]
+  ],
+  "equal_to_global": false,
+  "local_equals_global": false,
+  "runs": [
+   {
+    "wall_ms": 216,
+    "timings": {
+     "dispatch_ms": 143,
+     "merge_ms": 0,
+     "total_ms": 209,
+     "algebra_ms": 0.6,
+     "expanded_rows": 10
+    },
+    "error": "",
+    "endpoints": [
+     {
+      "name": "A",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 135,
+      "tuples": 6,
+      "memberships": 6
+     },
+     {
+      "name": "B",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 139,
+      "tuples": 2,
+      "memberships": 2
+     },
+     {
+      "name": "C",
+      "status": "usable",
+      "detail": "",
+      "elapsed_ms": 132,
+      "tuples": 2,
+      "memberships": 2
+     }
+    ],
+    "used": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      "B:wellbore/b1",
+      "WILDCAT",
+      60
+     ],
+     [
+      "B:wellbore/b2",
+      "APPRAISAL",
+      30
+     ],
+     [
+      "wellbore/a1",
+      "WILDCAT",
+      40
+     ],
+     [
+      "wellbore/a2",
+      "WILDCAT",
+      55
+     ],
+     [
+      "wellbore/a3",
+      "APPRAISAL",
+      30
+     ],
+     [
+      "wellbore/a4",
+      "WILDCAT",
+      70
+     ],
+     [
+      "wellbore/a5",
+      "APPRAISAL",
+      25
+     ],
+     [
+      "wellbore/c1",
+      "WILDCAT",
+      45
+     ],
+     [
+      "wellbore/x1",
+      "APPRAISAL",
+      60
+     ],
+     [
+      "wellbore/x1",
+      "WILDCAT",
+      40
+     ]
+    ],
+    "components": [
+     "b0.c0"
+    ]
+   }
+  ]
+ }
+]
