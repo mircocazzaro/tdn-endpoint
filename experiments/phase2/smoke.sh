@@ -20,7 +20,7 @@ MAP=""
 for s in "${SITES[@]}"; do
   svc="ep-$(echo "$s" | tr 'A-Z' 'a-z')"
   echo "== configuring site $s on $svc"
-  docker compose exec -T "$svc" rm -rf /tmp/p2
+  docker compose exec -T -u root "$svc" rm -rf /tmp/p2     # docker cp creates it as root
   docker compose cp "generated/$FED" "$svc:/tmp/p2"
   docker compose cp setup_site.py "$svc:/tmp/p2/setup_site.py"
   docker compose exec -T "$svc" python /tmp/p2/setup_site.py --dir /tmp/p2 --site "$s"
@@ -28,11 +28,11 @@ for s in "${SITES[@]}"; do
 done
 MAP=${MAP#,}
 echo "== Central"
-docker compose exec -T central rm -rf /tmp/p2
+docker compose exec -T -u root central rm -rf /tmp/p2 "/tmp/results_$FED.json"
 docker compose cp "generated/$FED" "central:/tmp/p2"
 docker compose cp setup_central.py central:/tmp/p2/setup_central.py
 docker compose cp run_queries.py central:/tmp/p2/run_queries.py
 docker compose exec -T central python /tmp/p2/setup_central.py --sites "$MAP"
-docker compose exec -T central python /tmp/p2/run_queries.py --dir /tmp/p2 --out "/tmp/p2/results_$FED.json" ${EXTRA[@]+"${EXTRA[@]}"}
-docker compose cp "central:/tmp/p2/results_$FED.json" "results/results_$FED.json"
+docker compose exec -T central python /tmp/p2/run_queries.py --dir /tmp/p2 --out "/tmp/results_$FED.json" ${EXTRA[@]+"${EXTRA[@]}"}
+docker compose cp "central:/tmp/results_$FED.json" "results/results_$FED.json"
 echo "saved results/results_$FED.json"
