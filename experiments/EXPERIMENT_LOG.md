@@ -137,6 +137,16 @@ Per ogni federazione `smoke.sh` costruisce il database DuckDB di ogni sito, inst
 **HDN v1** con **HDN originale** (risposta locale di ogni sito e unione) e con un **sistema centralizzato** (un solo Ontop su tutti i dati),
 misurando latenza (ripetuta) e quantità di dati in uscita dai siti. Da confermare con l'utente: con cosa si confronta esattamente HDN.
 
+**Stato:** strumenti pronti e provati in locale, non ancora girati sul server.
+* Central registra i byte della risposta di ogni endpoint e può interrogarne un sottoinsieme (`04d4fb6`).
+* `phase2/run_modes.py` misura v1, legacy e centralizzato a turno, con riscaldamento e ripetizioni; `phase34.sh` configura gli endpoint
+  (compreso `ep-all`, con i dati di tutti i siti) e lancia la misura.
+* Dati: `base` (minuscoli) e `base_x100` (100 volte i pozzi, circa 1.500).
+* Provato in locale con un solo endpoint nei tre ruoli: 34/34 uguali al riferimento nei tre modi, byte misurati. A dati minuscoli la
+  risposta v1 pesa 1–5 KB contro 30–1.600 B delle altre: il piano (testo della query, BGP, atomi) è un costo fisso di circa 2 KB; a scala
+  maggiore sono i dati a contare. Da verificare sul server con i siti separati.
+* L'arbitro a scala ×100 impiega fino a 28 s per query (6–8 minuti in tutto): fuori dalle misure.
+
 (Questa sezione si completa quando ci sono i numeri.)
 
 ---

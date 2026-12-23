@@ -1,4 +1,4 @@
-# Ambiente degli esperimenti HDN (Fase 2 in poi): un Central e tre endpoint su una rete Docker privata.
+# Ambiente degli esperimenti HDN (Fase 2 in poi): un Central, tre endpoint (ep-a, ep-b, ep-c) e un endpoint centralizzato (ep-all) su una rete Docker privata.
 #
 # NON e' il compose di produzione di Central (quello apre un tunnel ssh e pubblica porte): questo ha un nome di progetto
 # proprio (hdnexp), non pubblica nulla all'esterno e puo' essere distrutto e ricreato senza toccare altri container.
@@ -45,6 +45,9 @@ services:
   ep-c:
     <<: *endpoint
     hostname: ep-c
+  ep-all:                     # the centralised baseline of phases 3-4: one endpoint that holds every site's data
+    <<: *endpoint
+    hostname: ep-all
 
 networks:
   hdn:

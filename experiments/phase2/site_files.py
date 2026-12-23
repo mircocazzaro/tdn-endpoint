@@ -37,6 +37,7 @@ SLUGS = {"NPD decisive example (2 sites)": "decisive", "NPD base federation (3 s
          "NPD base federation, violating A3b_leak": "violating_A3b_leak",
          "NPD base federation, violating A3c": "violating_A3c",
          "NPD base federation, violating A4": "violating_A4"}
+SCALES = [100]          # extra scaled copies of the base federation, for the latency and data-volume experiments
 PLACEHOLDER = re.compile(r"\{[A-Za-z_][A-Za-z0-9_]*\}")
 
 
@@ -164,7 +165,47 @@ def profile(fed):
             "site_prefixes": prefixes}
 
 
-def write_federation(slug, fed, selected):
+def scale_federation(fed, k):
+    """The federation with every wellbore row repeated ``k`` times under new ids (a1 -> a1_0 ... a1_{k-1}).
+
+    The company master data (the replicated reference layer) is not repeated. Answers that count wellbores
+    grow with ``k``; answers about companies, fields or values stay the same."""
+    out = copy.deepcopy(fed)
+    out["name"] = f"{fed['name']} x{k}"
+    for s_ in out["sites"]:
+        for name, t in out["siteInfo"][s_]["tables"].items():
+            if name == "company":
+                continue
+            t["rows"] = [[f"{r[0]}_{i}"] + r[1:] for i in range(k) for r in t["rows"]]
+    return out
+
+
+def centralized(fed):
+    """The 'site' ALL that holds the data of every site in one database: the centralised (OBDF) baseline.
+
+    Its tables are the union of the sites' tables with a ``site`` column, and its mapping builds the same IRIs
+    (``{site}:wellbore/{id}``), so it answers every query of the federation with the same terms as the sites."""
+    first = fed["sites"][0]
+    prefix = fed["siteInfo"][first]["prefix"]
+    tables = {}
+    for s_ in fed["sites"]:
+        for name, t in fed["siteInfo"][s_]["tables"].items():
+            if name == "company":
+                known = {r[0] for r in tables.get(name, {"rows": []})["rows"]}
+                tab = tables.setdefault(name, {"cols": t["cols"], "rows": []})
+                tab["rows"] += [r for r in t["rows"] if r[0] not in known]
+            else:
+                tab = tables.setdefault(name, {"cols": t["cols"] + ["site"], "rows": []})
+                tab["rows"] += [r + [s_] for r in t["rows"]]
+    mappings = copy.deepcopy(fed["siteInfo"][first]["mappings"])
+    for m in mappings:
+        for a in m["args"]:
+            if a.get("tpl", "").startswith(prefix):
+                a["tpl"] = "{site}:" + a["tpl"][len(prefix):]
+    return {"name": "centralised", "prefix": "", "tables": tables, "mappings": mappings}
+
+
+def write_federation(slug, fed, selected, with_all=False):
     d = OUT / slug
     if d.exists():
         shutil.rmtree(d)
@@ -172,6 +213,11 @@ def write_federation(slug, fed, selected):
     for s in fed["sites"]:
         (d / f"site_{s}.sql").write_text("\n".join(site_sql(fed["siteInfo"][s])) + "\n", encoding="utf-8")
         (d / f"site_{s}.obda").write_text(site_mapping(fed, s), encoding="utf-8")
+    if with_all:
+        info = centralized(fed)
+        (d / "site_ALL.sql").write_text("\n".join(site_sql(info)) + "\n", encoding="utf-8")
+        (d / "site_ALL.obda").write_text(site_mapping({"siteInfo": {"ALL": info}, "signature": fed["signature"]}, "ALL"),
+                                         encoding="utf-8")
     (d / "ontology.ttl").write_text(ontology_ttl(fed), encoding="utf-8")
     (d / "catalog.json").write_text(json.dumps(catalog(selected), indent=1) + "\n", encoding="utf-8")
     (d / "profile.json").write_text(json.dumps(profile(fed), indent=1) + "\n", encoding="utf-8")
@@ -215,8 +261,13 @@ if __name__ == "__main__":
         if fed is None:        # Phase 1 ran these without the ontology; the endpoints always have it
             fed = copy.deepcopy(selected[0]["federation"])
             fed["ontology"], fed["negative"] = npd.ontology()
-        d = write_federation(slug, fed, selected)
+        d = write_federation(slug, fed, selected, with_all=(slug == "base"))
         print(f"{slug}: {len(selected)} queries, {len(fed['sites'])} sites -> {d.relative_to(HERE)}")
+        if slug == "base":
+            for k in SCALES:
+                big = scale_federation(fed, k)
+                d = write_federation(f"base_x{k}", big, selected, with_all=True)
+                print(f"base_x{k}: {len(selected)} queries, {sum(len(t['rows']) for s_ in big['sites'] for n, t in big['siteInfo'][s_]['tables'].items() if n != 'company')} wellbore rows -> {d.relative_to(HERE)}")
     fed, extra = collision_federation()
     d = write_federation("violating_A3a_collision", fed, extra)
     print(f"violating_A3a_collision: {len(extra)} queries, {len(fed['sites'])} sites -> {d.relative_to(HERE)}")

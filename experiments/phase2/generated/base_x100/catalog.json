@@ -1,0 +1,230 @@
+{
+ "version": 1,
+ "prologue": "",
+ "templates": [
+  {
+   "key": "L01_wildcat_wells",
+   "level": 1,
+   "description": "Exploration wellbores with purpose WILDCAT",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?w WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose> \"WILDCAT\" .\n}"
+  },
+  {
+   "key": "L02_wells_of_company",
+   "level": 1,
+   "description": "Wellbores drilled by company 5",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?w WHERE {\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> <urn:npd:npd:company/5> .\n}"
+  },
+  {
+   "key": "L03_purpose_and_operator",
+   "level": 1,
+   "description": "Appraisal exploration wellbores and their operator",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?w ?c WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose> \"APPRAISAL\" .\n}"
+  },
+  {
+   "key": "L04_join_through_reference",
+   "level": 1,
+   "description": "Operator short name: the join goes through the replicated reference layer",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?w ?s WHERE {\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?c <http://sws.ifi.uio.no/vocab/npd-v2#shortName> ?s .\n}"
+  },
+  {
+   "key": "L06_wellbore_via_ontology",
+   "level": 1,
+   "description": "Wellbore(?w): the subclasses of Wellbore answer through the ontology",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?w WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#Wellbore> .\n}"
+  },
+  {
+   "key": "J02_both_kinds_three_sites",
+   "level": 1,
+   "description": "The same query on the three-site base federation",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?c WHERE {\n  ?w1 a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w2 a <http://sws.ifi.uio.no/vocab/npd-v2#DevelopmentWellbore> .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n}"
+  },
+  {
+   "key": "J03_shared_field",
+   "level": 1,
+   "description": "Fields that have both an exploration and a development wellbore",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?f WHERE {\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#explorationWellboreForField> ?f .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#developmentWellboreForField> ?f .\n}"
+  },
+  {
+   "key": "J04_three_components",
+   "level": 1,
+   "description": "Companies with a WILDCAT exploration, an OIL development and an APPRAISAL exploration wellbore",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?c WHERE {\n  ?w1 a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose> \"WILDCAT\" .\n  ?w2 a <http://sws.ifi.uio.no/vocab/npd-v2#DevelopmentWellbore> .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#wellborePlannedContent> \"OIL\" .\n  ?w3 a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w3 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w3 <http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose> \"APPRAISAL\" .\n}"
+  },
+  {
+   "key": "J05_join_and_reference",
+   "level": 1,
+   "description": "Short names of companies with both kinds of wellbore: two components and a reference atom",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?s WHERE {\n  ?w1 a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w2 a <http://sws.ifi.uio.no/vocab/npd-v2#DevelopmentWellbore> .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?c <http://sws.ifi.uio.no/vocab/npd-v2#shortName> ?s .\n}"
+  },
+  {
+   "key": "J06_same_drilling_days",
+   "level": 1,
+   "description": "Pairs of exploration wellbores with the same drilling days (join on a shared literal)",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?w1 ?w2 WHERE {\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n}"
+  },
+  {
+   "key": "J07_two_kinds_exist",
+   "level": 1,
+   "description": "ASK: is there a WILDCAT exploration wellbore and a GAS development wellbore? (no shared variable)",
+   "params": {},
+   "sparql": "ASK {\n  ?w1 a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose> \"WILDCAT\" .\n  ?w2 a <http://sws.ifi.uio.no/vocab/npd-v2#DevelopmentWellbore> .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#wellborePlannedContent> \"GAS\" .\n}"
+  },
+  {
+   "key": "U01_union_local",
+   "level": 1,
+   "description": "Companies with a WILDCAT exploration or a GAS development wellbore",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?c WHERE {\n{\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose> \"WILDCAT\" .\n} UNION {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#DevelopmentWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellborePlannedContent> \"GAS\" .\n}\n}"
+  },
+  {
+   "key": "F01_filter_inside_component",
+   "level": 1,
+   "description": "Exploration wellbores drilled for at least 50 days",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?w ?d WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n  FILTER(?d >= \"50\"^^<http://www.w3.org/2001/XMLSchema#integer>)\n}"
+  },
+  {
+   "key": "F02_filter_across_components",
+   "level": 1,
+   "description": "Pairs of wellbores of the same company where the first took fewer drilling days than the second",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?w1 ?w2 WHERE {\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d1 .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d2 .\n  FILTER(?d1 < ?d2)\n}"
+  },
+  {
+   "key": "Z01_no_such_company",
+   "level": 1,
+   "description": "Wellbores of a company that appears nowhere",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?w WHERE {\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> <urn:npd:npd:company/99> .\n}"
+  },
+  {
+   "key": "Z02_empty_cross_site_join",
+   "level": 1,
+   "description": "A join across components that has no answer (no INJECTION purpose anywhere)",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?c WHERE {\n  ?w1 a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose> \"INJECTION\" .\n  ?w2 a <http://sws.ifi.uio.no/vocab/npd-v2#DevelopmentWellbore> .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n}"
+  },
+  {
+   "key": "G01_avg_unequal_sites",
+   "level": 1,
+   "description": "Mean drilling days: sites of size 5, 2 and 1",
+   "params": {},
+   "sparql": "SELECT (AVG(?d) AS ?avg) WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n}"
+  },
+  {
+   "key": "G02_count_distinct_shared_values",
+   "level": 1,
+   "description": "Number of distinct operator companies (shared codes)",
+   "params": {},
+   "sparql": "SELECT (COUNT(DISTINCT ?c) AS ?n) WHERE {\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n}"
+  },
+  {
+   "key": "G03_count_distinct_local",
+   "level": 1,
+   "description": "Number of distinct exploration wellbores (local codes)",
+   "params": {},
+   "sparql": "SELECT (COUNT(DISTINCT ?w) AS ?n) WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n}"
+  },
+  {
+   "key": "G04_count_per_purpose",
+   "level": 1,
+   "description": "COUNT of drilling-day values per purpose",
+   "params": {},
+   "sparql": "SELECT ?p (COUNT(?d) AS ?n) WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose> ?p .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n}\nGROUP BY ?p"
+  },
+  {
+   "key": "G05_sum_per_purpose",
+   "level": 1,
+   "description": "SUM of drilling days per purpose",
+   "params": {},
+   "sparql": "SELECT ?p (SUM(?d) AS ?s) WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose> ?p .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n}\nGROUP BY ?p"
+  },
+  {
+   "key": "G06_min_per_purpose",
+   "level": 1,
+   "description": "MIN of drilling days per purpose",
+   "params": {},
+   "sparql": "SELECT ?p (MIN(?d) AS ?m) WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose> ?p .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n}\nGROUP BY ?p"
+  },
+  {
+   "key": "G07_max_per_purpose",
+   "level": 1,
+   "description": "MAX of drilling days per purpose",
+   "params": {},
+   "sparql": "SELECT ?p (MAX(?d) AS ?m) WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose> ?p .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n}\nGROUP BY ?p"
+  },
+  {
+   "key": "G09_having",
+   "level": 1,
+   "description": "Companies with at least 2 wellbores: each has one per site, so a local HAVING removes them",
+   "params": {},
+   "sparql": "SELECT ?c (COUNT(DISTINCT ?w) AS ?n) WHERE {\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n}\nGROUP BY ?c\nHAVING (COUNT(DISTINCT ?w) >= 2)"
+  },
+  {
+   "key": "G10_count_over_join",
+   "level": 1,
+   "description": "Number of (exploration, development) wellbore pairs of the same company: eager counting",
+   "params": {},
+   "sparql": "SELECT (COUNT(*) AS ?n) WHERE {\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w1 a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w2 a <http://sws.ifi.uio.no/vocab/npd-v2#DevelopmentWellbore> .\n}"
+  },
+  {
+   "key": "G11_avg_over_join",
+   "level": 1,
+   "description": "Mean drilling days over those pairs: no merge is exact, the join is rebuilt",
+   "params": {},
+   "sparql": "SELECT (AVG(?d) AS ?avg) WHERE {\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w1 a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w2 a <http://sws.ifi.uio.no/vocab/npd-v2#DevelopmentWellbore> .\n}"
+  },
+  {
+   "key": "G12_replicated_reference_in_a_bag",
+   "level": 1,
+   "description": "Wellbores per operator short name: the replicated reference layer must not multiply the count",
+   "params": {},
+   "sparql": "SELECT ?s (COUNT(*) AS ?n) WHERE {\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?c <http://sws.ifi.uio.no/vocab/npd-v2#shortName> ?s .\n}\nGROUP BY ?s"
+  },
+  {
+   "key": "G13_core_keeps_the_bag",
+   "level": 1,
+   "description": "Wellbore pairs per company with COUNT(*): the core folds the second wellbore onto the first, the bag semantics must still count pairs",
+   "params": {},
+   "sparql": "SELECT ?c (COUNT(*) AS ?n) WHERE {\n  ?w1 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n  ?w2 <http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany> ?c .\n}\nGROUP BY ?c"
+  },
+  {
+   "key": "D02_same_value_at_every_site",
+   "level": 1,
+   "description": "The same drilling-day value at several sites: DISTINCT must keep one, the bag must keep them all",
+   "params": {},
+   "sparql": "SELECT (COUNT(DISTINCT ?d) AS ?n) WHERE {\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n}"
+  },
+  {
+   "key": "DV01_bag_count_with_ontology",
+   "level": 1,
+   "description": "COUNT(*) of exploration wellbores with drilling days, ontology on: 8 (Ontop 8; 104 before P5). P5: before the fix the prototype summed the disjuncts of the rewriting; Ontop 5.3.0 gives the value of the oracle",
+   "params": {},
+   "sparql": "SELECT (COUNT(*) AS ?n) WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n}"
+  },
+  {
+   "key": "DV02_bag_sum_with_ontology",
+   "level": 1,
+   "description": "SUM of drilling days, ontology on: 355 (Ontop 355; 1775 before P5). P5: before the fix the prototype summed the disjuncts of the rewriting; Ontop 5.3.0 gives the value of the oracle",
+   "params": {},
+   "sparql": "SELECT (SUM(?d) AS ?s) WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n}"
+  },
+  {
+   "key": "G15_min_with_ontology",
+   "level": 1,
+   "description": "MIN ignores duplicated solutions",
+   "params": {},
+   "sparql": "SELECT (MIN(?d) AS ?m) WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n}"
+  }
+ ]
+}

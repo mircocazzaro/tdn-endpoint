@@ -71,3 +71,33 @@ dati nessun identificatore compare in due siti. `violating_A3a_collision` costru
 prefissano i loro pozzi e entrambi hanno un pozzo `x1`, che per il grafo globale è un'unica entità e per i siti sono due pozzi
 diversi. Il conteggio dei pozzi di esplorazione fa 9 sul grafo globale e 10 sommando i siti; le coppie (scopo, giorni) di `x1`
 si combinano solo nel grafo globale. Un sistema senza controllo delle ipotesi risponde 10, senza avvisare.
+
+## Fasi 3-4: latenza e dati in uscita
+
+`phase34.sh <federazione>` misura **tre modi** di rispondere alle stesse query, tutti visti da Central con lo stesso stack HTTP:
+
+| Modo | Cosa è |
+|---|---|
+| `v1` | il protocollo nuovo: gli endpoint mandano le componenti, Central ricompone |
+| `legacy` | HDN così com'è: ogni sito risponde da solo alla query intera, Central unisce (unione; media delle medie, somma, min, max per gli aggregati) |
+| `central` | il riferimento centralizzato (OBDF): **un solo** endpoint (`ep-all`) con i dati di tutti i siti |
+
+Gli endpoint rispondono nel formato storico se la richiesta ha un campo `analytics_key` (il percorso che tengono per le pagine di
+analytics): lo uso per ottenere le risposte legacy e centralizzata senza riavviare nulla. Per ogni query i tre modi girano a turno,
+`--warmup` volte non registrate (default 2) e `--repeat` volte registrate (default 10), così un cambio di carico della macchina
+tocca i tre allo stesso modo. Registrati: tempo visto da Central, **byte della risposta di ogni endpoint** (quello che esce dal sito),
+tuple, i tempi interni di Central, il carico della macchina e se la risposta coincide con l'oracolo.
+
+Due federazioni: `base` (le 34 query, dati minuscoli) e `base_x100` (la stessa con 100 volte i pozzi: circa 1.500 pozzi in 3 siti).
+Il costo una tantum di centralizzare i dati è `centralization_csv_bytes` nel file dei risultati.
+
+```bash
+cd ~/hdn-exp/central-tdn && git pull                 # Central ora registra i byte delle risposte
+cd ~/hdn-exp/tdn-endpoint && git pull
+cd experiments/phase2
+docker compose build central && docker compose up -d     # ricostruisce Central e aggiunge ep-all
+./phase34.sh base_x100 --only J02_both_kinds_three_sites --repeat 3     # prova veloce
+./phase34.sh base --repeat 10
+./phase34.sh base_x100 --repeat 10
+```
+
