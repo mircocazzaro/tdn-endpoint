@@ -131,23 +131,27 @@ Per ogni federazione `smoke.sh` costruisce il database DuckDB di ogni sito, inst
 
 ---
 
-## Fase 3–4: latenza e dati in uscita (in preparazione)
+## Fase 3–4: HDN contro OBDF (in preparazione)
 
-**Piano proposto (l'utente ha detto "partiamo" senza scegliere tra le alternative; ho assunto la mia proposta):** stesse query della Fase 2, stessi risultati, ma confrontando
-**HDN v1** con **HDN originale** (risposta locale di ogni sito e unione) e con un **sistema centralizzato** (un solo Ontop su tutti i dati),
-misurando latenza (ripetuta) e quantità di dati in uscita dai siti. Da confermare con l'utente: con cosa si confronta esattamente HDN.
+**Disegno (deciso dall'utente):** le stesse query della Fase 2, con la stessa federazione (3 siti, ciascuno con lo stesso DuckDB e gli stessi dati) e
+la stessa ontologia, ma risposte da **OBDF = Ontop su Dremio** (Dremio con il connettore ARP per DuckDB dell'UNIBZ). Si deve mostrare che HDN risponde
+allo stesso modo, in meno tempo e facendo uscire meno dati, misurati sia in tuple sia in byte.
 
-**Stato:** strumenti pronti e provati in locale, non ancora girati sul server.
-* Central registra i byte della risposta di ogni endpoint e può interrogarne un sottoinsieme (`04d4fb6`).
-* `phase2/run_modes.py` misura v1, legacy e centralizzato a turno, con riscaldamento e ripetizioni; `phase34.sh` configura gli endpoint
-  (compreso `ep-all`, con i dati di tutti i siti) e lancia la misura.
-* Dati: `base` (minuscoli) e `base_x100` (100 volte i pozzi, circa 1.500).
-* Provato in locale con un solo endpoint nei tre ruoli: 34/34 uguali al riferimento nei tre modi, byte misurati. A dati minuscoli la
-  risposta v1 pesa 1–5 KB contro 30–1.600 B delle altre: il piano (testo della query, BGP, atomi) è un costo fisso di circa 2 KB; a scala
-  maggiore sono i dati a contare. Da verificare sul server con i siti separati.
-* L'arbitro a scala ×100 impiega fino a 28 s per query (6–8 minuti in tutto): fuori dalle misure.
+* Dremio 24.1 (l'unica versione su cui il connettore funziona, come annotato nel suo `pom.xml`), costruito dal sorgente in `phase2/obdf/Dockerfile.dremio`; container nostro nel
+  progetto `hdnexp`, nessuna porta pubblicata.
+* Schema virtuale `hdn` con gli stessi nomi di tabella dei siti; ogni tabella è `SELECT * FROM A UNION ALL B UNION ALL C`. **Eccezione:** lo strato di riferimento (`company`),
+  replicato in ogni sito (A3(c)), si legge da UN sito; l'unione delle repliche conterebbe ogni compagnia tre volte.
+* Mapping: quello dei siti con i nomi di tabella qualificati e senza il segmento del sito negli IRI dei pozzi (la vista unione non ha la colonna del sito; gli id portano già il sito, A3(a)).
+  Il confronto normalizza lo stesso segmento.
+* File DuckDB: copie byte per byte dei file degli endpoint (DuckDB ammette un solo processo che apre il file, e gli endpoint lo tengono aperto).
+* Dati in uscita: HDN = tuple e byte delle risposte dei siti a Central; OBDF = righe e byte letti da Dremio dalle sorgenti (`rows_scanned`, `bytes_scanned` del record del job,
+  una corsa in più non cronometrata per query). I DuckDB sono incorporati, quindi non c'è un tratto di rete da contare; i byte di Dremio sono la dimensione in memoria (Arrow), non sul filo.
+* Latenza: tempo di chiamata, riscaldamento e ripetizioni, i due sistemi a turno.
+* Strumenti: `phase2/obdf/{Dockerfile.dremio,obdf_files.py,setup_dremio.py,obdf.sh}`, `phase2/run_obdf.py`, `phase2/phase34.sh`. Il confronto "HDN originale" e il database centralizzato
+  della prima versione del piano sono stati tolti.
 
-(Questa sezione si completa quando ci sono i numeri.)
+**Stato:** scritto, non ancora eseguito (Docker non è attivo in locale). Si parte da una prova con i tre DuckDB visti da Dremio (`obdf.sh probe`); da verificare: il nome dello schema che
+Dremio dà alle tabelle DuckDB, le colonne di `sys.jobs_recent`, il percorso del driver JDBC di Dremio, le maiuscole dei nomi di colonna in Ontop.
 
 ---
 

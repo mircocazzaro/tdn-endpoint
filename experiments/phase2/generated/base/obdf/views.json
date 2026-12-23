@@ -1,0 +1,23 @@
+{
+ "schema": "hdn",
+ "sites": [
+  "A",
+  "B",
+  "C"
+ ],
+ "views": {
+  "wellbore_exploration": [
+   "A",
+   "B",
+   "C"
+  ],
+  "wellbore_development": [
+   "A",
+   "B",
+   "C"
+  ],
+  "company": [
+   "A"
+  ]
+ }
+}

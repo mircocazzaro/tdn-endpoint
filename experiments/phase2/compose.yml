@@ -31,6 +31,7 @@ services:
     mem_limit: ${CENTRAL_MEM:-8g}
     environment:
       HDN_MANAGER_PASSWORD: ${HDN_MANAGER_PASSWORD:?imposta HDN_MANAGER_PASSWORD in .env}
+      DREMIO_PASSWORD: ${DREMIO_PASSWORD:?imposta DREMIO_PASSWORD in .env}
     volumes:
       - central-state:/app/state
     ports:
@@ -45,9 +46,30 @@ services:
   ep-c:
     <<: *endpoint
     hostname: ep-c
-  ep-all:                     # the centralised baseline of phases 3-4: one endpoint that holds every site's data
+  # Phases 3-4, the OBDF side: Dremio (with the DuckDB connector) over copies of the sites' DuckDB files, and Ontop on Dremio.
+  # Nothing is published: Dremio's ports (9047 UI/REST, 31010 JDBC) are reachable from the other containers only.
+  dremio:
+    build:
+      context: obdf
+      dockerfile: Dockerfile.dremio
+    image: hdnexp-dremio
+    restart: "no"
+    networks: [hdn]
+    hostname: dremio
+    cpus: ${DREMIO_CPUS:-4}
+    mem_limit: ${DREMIO_MEM:-8g}
+    environment:
+      DREMIO_MAX_HEAP_MEMORY_SIZE_MB: "3072"
+      DREMIO_MAX_DIRECT_MEMORY_SIZE_MB: "3072"
+    volumes:
+      - dremio-data:/var/lib/dremio
+      - obdf-db:/obdf-db
+  ep-obdf:                    # Ontop on Dremio: the endpoint image only for its Java and Ontop; none of its web services is used
     <<: *endpoint
-    hostname: ep-all
+    hostname: ep-obdf
+    command: ["sleep", "infinity"]
+    environment:
+      DREMIO_PASSWORD: ${DREMIO_PASSWORD:?imposta DREMIO_PASSWORD in .env}
 
 networks:
   hdn:
@@ -55,3 +77,5 @@ networks:
 
 volumes:
   central-state:
+  dremio-data:
+  obdf-db:

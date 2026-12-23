@@ -1,0 +1,15 @@
+# Dremio 24.1 with the DuckDB ARP connector of UNIBZ (https://gitlab.inf.unibz.it/obdf/util/dremio-connector-duckdb).
+# The connector works with Dremio 24.0/24.1 only (its pom records timeouts with 24.2/24.3 and a segfault with 25).
+FROM maven:3.9-eclipse-temurin-8 AS build
+RUN apt-get update && apt-get install -y --no-install-recommends git curl ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN git clone --depth 1 --branch 24.1.0 https://gitlab.inf.unibz.it/obdf/util/dremio-connector-duckdb /src
+WORKDIR /src
+RUN mvn -q -B clean package -DskipTests && ls -l target/*.jar
+# the same DuckDB JDBC driver that the HDN endpoints' Ontop uses
+RUN curl -fsSL -o /duckdb_jdbc.jar https://repo1.maven.org/maven2/org/duckdb/duckdb_jdbc/1.1.3/duckdb_jdbc-1.1.3.jar
+
+FROM dremio/dremio-oss:24.1.0
+USER root
+COPY --from=build /src/target/dremio-connector-duckdb-24.1.0.jar /opt/dremio/jars/3rdparty/
+COPY --from=build /duckdb_jdbc.jar /opt/dremio/jars/3rdparty/
+USER dremio

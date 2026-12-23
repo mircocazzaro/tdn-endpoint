@@ -72,32 +72,21 @@ prefissano i loro pozzi e entrambi hanno un pozzo `x1`, che per il grafo globale
 diversi. Il conteggio dei pozzi di esplorazione fa 9 sul grafo globale e 10 sommando i siti; le coppie (scopo, giorni) di `x1`
 si combinano solo nel grafo globale. Un sistema senza controllo delle ipotesi risponde 10, senza avvisare.
 
-## Fasi 3-4: latenza e dati in uscita
+## Fasi 3-4: HDN contro OBDF
 
-`phase34.sh <federazione>` misura **tre modi** di rispondere alle stesse query, tutti visti da Central con lo stesso stack HTTP:
+OBDF = Ontop su Dremio (connettore ARP per DuckDB dell'UNIBZ) sopra copie degli stessi file DuckDB dei tre siti, con la stessa ontologia di HDN.
+Dremio espone lo schema `hdn` con i nomi di tabella dei siti, ogni tabella `SELECT * FROM A UNION ALL ... B ... C` (la tabella replicata `company` da un solo sito).
+`phase34.sh <federazione>` configura gli endpoint, copia i DuckDB, crea le viste, avvia Ontop su Dremio e misura HDN (v1 da Central) e OBDF a turno:
+latenza (riscaldamento + ripetizioni), tuple e byte che escono dai siti, uguaglianza con l'oracolo. Dettagli in `run_obdf.py`.
 
-| Modo | Cosa è |
-|---|---|
-| `v1` | il protocollo nuovo: gli endpoint mandano le componenti, Central ricompone |
-| `legacy` | HDN così com'è: ogni sito risponde da solo alla query intera, Central unisce (unione; media delle medie, somma, min, max per gli aggregati) |
-| `central` | il riferimento centralizzato (OBDF): **un solo** endpoint (`ep-all`) con i dati di tutti i siti |
-
-Gli endpoint rispondono nel formato storico se la richiesta ha un campo `analytics_key` (il percorso che tengono per le pagine di
-analytics): lo uso per ottenere le risposte legacy e centralizzata senza riavviare nulla. Per ogni query i tre modi girano a turno,
-`--warmup` volte non registrate (default 2) e `--repeat` volte registrate (default 10), così un cambio di carico della macchina
-tocca i tre allo stesso modo. Registrati: tempo visto da Central, **byte della risposta di ogni endpoint** (quello che esce dal sito),
-tuple, i tempi interni di Central, il carico della macchina e se la risposta coincide con l'oracolo.
-
-Due federazioni: `base` (le 34 query, dati minuscoli) e `base_x100` (la stessa con 100 volte i pozzi: circa 1.500 pozzi in 3 siti).
-Il costo una tantum di centralizzare i dati è `centralization_csv_bytes` nel file dei risultati.
+Sul server (una volta: `DREMIO_PASSWORD` in `.env`, `git pull` di entrambi i repo):
 
 ```bash
-cd ~/hdn-exp/central-tdn && git pull                 # Central ora registra i byte delle risposte
-cd ~/hdn-exp/tdn-endpoint && git pull
-cd experiments/phase2
-docker compose build central && docker compose up -d     # ricostruisce Central e aggiunge ep-all
-./phase34.sh base_x100 --only J02_both_kinds_three_sites --repeat 3     # prova veloce
+cd ~/hdn-exp/tdn-endpoint/experiments/phase2
+docker compose build central && ./obdf/obdf.sh build     # compila il connettore (serve internet)
+docker compose up -d
+./obdf/obdf.sh probe base A B C                          # prova: Dremio vede i tre DuckDB?
+./phase34.sh base --only J01_decisive --repeat 3         # prova veloce
 ./phase34.sh base --repeat 10
 ./phase34.sh base_x100 --repeat 10
 ```
-
