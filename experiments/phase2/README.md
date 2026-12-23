@@ -64,3 +64,10 @@ Tutte le federazioni in sequenza:
 cd ~/hdn-exp/tdn-endpoint && git pull
 cd experiments/phase2 && ./run_all.sh
 ```
+
+### I controlli negativi che espongono la violazione
+Le cinque federazioni con un'ipotesi violata hanno dato risposte uguali all'oracolo: la violazione era latente, perché nei
+dati nessun identificatore compare in due siti. `violating_A3a_collision` costruisce il caso che conta: i siti A e C non
+prefissano i loro pozzi e entrambi hanno un pozzo `x1`, che per il grafo globale è un'unica entità e per i siti sono due pozzi
+diversi. Il conteggio dei pozzi di esplorazione fa 9 sul grafo globale e 10 sommando i siti; le coppie (scopo, giorni) di `x1`
+si combinano solo nel grafo globale. Un sistema senza controllo delle ipotesi risponde 10, senza avvisare.

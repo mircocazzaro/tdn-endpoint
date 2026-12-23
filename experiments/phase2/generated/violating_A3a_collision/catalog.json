@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "prologue": "",
+ "templates": [
+  {
+   "key": "X01_count_exploration_wells",
+   "level": 1,
+   "description": "COUNT(*) of exploration wellbores: x1 is one entity globally, two at the sites",
+   "params": {},
+   "sparql": "SELECT (COUNT(*) AS ?n) WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n}"
+  },
+  {
+   "key": "X02_purpose_and_days",
+   "level": 1,
+   "description": "(purpose, days) pairs of one wellbore: the global graph combines the two sites' values of x1",
+   "params": {},
+   "sparql": "SELECT DISTINCT ?w ?p ?d WHERE {\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose> ?p .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n}"
+  }
+ ]
+}

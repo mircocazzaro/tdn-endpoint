@@ -1,0 +1,41 @@
+[
+ {
+  "id": "X01_count_exploration_wells",
+  "title": "COUNT(*) of exploration wellbores: x1 is one entity globally, two at the sites",
+  "category": "assumption violated (exposed)",
+  "phase1_ontology": true,
+  "query": {
+   "head": [],
+   "bodies": [
+    "ExplorationWellbore(?w)"
+   ],
+   "filters": [],
+   "agg": {
+    "fn": "COUNT",
+    "arg": "*",
+    "as": "?n"
+   }
+  },
+  "sparql": "SELECT (COUNT(*) AS ?n) WHERE {\n  ?w a <http://sws.ifi.uio.no/vocab/npd-v2#ExplorationWellbore> .\n}",
+  "expect": {}
+ },
+ {
+  "id": "X02_purpose_and_days",
+  "title": "(purpose, days) pairs of one wellbore: the global graph combines the two sites' values of x1",
+  "category": "assumption violated (exposed)",
+  "phase1_ontology": true,
+  "query": {
+   "head": [
+    "?w",
+    "?p",
+    "?d"
+   ],
+   "bodies": [
+    "wellborePurpose(?w,?p), wellboreDrillingDays(?w,?d)"
+   ],
+   "filters": []
+  },
+  "sparql": "SELECT DISTINCT ?w ?p ?d WHERE {\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellborePurpose> ?p .\n  ?w <http://sws.ifi.uio.no/vocab/npd-v2#wellboreDrillingDays> ?d .\n}",
+  "expect": {}
+ }
+]

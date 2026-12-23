@@ -184,6 +184,28 @@ def write_federation(slug, fed, selected):
     return d
 
 
+def collision_federation():
+    """The base federation where sites A and C give their wellbores no site prefix (A3(a) fails) and both hold a
+    wellbore named x1, which therefore is the same IRI: one entity to the global graph, two unrelated wellbores to the
+    sites. This is what A3 protects against, and it is invisible to a system that does not check the assumptions."""
+    sites = npd.base_sites()
+    sites["A"] = npd.site("A", "A:", well_prefix="",
+                          exploration=sites["A"]["tables"]["wellbore_exploration"]["rows"] + [["x1", "WILDCAT", 40, 5, 11]],
+                          development=sites["A"]["tables"]["wellbore_development"]["rows"])
+    sites["C"] = npd.site("C", "C:", well_prefix="",
+                          exploration=sites["C"]["tables"]["wellbore_exploration"]["rows"] + [["x1", "APPRAISAL", 60, 6, 12]],
+                          development=sites["C"]["tables"]["wellbore_development"]["rows"])
+    fed = npd.horizontal(sites, "NPD base federation, A3(a) violated and a colliding wellbore IRI")
+    cq = lambda cid, title, query: {"id": cid, "category": "assumption violated (exposed)", "title": title,   # noqa: E731
+                                    "federation": fed, "query": query, "ontology": True, "expect": {}}
+    return fed, [
+        cq("X01_count_exploration_wells", "COUNT(*) of exploration wellbores: x1 is one entity globally, two at the sites",
+           {"head": [], "bodies": ["ExplorationWellbore(?w)"], "filters": [], "agg": {"fn": "COUNT", "arg": "*", "as": "?n"}}),
+        cq("X02_purpose_and_days", "(purpose, days) pairs of one wellbore: the global graph combines the two sites' values of x1",
+           {"head": ["?w", "?p", "?d"], "bodies": ["wellborePurpose(?w,?p), wellboreDrillingDays(?w,?d)"], "filters": []}),
+    ]
+
+
 if __name__ == "__main__":
     all_cases = [c for c in suite.build() if eligible(c)]
     OUT.mkdir(exist_ok=True)
@@ -195,3 +217,6 @@ if __name__ == "__main__":
             fed["ontology"], fed["negative"] = npd.ontology()
         d = write_federation(slug, fed, selected)
         print(f"{slug}: {len(selected)} queries, {len(fed['sites'])} sites -> {d.relative_to(HERE)}")
+    fed, extra = collision_federation()
+    d = write_federation("violating_A3a_collision", fed, extra)
+    print(f"violating_A3a_collision: {len(extra)} queries, {len(fed['sites'])} sites -> {d.relative_to(HERE)}")
