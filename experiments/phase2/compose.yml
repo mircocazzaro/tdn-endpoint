@@ -65,9 +65,16 @@ services:
     volumes:
       - dremio-data:/var/lib/dremio
       - obdf-db:/obdf-db
-  ep-obdf:                    # Ontop on Dremio: the endpoint image only for its Java and Ontop; none of its web services is used
-    <<: *endpoint
+  ep-obdf:                    # Ontop on Dremio, on Java 17 (see obdf/Dockerfile.ontop); started by obdf.sh
+    build:
+      context: ../..
+      dockerfile: experiments/phase2/obdf/Dockerfile.ontop
+    image: hdnexp-ontop17
+    restart: "no"
+    networks: [hdn]
     hostname: ep-obdf
+    cpus: ${ENDPOINT_CPUS:-4}
+    mem_limit: ${ENDPOINT_MEM:-8g}
     command: ["sleep", "infinity"]
     environment:
       DREMIO_PASSWORD: ${DREMIO_PASSWORD:?imposta DREMIO_PASSWORD in .env}

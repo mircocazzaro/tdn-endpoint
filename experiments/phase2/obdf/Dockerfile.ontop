@@ -1,0 +1,6 @@
+# Ontop 5.3 (the installation shipped with the endpoint) on Java 17, for the OBDF side of phases 3-4.
+# Java 21 (the endpoint image) breaks the Dremio JDBC driver: its Netty needs a DirectByteBuffer constructor Java 21 changed.
+FROM eclipse-temurin:17-jre
+RUN apt-get update && apt-get install -y --no-install-recommends bash && rm -rf /var/lib/apt/lists/*
+COPY myapp/obda /ontop
+RUN chmod +x /ontop/ontop && sed -i 's/\r$//' /ontop/ontop
