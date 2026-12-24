@@ -51,7 +51,7 @@ jdbc.user = hdnadmin
 jdbc.password = $DREMIO_PASSWORD
 EOP
 pkill -f "ontop" || true
-cd /app/myapp/obda && ONTOP_JAVA_ARGS="--add-opens=java.base/java.nio=ALL-UNNAMED -Dio.netty.tryReflectionSetAccessible=true -Xmx3g" setsid nohup ./ontop endpoint -m /obdf/obdf.obda -t /obdf/ontology.ttl -p /tmp/obdf.properties -x imports/catalog-v001.xml > /tmp/ontop-obdf.log 2>&1 &
+cd /app/myapp/obda && ONTOP_JAVA_ARGS="--add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/jdk.internal.misc=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED -Dio.netty.tryReflectionSetAccessible=true -Dcdjd.io.netty.tryReflectionSetAccessible=true -Xmx3g" setsid nohup ./ontop endpoint -m /obdf/obdf.obda -t /obdf/ontology.ttl -p /tmp/obdf.properties -x imports/catalog-v001.xml > /tmp/ontop-obdf.log 2>&1 &
 for i in $(seq 1 90); do
   python -c "import urllib.request as u,urllib.parse as p;u.urlopen(u.Request(\"http://127.0.0.1:8080/sparql\", data=p.urlencode({\"query\":\"ASK {?s ?p ?o}\"}).encode(), headers={\"Accept\":\"application/sparql-results+json\"}), timeout=5)" 2>/dev/null && { echo "Ontop on Dremio: up"; exit 0; }
   sleep 2
