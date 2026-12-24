@@ -52,6 +52,7 @@ services:
     build:
       context: obdf
       dockerfile: Dockerfile.dremio
+      network: host          # la build scarica centinaia di artefatti Maven: dalla rete bridge il DNS del server ne perde alcuni
     image: hdnexp-dremio
     restart: "no"
     networks: [hdn]
