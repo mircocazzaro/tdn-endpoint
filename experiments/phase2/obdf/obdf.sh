@@ -21,8 +21,6 @@ case "$CMD" in
     docker compose exec -T -u root dremio mkdir -p /obdf-db
     for s in "${SITES[@]}"; do
       svc="ep-$(echo "$s" | tr 'A-Z' 'a-z')"
-      docker compose exec -T "$svc" python -c "
-import duckdb; c = duckdb.connect('/app/myapp/obda/mydatabase.duckdb'); c.execute('CHECKPOINT'); c.close()"
       docker compose cp "$svc:/app/myapp/obda/mydatabase.duckdb" "/tmp/site$s.duckdb"
       docker compose cp "/tmp/site$s.duckdb" "dremio:/obdf-db/site$s.duckdb"
       rm -f "/tmp/site$s.duckdb"
