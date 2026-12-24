@@ -7,7 +7,8 @@ For each query, both systems answer the same SPARQL text; the answers are compar
 answers are what makes the comparison fair). Latency is the wall time of the call, warm-up runs unrecorded, systems
 interleaved so a drift of the machine's load touches both alike. Data leaving the sites:
 
-  HDN   tuples and bytes of the answers the sites send to Central (the tuple pool; bytes are the HTTP bodies as received).
+  HDN   tuples and bytes of the answers the sites send to Central: ``bytes`` = the HTTP bodies as received (they include the
+        plan, a fixed cost of about 2 KB per site), ``payload_bytes`` = the tuple pool and memberships alone (the data).
   OBDF  rows and bytes Dremio reads from the sites' DuckDB sources for the query (Dremio's job details: stats.inputRecords,
         stats.inputBytes), measured in one extra, untimed run per query. The sources are embedded DuckDB files, so there is no
         network hop to count: the scan figures are what the virtualization layer pulls out of each site's database. Dremio's
@@ -108,7 +109,9 @@ def one_v1(sparql):
     run = run_v1(sparql, local_views=False, dispatch=dispatch)
     wall = (time.monotonic() - t0) * 1000
     ex = run.explain
-    return {"wall_ms": round(wall, 1), "error": run.error, "bytes": sum(r.bytes for r in got),
+    payload = sum(len(json.dumps(r.data.get("tuple_pool"))) + len(json.dumps(r.data.get("memberships")))
+                  for r in got if isinstance(r.data, dict) and "tuple_pool" in r.data)
+    return {"wall_ms": round(wall, 1), "error": run.error, "bytes": sum(r.bytes for r in got), "payload_bytes": payload,
             "tuples": sum(e["tuples"] for e in ex["endpoints"]),
             "endpoints": [{"name": e["name"], "bytes": e["bytes"], "tuples": e["tuples"], "status": e["status"]}
                           for e in ex["endpoints"]]}, v1_rows(run.result)
@@ -189,13 +192,14 @@ for q in queries:
     scan = scanned_by_one_run(q["sparql"])
     item = {"id": q["id"], "title": q["title"], "category": q["category"], "global_rows": len(glob),
             "v1": {"equal_to_global": last["v1"] == glob, "median_wall_ms": med(rec["v1"], "wall_ms"),
-                   "tuples": rec["v1"][-1]["tuples"], "bytes": med(rec["v1"], "bytes"), "runs": rec["v1"]},
+                   "tuples": rec["v1"][-1]["tuples"], "bytes": med(rec["v1"], "bytes"),
+                   "payload_bytes": med(rec["v1"], "payload_bytes"), "runs": rec["v1"]},
             "obdf": {"equal_to_global": last["obdf"] == glob, "median_wall_ms": med(rec["obdf"], "wall_ms"),
                      "tuples": scan["rows_scanned"], "bytes": scan["bytes_scanned"], "scan": scan,
                      "errors": [r["error"] for r in rec["obdf"] if r["error"]][:1], "runs": rec["obdf"]},
             "obdf_equal_to_v1": last["obdf"] == last["v1"]}
     out.append(item)
-    print(f"{q['id']:36s} HDN {item['v1']['median_wall_ms']:>7.0f} ms {item['v1']['tuples']:>6} tup {item['v1']['bytes']:>8.0f} B "
+    print(f"{q['id']:36s} HDN {item['v1']['median_wall_ms']:>7.0f} ms {item['v1']['tuples']:>6} tup {item['v1']['bytes']:>8.0f} B ({item['v1']['payload_bytes']:.0f} data) "
           f"{str(item['v1']['equal_to_global']):5s} | OBDF {item['obdf']['median_wall_ms']:>7.0f} ms {scan['rows_scanned']:>6} rows "
           f"{scan['bytes_scanned']:>8} B {str(item['obdf']['equal_to_global']):5s}", flush=True)
 Path(a.out).write_text(json.dumps({"federation": fed["name"], "sites": a.sites, "repeat": a.repeat, "warmup": a.warmup,
