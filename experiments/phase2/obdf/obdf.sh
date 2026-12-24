@@ -26,6 +26,9 @@ case "$CMD" in
       rm -f "/tmp/site$s.duckdb"
     done
     docker compose exec -T -u root dremio chmod -R a+rX /obdf-db
+    # Dremio keeps connections open to the DuckDB files it saw first: after replacing them (another federation) it must restart
+    # to read the new ones. Users, sources and views live in its volume and survive; setup_dremio.py waits for the server.
+    docker compose restart dremio
     docker compose exec -T -u root central rm -rf /tmp/p2
     docker compose cp "generated/$FED" "central:/tmp/p2"
     docker compose cp obdf/setup_dremio.py central:/tmp/p2/obdf/setup_dremio.py 2>/dev/null || {
