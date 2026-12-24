@@ -8,8 +8,8 @@ answers are what makes the comparison fair). Latency is the wall time of the cal
 interleaved so a drift of the machine's load touches both alike. Data leaving the sites:
 
   HDN   tuples and bytes of the answers the sites send to Central (the tuple pool; bytes are the HTTP bodies as received).
-  OBDF  rows and bytes Dremio reads from the sites' DuckDB sources for the query (Dremio's job record: rows_scanned,
-        bytes_scanned), measured in one extra, untimed run per query. The sources are embedded DuckDB files, so there is no
+  OBDF  rows and bytes Dremio reads from the sites' DuckDB sources for the query (Dremio's job details: stats.inputRecords,
+        stats.inputBytes), measured in one extra, untimed run per query. The sources are embedded DuckDB files, so there is no
         network hop to count: the scan figures are what the virtualization layer pulls out of each site's database. Dremio's
         byte figure is the in-memory (Arrow) size of those rows, not a wire size: compare tuples first, bytes with that caveat.
 """
@@ -141,35 +141,32 @@ def dremio(method, path, body=None, token=None):
 TOKEN = dremio("POST", "/apiv2/login", {"userName": "hdnadmin", "password": os.environ["DREMIO_PASSWORD"]})["token"]
 
 
-def dremio_rows(text):
-    jid = dremio("POST", "/api/v3/sql", {"sql": text}, TOKEN)["id"]
-    while True:
-        j = dremio("GET", f"/api/v3/job/{jid}", token=TOKEN)
-        if j["jobState"] in ("COMPLETED", "FAILED", "CANCELED"):
-            break
-        time.sleep(0.2)
-    if j["jobState"] != "COMPLETED":
-        raise RuntimeError(j.get("errorMessage"))
-    return dremio("GET", f"/api/v3/job/{jid}/results?limit=500", token=TOKEN).get("rows", [])
+def jdbc_job_ids():
+    """Ids of the jobs Ontop sent to Dremio over JDBC (the job listing of the UI; the REST jobs of the set-up are of another type)."""
+    listing = dremio("GET", "/apiv2/jobs-listing/v1.0?limit=500&sort=st&order=DESCENDING", token=TOKEN)
+    return [j["id"] for j in listing.get("jobs", []) if j.get("queryType") == "JDBC"]
 
 
-def jdbc_jobs():
-    return {r["job_id"]: r for r in dremio_rows("SELECT * FROM sys.jobs_recent WHERE query_type = 'JDBC'")}
+def job_stats(jid):
+    return dremio("GET", f"/apiv2/job/{jid}/details?detailLevel=2&attempt=0", token=TOKEN).get("stats") or {}
 
 
 def scanned_by_one_run(sparql):
-    """Rows and bytes the sources delivered to Dremio for one run of the query (all the JDBC jobs it caused)."""
-    before = set(jdbc_jobs())
+    """Rows and bytes the sources delivered to Dremio for one run of the query: the input of the JDBC jobs the run caused."""
+    before = set(jdbc_job_ids())
     one_obdf(sparql)
-    new = {}
-    for _ in range(40):                     # the job record is written when the job ends, a little after the answer
+    seen, totals = None, None
+    for _ in range(30):                     # the job record is complete a little after the answer
         time.sleep(0.5)
-        new = {k: v for k, v in jdbc_jobs().items() if k not in before}
-        if new and all(v.get("status") in ("COMPLETED", "FAILED", "CANCELED") for v in new.values()):
+        new = [j for j in jdbc_job_ids() if j not in before]
+        stats = [job_stats(j) for j in new]
+        totals = {"jobs": len(new), "rows_scanned": sum(int(x.get("inputRecords") or 0) for x in stats),
+                  "bytes_scanned": sum(int(x.get("inputBytes") or 0) for x in stats),
+                  "rows_returned": sum(int(x.get("outputRecords") or 0) for x in stats)}
+        if new and totals == seen:          # unchanged over two polls
             break
-    return {"jobs": len(new), "rows_scanned": sum(int(v.get("rows_scanned") or 0) for v in new.values()),
-            "bytes_scanned": sum(int(v.get("bytes_scanned") or 0) for v in new.values()),
-            "rows_returned": sum(int(v.get("rows_returned") or 0) for v in new.values())}
+        seen = totals
+    return totals
 
 
 def med(runs, key):
