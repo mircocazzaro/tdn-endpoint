@@ -16,21 +16,30 @@ case "$CMD" in
   probe|up)
     FED=$1; shift
     SITES=("$@")
-    python3 obdf/obdf_files.py "$FED"
+    if [ -d "generated/$FED" ]; then
+      GEN="generated/$FED"
+      python3 obdf/obdf_files.py "$FED"
+    else
+      GEN="$FED"                                  # a directory (the real NPD federation, made by experiments/npd/make_federation.py)
+    fi
+    DBDIR=$(python3 -c "import json,sys; print(json.load(open('$GEN/obdf/views.json')).get('db_dir',''))")
+    SUFFIX=$(python3 -c "import json,sys; print(json.load(open('$GEN/obdf/views.json')).get('jdbc_url_suffix',''))")
     docker compose up -d dremio ep-obdf
     docker compose exec -T -u root dremio mkdir -p /obdf-db
-    for s in "${SITES[@]}"; do
-      svc="ep-$(echo "$s" | tr 'A-Z' 'a-z')"
-      docker compose cp "$svc:/app/myapp/obda/mydatabase.duckdb" "/tmp/site$s.duckdb"
-      docker compose cp "/tmp/site$s.duckdb" "dremio:/obdf-db/site$s.duckdb"
-      rm -f "/tmp/site$s.duckdb"
-    done
-    docker compose exec -T -u root dremio chmod -R a+rX /obdf-db
+    if [ -z "$DBDIR" ]; then
+      for s in "${SITES[@]}"; do
+        svc="ep-$(echo "$s" | tr 'A-Z' 'a-z')"
+        docker compose cp "$svc:/app/myapp/obda/mydatabase.duckdb" "/tmp/site$s.duckdb"
+        docker compose cp "/tmp/site$s.duckdb" "dremio:/obdf-db/site$s.duckdb"
+        rm -f "/tmp/site$s.duckdb"
+      done
+      docker compose exec -T -u root dremio chmod -R a+rX /obdf-db
+    fi
     # Dremio keeps connections open to the DuckDB files it saw first: after replacing them (another federation) it must restart
     # to read the new ones. Users, sources and views live in its volume and survive; setup_dremio.py waits for the server.
     docker compose restart dremio
     docker compose exec -T -u root central rm -rf /tmp/p2
-    docker compose cp "generated/$FED" "central:/tmp/p2"
+    docker compose cp "$GEN" "central:/tmp/p2"
     docker compose cp obdf/setup_dremio.py central:/tmp/p2/obdf/setup_dremio.py 2>/dev/null || {
       docker compose exec -T -u root central mkdir -p /tmp/p2/obdf; docker compose cp obdf/setup_dremio.py central:/tmp/p2/obdf/setup_dremio.py; }
     if [ "$CMD" = probe ]; then
@@ -45,16 +54,16 @@ case "$CMD" in
     docker compose cp "dremio:$DRV" /tmp/dremio-jdbc.jar
     docker compose exec -T ep-obdf sh -c 'mkdir -p /obdf; [ -f /tmp/ontop.pid ] && kill $(cat /tmp/ontop.pid) 2>/dev/null; sleep 2; true'
     docker compose cp /tmp/dremio-jdbc.jar ep-obdf:/ontop/jdbc/dremio-jdbc.jar
-    docker compose cp "generated/$FED/obdf/obdf.obda" ep-obdf:/obdf/obdf.obda
-    docker compose cp "generated/$FED/ontology.ttl" ep-obdf:/obdf/ontology.ttl
+    docker compose cp "$GEN/obdf/obdf.obda" ep-obdf:/obdf/obdf.obda
+    docker compose cp "$GEN/ontology.ttl" ep-obdf:/obdf/ontology.ttl
     rm -f /tmp/dremio-jdbc.jar
-    docker compose exec -T ep-obdf sh -c 'cat > /tmp/obdf.properties <<EOP
-jdbc.url = jdbc:dremio:direct=dremio:31010
+    docker compose exec -T -e SUFFIX="$SUFFIX" ep-obdf sh -c 'cat > /tmp/obdf.properties <<EOP
+jdbc.url = jdbc:dremio:direct=dremio:31010$SUFFIX
 jdbc.driver = com.dremio.jdbc.Driver
 jdbc.user = hdnadmin
 jdbc.password = $DREMIO_PASSWORD
 EOP
-cd /ontop && ONTOP_JAVA_ARGS="--add-opens=java.base/java.nio=ALL-UNNAMED -Dio.netty.tryReflectionSetAccessible=true -Dcdjd.io.netty.tryReflectionSetAccessible=true -Xmx3g" setsid nohup ./ontop endpoint -m /obdf/obdf.obda -t /obdf/ontology.ttl -p /tmp/obdf.properties -x imports/catalog-v001.xml > /tmp/ontop-obdf.log 2>&1 &
+cd /ontop && ONTOP_JAVA_ARGS="--add-opens=java.base/java.nio=ALL-UNNAMED -Dio.netty.tryReflectionSetAccessible=true -Dcdjd.io.netty.tryReflectionSetAccessible=true -Xmx6g" setsid nohup ./ontop endpoint -m /obdf/obdf.obda -t /obdf/ontology.ttl -p /tmp/obdf.properties -x imports/catalog-v001.xml > /tmp/ontop-obdf.log 2>&1 &
 echo $! > /tmp/ontop.pid'
     docker compose cp obdf/wait_ontop.py central:/tmp/wait_ontop.py
     docker compose exec -T central python /tmp/wait_ontop.py http://ep-obdf:8080 || { docker compose exec -T ep-obdf tail -40 /tmp/ontop-obdf.log; exit 1; }

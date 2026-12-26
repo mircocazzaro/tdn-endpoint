@@ -35,6 +35,7 @@ ap.add_argument("--repeat", type=int, default=10)
 ap.add_argument("--warmup", type=int, default=2)
 ap.add_argument("--only", default="")
 ap.add_argument("--no-oracle", action="store_true", help="use OBDF's answer as the reference (the oracle is too slow on the scaled federations)")
+ap.add_argument("--query-timeout", type=float, default=0, help="seconds: a query whose first run is slower is measured once and not repeated")
 ap.add_argument("--skip", default="", help="ids of queries to leave out, comma separated")
 ap.add_argument("--oracle-cache", default="", help="JSON file with the oracle's answers (default: in Central's state volume)")
 a = ap.parse_args()
@@ -231,6 +232,12 @@ for q in queries:
         if i >= a.warmup:
             rec["v1"].append(r1)
             rec["obdf"].append(r2)
+        if a.query_timeout and max(r1["wall_ms"], r2["wall_ms"]) > a.query_timeout * 1000:
+            if i < a.warmup:                                  # keep the slow run as the one measurement
+                rec["v1"].append(r1)
+                rec["obdf"].append(r2)
+            log(f"{q['id']}: first run slower than {a.query_timeout:.0f} s, not repeated")
+            break
     if glob is None:
         glob = last["obdf"]          # the reference is OBDF's own answer; HDN must equal it
     scan = scanned_by_one_run(q["sparql"])

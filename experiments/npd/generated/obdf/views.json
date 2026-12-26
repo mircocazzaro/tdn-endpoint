@@ -1,0 +1,357 @@
+{
+ "schema": "hdn",
+ "sites": [
+  "A",
+  "B",
+  "C"
+ ],
+ "views": {
+  "apaAreaGross": [
+   "A",
+   "B",
+   "C"
+  ],
+  "apaAreaNet": [
+   "A",
+   "B",
+   "C"
+  ],
+  "baaArea": [
+   "A",
+   "B",
+   "C"
+  ],
+  "bsns_arr_area": [
+   "A",
+   "B",
+   "C"
+  ],
+  "bsns_arr_area_area_poly_hst": [
+   "A",
+   "B",
+   "C"
+  ],
+  "bsns_arr_area_licensee_hst": [
+   "A",
+   "B",
+   "C"
+  ],
+  "bsns_arr_area_operator": [
+   "A",
+   "B",
+   "C"
+  ],
+  "bsns_arr_area_transfer_hst": [
+   "A",
+   "B",
+   "C"
+  ],
+  "company": [
+   "A",
+   "B",
+   "C"
+  ],
+  "company_reserves": [
+   "A",
+   "B",
+   "C"
+  ],
+  "discovery": [
+   "A",
+   "B",
+   "C"
+  ],
+  "discovery_reserves": [
+   "A",
+   "B",
+   "C"
+  ],
+  "dscArea": [
+   "A",
+   "B",
+   "C"
+  ],
+  "facility_fixed": [
+   "A",
+   "B",
+   "C"
+  ],
+  "facility_moveable": [
+   "A",
+   "B",
+   "C"
+  ],
+  "fclPoint": [
+   "A",
+   "B",
+   "C"
+  ],
+  "field": [
+   "A",
+   "B",
+   "C"
+  ],
+  "field_activity_status_hst": [
+   "A",
+   "B",
+   "C"
+  ],
+  "field_investment_yearly": [
+   "A",
+   "B",
+   "C"
+  ],
+  "field_licensee_hst": [
+   "A",
+   "B",
+   "C"
+  ],
+  "field_operator_hst": [
+   "A",
+   "B",
+   "C"
+  ],
+  "field_owner_hst": [
+   "A",
+   "B",
+   "C"
+  ],
+  "field_production_monthly": [
+   "A",
+   "B",
+   "C"
+  ],
+  "field_production_totalt_NCS_month": [
+   "A",
+   "B",
+   "C"
+  ],
+  "field_production_totalt_NCS_year": [
+   "A",
+   "B",
+   "C"
+  ],
+  "field_production_yearly": [
+   "A",
+   "B",
+   "C"
+  ],
+  "field_reserves": [
+   "A",
+   "B",
+   "C"
+  ],
+  "fldArea": [
+   "A",
+   "B",
+   "C"
+  ],
+  "licence": [
+   "A",
+   "B",
+   "C"
+  ],
+  "licence_area_poly_hst": [
+   "A",
+   "B",
+   "C"
+  ],
+  "licence_licensee_hst": [
+   "A",
+   "B",
+   "C"
+  ],
+  "licence_oper_hst": [
+   "A",
+   "B",
+   "C"
+  ],
+  "licence_petreg_licence": [
+   "A",
+   "B",
+   "C"
+  ],
+  "licence_petreg_licence_licencee": [
+   "A",
+   "B",
+   "C"
+  ],
+  "licence_petreg_licence_oper": [
+   "A",
+   "B",
+   "C"
+  ],
+  "licence_petreg_message": [
+   "A",
+   "B",
+   "C"
+  ],
+  "licence_phase_hst": [
+   "A",
+   "B",
+   "C"
+  ],
+  "licence_task": [
+   "A",
+   "B",
+   "C"
+  ],
+  "licence_transfer_hst": [
+   "A",
+   "B",
+   "C"
+  ],
+  "pipLine": [
+   "A",
+   "B",
+   "C"
+  ],
+  "prlArea": [
+   "A",
+   "B",
+   "C"
+  ],
+  "prlAreaSplitByBlock": [
+   "A",
+   "B",
+   "C"
+  ],
+  "seaArea": [
+   "A",
+   "B",
+   "C"
+  ],
+  "seaMultiline": [
+   "A",
+   "B",
+   "C"
+  ],
+  "seis_acquisition": [
+   "A",
+   "B",
+   "C"
+  ],
+  "seis_acquisition_coordinates_inc_turnarea": [
+   "A",
+   "B",
+   "C"
+  ],
+  "seis_acquisition_progress": [
+   "A",
+   "B",
+   "C"
+  ],
+  "strat_litho_wellbore": [
+   "A",
+   "B",
+   "C"
+  ],
+  "strat_litho_wellbore_core": [
+   "A",
+   "B",
+   "C"
+  ],
+  "tuf_operator_hst": [
+   "A",
+   "B",
+   "C"
+  ],
+  "tuf_owner_hst": [
+   "A",
+   "B",
+   "C"
+  ],
+  "tuf_petreg_licence": [
+   "A",
+   "B",
+   "C"
+  ],
+  "tuf_petreg_licence_licencee": [
+   "A",
+   "B",
+   "C"
+  ],
+  "tuf_petreg_licence_oper": [
+   "A",
+   "B",
+   "C"
+  ],
+  "tuf_petreg_message": [
+   "A",
+   "B",
+   "C"
+  ],
+  "wellbore_casing_and_lot": [
+   "A",
+   "B",
+   "C"
+  ],
+  "wellbore_coordinates": [
+   "A",
+   "B",
+   "C"
+  ],
+  "wellbore_core": [
+   "A",
+   "B",
+   "C"
+  ],
+  "wellbore_core_photo": [
+   "A",
+   "B",
+   "C"
+  ],
+  "wellbore_development_all": [
+   "A",
+   "B",
+   "C"
+  ],
+  "wellbore_document": [
+   "A",
+   "B",
+   "C"
+  ],
+  "wellbore_dst": [
+   "A",
+   "B",
+   "C"
+  ],
+  "wellbore_exploration_all": [
+   "A",
+   "B",
+   "C"
+  ],
+  "wellbore_formation_top": [
+   "A",
+   "B",
+   "C"
+  ],
+  "wellbore_mud": [
+   "A",
+   "B",
+   "C"
+  ],
+  "wellbore_npdid_overview": [
+   "A",
+   "B",
+   "C"
+  ],
+  "wellbore_oil_sample": [
+   "A",
+   "B",
+   "C"
+  ],
+  "wellbore_shallow_all": [
+   "A",
+   "B",
+   "C"
+  ],
+  "wlbPoint": [
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ "jdbc_url_suffix": ";schema=hdn",
+ "db_dir": "/sitedb"
+}

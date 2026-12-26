@@ -120,6 +120,12 @@ class BlankNodeTests(SimpleTestCase):
         projected = {v for c in plan["components"] for v in c["vars"]}
         self.assertFalse([v for v in projected if v.startswith(hc.ANONYMOUS_PREFIX)])
 
+    def test_the_plan_does_not_depend_on_the_labels_or_the_order_rdflib_gives_the_blank_nodes(self):
+        q = ("PREFIX t: <urn:t:> SELECT ?x ?n WHERE { ?x t:a [ t:b ?n ; t:c [ t:d ?m ] ] . "
+             "?x t:e [ t:b ?n ; t:f [ t:d ?m ] ] . ?x t:g [] . ?x t:g [] }")
+        digests = {hc.plan_digest(self.plan(q)) for _ in range(60)}
+        self.assertEqual(len(digests), 1)
+
     def test_two_blank_nodes_get_two_names_and_a_reused_one_keeps_its_name(self):
         q = "PREFIX t: <urn:t:> SELECT ?x WHERE { ?x t:p [ t:q ?y ] . ?x t:r [] . }"
         names = sorted({t["value"] for a in self.plan(q)["bgps"][0]["atoms"] for t in a["pattern"]

@@ -1,0 +1,176 @@
+[
+ {
+  "id": "q01",
+  "title": "NPD benchmark query 01",
+  "category": "filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?licenceURI ?interest ?date\nWHERE {\n  ?licenceURI a npdv:ProductionLicence .\n  \n  [ ] a npdv:ProductionLicenceLicensee ;\n  npdv:dateLicenseeValidFrom ?date ;\n  npdv:licenseeInterest ?interest ;\n  npdv:licenseeForLicence ?licenceURI .   \n  FILTER(?date > \"1979-12-31\"^^xsd:date)\t\n}"
+ },
+ {
+  "id": "q02",
+  "title": "NPD benchmark query 02",
+  "category": "order+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?licenceURI ?company ?date \nWHERE {\n  ?licenceURI a npdv:ProductionLicence .\n  \n  [ ] a npdv:ProductionLicenceOperator ;\n  npdv:dateOperatorValidFrom ?date ;\n  npdv:licenceOperatorCompany [ npdv:name ?company ] ;\n  npdv:operatorForLicence ?licenceURI .\n\n  FILTER(?date > \"1979-12-31\"^^xsd:date)\n  \n} ORDER BY ?licenceURI"
+ },
+ {
+  "id": "q03",
+  "title": "NPD benchmark query 03",
+  "category": "order+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?licence ?dateGranted ?dateValidTo\nWHERE {\n  [ ] a npdv:ProductionLicence ;\n  npdv:name ?licence ;\n  npdv:dateLicenceGranted ?dateGranted ;\n  npdv:dateLicenceValidTo ?dateValidTo .\n\n  FILTER(?dateValidTo > \"2000-12-31\"^^xsd:date)\n} ORDER BY ?licence"
+ },
+ {
+  "id": "q04",
+  "title": "NPD benchmark query 04",
+  "category": "order+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?licence ?company ?licenseeFrom\nWHERE {\n  [ ] npdv:licenseeForLicence \n  [ a npdv:ProductionLicence ;\n    npdv:name ?licence ] ;\n  npdv:licenceLicensee [ npdv:name ?company ] ;\n  npdv:dateLicenseeValidFrom ?licenseeFrom .\n  \n  FILTER(?licenseeFrom > \"1979-12-31\"^^xsd:date)\n} ORDER BY ?licence ASC(?licenseeFrom)"
+ },
+ {
+  "id": "q05",
+  "title": "NPD benchmark query 05",
+  "category": "order+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT  ?fr ?OE ?oil ?gas ?NGL ?con  \nWHERE {\n  ?fr a npdv:FieldReserve ;\n  npdv:remainingCondensate     ?con ;\n  npdv:remainingGas            ?gas ;\n  npdv:remainingNGL            ?NGL ;\n  npdv:remainingOil            ?oil ;\n  npdv:remainingOilEquivalents ?OE  .\n  \n  FILTER(?gas < 100)\n\n} ORDER BY DESC(?OE)"
+ },
+ {
+  "id": "q06",
+  "title": "NPD benchmark query 06",
+  "category": "order+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?wellbore (?length AS ?lenghtM) ?company ?year \nWHERE {\n  ?wc npdv:coreForWellbore\n  [ rdf:type                      npdv:Wellbore ;\n    npdv:name                     ?wellbore ;\n    npdv:wellboreCompletionYear   ?year ;\n    npdv:drillingOperatorCompany  [ npdv:name ?company ] \n  ] .\n  { ?wc npdv:coresTotalLength ?length } \n\n  FILTER(?year >= \"2008\"^^xsd:integer &&\n         ?length > 50 \n\t )\n} ORDER BY ?wellbore"
+ },
+ {
+  "id": "q07",
+  "title": "NPD benchmark query 07",
+  "category": "filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT *\nWHERE {\n\n  [ ] a npdv:FieldMonthlyProduction ;\n  npdv:productionYear         ?year;\n  npdv:productionMonth        ?month;\n  npdv:producedCondensate     ?con ;\n  npdv:producedGas            ?gas ;\n  npdv:producedNGL            ?NGL ;\n  npdv:producedOil            ?oil ;\n  npdv:producedOilEquivalents ?maxOE  .\n\n  FILTER(?gas < 100)\n}"
+ },
+ {
+  "id": "q08",
+  "title": "NPD benchmark query 08",
+  "category": "filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT *\nWHERE {\n  [ npdv:productionYear ?year ;\n    npdv:productionMonth ?m ;\n    npdv:producedGas     ?g ;\n    npdv:producedOil     ?o \n  ]\n  FILTER (?year > 1999) \n  FILTER(?m >= 1 && ?m <= 6 )\n}"
+ },
+ {
+  "id": "q09",
+  "title": "NPD benchmark query 09",
+  "category": "order+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT *\nWHERE { \n  [ ] a npdv:Facility ;\n  npdv:name ?facility ;\n  npdv:registeredInCountry ?country;\n  npdv:idNPD ?id . \n  FILTER (?id > \"400000\"^^xsd:integer)\n}\nORDER BY ?facility"
+ },
+ {
+  "id": "q10",
+  "title": "NPD benchmark query 10",
+  "category": "order+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT *\nWHERE {\n  [] a npdv:DiscoveryWellbore ;\n  npdv:name ?wellbore; \n  npdv:dateUpdated ?date .\n  FILTER (?date > \"2013-01-01\"^^xsd:date)\n}\nORDER BY ?wellbore"
+ },
+ {
+  "id": "q11",
+  "title": "NPD benchmark query 11",
+  "category": "order+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?wellbore (?length AS ?lenghtM) ?company ?year \nWHERE {\n  ?wc npdv:coreForWellbore\n  [ rdf:type                      npdv:Wellbore ;\n    npdv:name                     ?wellbore ;\n    npdv:wellboreCompletionYear   ?year ;\n    npdv:drillingOperatorCompany  [ npdv:name ?company ] \n  ] .\n  { ?wc npdv:coresTotalLength ?length ;\n    npdv:coreIntervalUOM \"[m   ]\"^^xsd:string .\n  } \n  FILTER(?year >= 2008 &&\n         ?length > 50 \n\t )\n} ORDER BY ?wellbore"
+ },
+ {
+  "id": "q13",
+  "title": "NPD benchmark query 13",
+  "category": "optional+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT *\nWHERE {\n  ?x a npdv:SeismicSurvey .\n  OPTIONAL {?x npdv:lengthCdpTotalKm ?cdpKM .}\n  OPTIONAL {?x npdv:lengthBoatTotalKm ?boatKM .}\n  FILTER (?cdpKM > 3660)\n}"
+ },
+ {
+  "id": "q14",
+  "title": "NPD benchmark query 14",
+  "category": "optional+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT *\nWHERE {\n  ?x a npdv:WellboreDrillingMudSample ;\n  npdv:dateMudMeasured ?date .\n  OPTIONAL {\n    ?x npdv:mudType ?type .\n    OPTIONAL {\n      ?x npdv:mudWeight ?w ;\n      npdv:mudMeasuredDepth ?d .\n    } \n  }\n  FILTER (?date > \"1986-08-25\"^^xsd:date)\n}"
+ },
+ {
+  "id": "q15",
+  "title": "NPD benchmark query 15",
+  "category": "aggregate+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> \n\nSELECT ?licenceURI (AVG(?interest) AS ?vavg)    \nWHERE {   \n  ?licenceURI a npdv:ProductionLicence .   \n  [ ] a npdv:ProductionLicenceLicensee ;   \n  npdv:dateLicenseeValidFrom ?date ;   \n  npdv:licenseeInterest ?interest ;   \n  npdv:licenseeForLicence ?licenceURI . \n  FILTER(?date > \"1979-12-31\"^^xsd:date)  \n}   \nGROUP BY ?licenceURI"
+ },
+ {
+  "id": "q16",
+  "title": "NPD benchmark query 16",
+  "category": "aggregate+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> \n\nSELECT (COUNT(?licence ) AS ?licnumber)  \nWHERE {   \n  [ ] a npdv:ProductionLicence ;  \n  npdv:name ?licence ;  \n  npdv:dateLicenceGranted ?dateGranted ;  \n  FILTER(?dateGranted > \"1999-12-31\"^^xsd:date)  \n}"
+ },
+ {
+  "id": "q17",
+  "title": "NPD benchmark query 17",
+  "category": "aggregate+order",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?field (SUM(?g) AS ?gas)\nWHERE {\n  [ npdv:productionYear 2008 ;\n    npdv:productionMonth ?m ;\n    npdv:producedGas     ?g ;\n    npdv:productionForField\n    [ rdf:type npdv:Field ;\n      npdv:name ?field ;\n      npdv:currentFieldOperator\n      [ npdv:shortName \"STATOIL PETROLEUM AS\"^^xsd:string ] ] ]\n} GROUP BY ?field ORDER BY ?field"
+ },
+ {
+  "id": "q18",
+  "title": "NPD benchmark query 18",
+  "category": "aggregate+order+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?field  (AVG(?oil) AS ?avgOil)  \nWHERE {\n  [ ] a npdv:FieldYearlyProduction ;\n  npdv:productionForField [ npdv:name ?field ] ;\n  npdv:producedOil            ?oil ;\n  npdv:productionYear         ?year .\n  FILTER (?year > 1999)\n} \nGROUP BY ?field\nORDER BY DESC(?avgOil)"
+ },
+ {
+  "id": "q19",
+  "title": "NPD benchmark query 19",
+  "category": "aggregate+order+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?field (SUM(?o) AS ?oil)\nWHERE {\n  [ npdv:productionYear 1993 ;\n    npdv:productionMonth ?m ;\n    npdv:producedOil     ?o ;\n    npdv:productionForField\n    [ rdf:type npdv:Field ;\n      npdv:name ?field ;\n      npdv:currentFieldOperator\n      [ npdv:shortName \"STATOIL PETROLEUM AS\"^^xsd:string ] ] ]\n  FILTER(?m >= 1 &&\n         ?m <= 6)\n} GROUP BY ?field ORDER BY ?field"
+ },
+ {
+  "id": "q20",
+  "title": "NPD benchmark query 20",
+  "category": "aggregate+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?fr (Max(?g) AS ?max)   \nWHERE {   \n  ?fr npdv:productionYear ?year ;   \n  npdv:productionMonth ?m ;   \n  npdv:producedGas     ?g .\n  FILTER (?year > 2000)      \n}    \nGROUP BY ?fr"
+ },
+ {
+  "id": "q21",
+  "title": "NPD benchmark query 21",
+  "category": "aggregate+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?fr (Min(?g) AS ?min)   \nWHERE {   \n  ?fr npdv:productionYear ?year ;   \n  npdv:productionMonth ?m ;   \n  npdv:producedGas     ?g .\n  FILTER (?year > 2000)      \n}    \nGROUP BY ?fr"
+ },
+ {
+  "id": "q22",
+  "title": "NPD benchmark query 22",
+  "category": "filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?wc ?length\nWHERE { \n  ?wc npdv:coreForWellbore [ rdf:type npdv:Wellbore ]; \n\t\t      \t\t      npdv:coresTotalLength ?length;\n\t\tnpdv:coreIntervalUOM \"[m   ]\"^^xsd:string . # Meters\n  FILTER(?length > 300)\n}"
+ },
+ {
+  "id": "q23",
+  "title": "NPD benchmark query 23",
+  "category": "filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>  \nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#> \nPREFIX owl: <http://www.w3.org/2002/07/owl#> \nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> \nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> \n\nSELECT DISTINCT ?member ?wc ?length   \nWHERE {\n  ?member npdv:member ?wc.\n  ?wc npdv:coreForWellbore [ rdf:type npdv:Wellbore ];   \n      \t\t\t\t      npdv:coresTotalLength ?length;\n      \t\tnpdv:coreIntervalUOM \"[m   ]\"^^xsd:string . # Meters\n  FILTER(?length > 300)\n}"
+ },
+ {
+  "id": "q25",
+  "title": "NPD benchmark query 25",
+  "category": "filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>  \nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#> \nPREFIX owl: <http://www.w3.org/2002/07/owl#> \nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> \nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> \n\nSELECT DISTINCT ?licensee ?date\nWHERE {\n  ?licensee npdv:licenseeForLicence ?licence;\n\t    npdv:dateLicenseeValidFrom ?date.\n  FILTER(?date > \"1996-01-01\"^^xsd:date)\n}"
+ },
+ {
+  "id": "q26",
+  "title": "NPD benchmark query 26",
+  "category": "filter",
+  "sparql": "PREFIX : <http://sws.ifi.uio.no/vocab/npd-v2#> \nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> \nPREFIX npd: <http://sws.ifi.uio.no/data/npd-v2/> \nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#> \nPREFIX owl: <http://www.w3.org/2002/07/owl#> \nPREFIX nlx: <http://sws.ifi.uio.no/data/norlex/> \nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> \nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> \nSELECT DISTINCT ?licensee ?date ?interest   \nWHERE {\n  ?licensee npdv:licenseeForLicence ?licence;\n\t    npdv:dateLicenseeValidFrom ?date;\n     npdv:licenseeInterest ?interest.\n  FILTER(?date > \"1996-01-01\"^^xsd:date)\n}"
+ },
+ {
+  "id": "q27",
+  "title": "NPD benchmark query 27",
+  "category": "filter",
+  "sparql": "PREFIX : <http://sws.ifi.uio.no/vocab/npd-v2#> \nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> \nPREFIX npd: <http://sws.ifi.uio.no/data/npd-v2/> \nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#> \nPREFIX owl: <http://www.w3.org/2002/07/owl#> \nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> \nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> \n\nSELECT DISTINCT ?licensee ?date ?interest ?cName    \nWHERE {\n  ?licensee npdv:licenseeForLicence ?licence.\n  ?licensee npdv:dateLicenseeValidFrom ?date.\n  ?licensee npdv:licenseeInterest ?interest;\n\t    npdv:licenceLicensee ?company.\n  ?company npdv:name ?cName.\n  \n  FILTER(?date > \"2005-01-01\"^^xsd:date)\n}"
+ },
+ {
+  "id": "q28",
+  "title": "NPD benchmark query 28",
+  "category": "filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\n\nSELECT DISTINCT ?wellbore ?wc ?well ?year\nWHERE { \n  ?wellbore npdv:wellboreForDiscovery ?discovery.\n  ?wellbore npdv:belongsToWell ?well; \n\t    npdv:wellboreCompletionYear ?year.\n  ?wc npdv:coreForWellbore ?wellbore.\n  FILTER(?year >= \"2008\"^^xsd:integer)\n}"
+ },
+ {
+  "id": "q29",
+  "title": "NPD benchmark query 29",
+  "category": "filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\n\nSELECT DISTINCT ?wellbore ?wc ?well ?year ?length\nWHERE { \n  ?wellbore npdv:wellboreForDiscovery ?discovery.\n  ?wellbore npdv:belongsToWell ?well; \n\t    npdv:wellboreCompletionYear ?year.\n  ?wc npdv:coreForWellbore ?wellbore;\n      npdv:coresTotalLength ?length;\n      npdv:coreIntervalUOM \"[ft  ]\" . # feets\n  FILTER (?year >= \"1900\"^^xsd:integer)\n}"
+ },
+ {
+  "id": "q30",
+  "title": "NPD benchmark query 30",
+  "category": "union+filter",
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\n\nSELECT DISTINCT ?wellbore ?wc ?well ?year ?length\nWHERE { \n  ?wellbore npdv:wellboreForDiscovery ?discovery;\n            npdv:belongsToWell ?well;\n\t    npdv:wellboreCompletionYear ?year.\n  ?wc npdv:coreForWellbore ?wellbore.\n  {\n    {  \n      ?wc npdv:coresTotalLength ?lmeters ;\n      npdv:coreIntervalUOM \"[m   ]\"^^xsd:string .\n      BIND(?lmeters AS ?length)\n    } \n    UNION\n    {\n      ?wc npdv:coresTotalLength ?lfeets ;\n      npdv:coreIntervalUOM \"[ft   ]\"^^xsd:string .\n      BIND((?lfeets * 0.3048) AS ?length) \n    }\n  }\n  FILTER (?year >= \"2008\"^^xsd:integer)\n}"
+ },
+ {
+  "id": "q31",
+  "title": "NPD benchmark query 31",
+  "category": "order+filter",
+  "sparql": "PREFIX : <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX npd: <http://sws.ifi.uio.no/data/npd-v2/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT *\nWHERE { \n  ?f a npdv:Facility ;\n      npdv:name ?facility ;\n      npdv:registeredInCountry ?country;\n      npdv:idNPD ?id . \n   ?w npdv:productionFacility ?f.\n   ?w rdf:type                      npdv:Wellbore ;\n      npdv:name                     ?wellbore ;\n      npdv:wellboreCompletionYear   ?year ;\n      npdv:drillingOperatorCompany  [ npdv:name ?company ] \nFILTER (?id > \"0\"^^xsd:integer)\n}\nORDER BY ?facility"
+ }
+]

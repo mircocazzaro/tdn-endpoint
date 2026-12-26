@@ -85,7 +85,7 @@ def rows(text, limit=500):
 fed = json.loads((Path(a.dir) / "obdf" / "views.json").read_text(encoding="utf-8"))
 for s in fed["sites"]:
     cfg = {"entityType": "source", "name": f"site{s}", "type": "DUCKDB",
-           "config": {"databaseFile": f"/obdf-db/site{s}.duckdb", "fetchSize": 200, "maxIdleConns": 8, "idleTimeSec": 60},
+           "config": {"databaseFile": f"{fed.get('db_dir') or '/obdf-db'}/site{s}.duckdb", "fetchSize": 200, "maxIdleConns": 8, "idleTimeSec": 60},
            "metadataPolicy": {"authTTLMs": 86400000, "namesRefreshMs": 3600000, "datasetRefreshAfterMs": 3600000,
                               "datasetExpireAfterMs": 10800000, "datasetUpdateMode": "PREFETCH_QUERIED",
                               "deleteUnavailableDatasets": True, "autoPromoteDatasets": True}}
@@ -110,8 +110,9 @@ call("POST", "/api/v3/catalog", {"entityType": "space", "name": fed["schema"]}, 
 for t, sites in fed["views"].items():
     parts = []
     for s in sites:
-        sch = next(r["TABLE_SCHEMA"] for r in tables if r["TABLE_NAME"] == t and r["TABLE_SCHEMA"].split(".")[0] == f"site{s}")
-        path = ".".join(f'"{p}"' for p in sch.split(".")) + f'."{t}"'
+        row = next(r for r in tables if r["TABLE_NAME"].lower() == t.lower() and r["TABLE_SCHEMA"].split(".")[0] == f"site{s}")
+        sch, actual = row["TABLE_SCHEMA"], row["TABLE_NAME"]
+        path = ".".join(f'"{p}"' for p in sch.split(".")) + f'."{actual}"'
         parts.append(f"SELECT * FROM {path}")
     sql(f'CREATE OR REPLACE VIEW "{fed["schema"]}"."{t}" AS ' + " UNION ALL ".join(parts))
     n = rows(f'SELECT COUNT(*) AS n FROM "{fed["schema"]}"."{t}"')

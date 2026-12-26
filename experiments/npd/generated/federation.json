@@ -1,0 +1,644 @@
+{
+ "name": "NPD benchmark (real data, scaled copies)",
+ "scaled_from": "npd",
+ "sites": [
+  "A",
+  "B",
+  "C"
+ ],
+ "siteInfo": {
+  "A": {
+   "tables": {
+    "apaAreaGross": {
+     "rows": []
+    },
+    "apaAreaNet": {
+     "rows": []
+    },
+    "baaArea": {
+     "rows": []
+    },
+    "bsns_arr_area": {
+     "rows": []
+    },
+    "bsns_arr_area_area_poly_hst": {
+     "rows": []
+    },
+    "bsns_arr_area_licensee_hst": {
+     "rows": []
+    },
+    "bsns_arr_area_operator": {
+     "rows": []
+    },
+    "bsns_arr_area_transfer_hst": {
+     "rows": []
+    },
+    "company": {
+     "rows": []
+    },
+    "company_reserves": {
+     "rows": []
+    },
+    "discovery": {
+     "rows": []
+    },
+    "discovery_reserves": {
+     "rows": []
+    },
+    "dscArea": {
+     "rows": []
+    },
+    "facility_fixed": {
+     "rows": []
+    },
+    "facility_moveable": {
+     "rows": []
+    },
+    "fclPoint": {
+     "rows": []
+    },
+    "field": {
+     "rows": []
+    },
+    "field_activity_status_hst": {
+     "rows": []
+    },
+    "field_investment_yearly": {
+     "rows": []
+    },
+    "field_licensee_hst": {
+     "rows": []
+    },
+    "field_operator_hst": {
+     "rows": []
+    },
+    "field_owner_hst": {
+     "rows": []
+    },
+    "field_production_monthly": {
+     "rows": []
+    },
+    "field_production_totalt_NCS_month": {
+     "rows": []
+    },
+    "field_production_totalt_NCS_year": {
+     "rows": []
+    },
+    "field_production_yearly": {
+     "rows": []
+    },
+    "field_reserves": {
+     "rows": []
+    },
+    "fldArea": {
+     "rows": []
+    },
+    "licence": {
+     "rows": []
+    },
+    "licence_area_poly_hst": {
+     "rows": []
+    },
+    "licence_licensee_hst": {
+     "rows": []
+    },
+    "licence_oper_hst": {
+     "rows": []
+    },
+    "licence_petreg_licence": {
+     "rows": []
+    },
+    "licence_petreg_licence_licencee": {
+     "rows": []
+    },
+    "licence_petreg_licence_oper": {
+     "rows": []
+    },
+    "licence_petreg_message": {
+     "rows": []
+    },
+    "licence_phase_hst": {
+     "rows": []
+    },
+    "licence_task": {
+     "rows": []
+    },
+    "licence_transfer_hst": {
+     "rows": []
+    },
+    "pipLine": {
+     "rows": []
+    },
+    "prlArea": {
+     "rows": []
+    },
+    "prlAreaSplitByBlock": {
+     "rows": []
+    },
+    "seaArea": {
+     "rows": []
+    },
+    "seaMultiline": {
+     "rows": []
+    },
+    "seis_acquisition": {
+     "rows": []
+    },
+    "seis_acquisition_coordinates_inc_turnarea": {
+     "rows": []
+    },
+    "seis_acquisition_progress": {
+     "rows": []
+    },
+    "strat_litho_wellbore": {
+     "rows": []
+    },
+    "strat_litho_wellbore_core": {
+     "rows": []
+    },
+    "tuf_operator_hst": {
+     "rows": []
+    },
+    "tuf_owner_hst": {
+     "rows": []
+    },
+    "tuf_petreg_licence": {
+     "rows": []
+    },
+    "tuf_petreg_licence_licencee": {
+     "rows": []
+    },
+    "tuf_petreg_licence_oper": {
+     "rows": []
+    },
+    "tuf_petreg_message": {
+     "rows": []
+    },
+    "wellbore_casing_and_lot": {
+     "rows": []
+    },
+    "wellbore_coordinates": {
+     "rows": []
+    },
+    "wellbore_core": {
+     "rows": []
+    },
+    "wellbore_core_photo": {
+     "rows": []
+    },
+    "wellbore_development_all": {
+     "rows": []
+    },
+    "wellbore_document": {
+     "rows": []
+    },
+    "wellbore_dst": {
+     "rows": []
+    },
+    "wellbore_exploration_all": {
+     "rows": []
+    },
+    "wellbore_formation_top": {
+     "rows": []
+    },
+    "wellbore_mud": {
+     "rows": []
+    },
+    "wellbore_npdid_overview": {
+     "rows": []
+    },
+    "wellbore_oil_sample": {
+     "rows": []
+    },
+    "wellbore_shallow_all": {
+     "rows": []
+    },
+    "wlbPoint": {
+     "rows": []
+    }
+   }
+  },
+  "B": {
+   "tables": {
+    "apaAreaGross": {
+     "rows": []
+    },
+    "apaAreaNet": {
+     "rows": []
+    },
+    "baaArea": {
+     "rows": []
+    },
+    "bsns_arr_area": {
+     "rows": []
+    },
+    "bsns_arr_area_area_poly_hst": {
+     "rows": []
+    },
+    "bsns_arr_area_licensee_hst": {
+     "rows": []
+    },
+    "bsns_arr_area_operator": {
+     "rows": []
+    },
+    "bsns_arr_area_transfer_hst": {
+     "rows": []
+    },
+    "company": {
+     "rows": []
+    },
+    "company_reserves": {
+     "rows": []
+    },
+    "discovery": {
+     "rows": []
+    },
+    "discovery_reserves": {
+     "rows": []
+    },
+    "dscArea": {
+     "rows": []
+    },
+    "facility_fixed": {
+     "rows": []
+    },
+    "facility_moveable": {
+     "rows": []
+    },
+    "fclPoint": {
+     "rows": []
+    },
+    "field": {
+     "rows": []
+    },
+    "field_activity_status_hst": {
+     "rows": []
+    },
+    "field_investment_yearly": {
+     "rows": []
+    },
+    "field_licensee_hst": {
+     "rows": []
+    },
+    "field_operator_hst": {
+     "rows": []
+    },
+    "field_owner_hst": {
+     "rows": []
+    },
+    "field_production_monthly": {
+     "rows": []
+    },
+    "field_production_totalt_NCS_month": {
+     "rows": []
+    },
+    "field_production_totalt_NCS_year": {
+     "rows": []
+    },
+    "field_production_yearly": {
+     "rows": []
+    },
+    "field_reserves": {
+     "rows": []
+    },
+    "fldArea": {
+     "rows": []
+    },
+    "licence": {
+     "rows": []
+    },
+    "licence_area_poly_hst": {
+     "rows": []
+    },
+    "licence_licensee_hst": {
+     "rows": []
+    },
+    "licence_oper_hst": {
+     "rows": []
+    },
+    "licence_petreg_licence": {
+     "rows": []
+    },
+    "licence_petreg_licence_licencee": {
+     "rows": []
+    },
+    "licence_petreg_licence_oper": {
+     "rows": []
+    },
+    "licence_petreg_message": {
+     "rows": []
+    },
+    "licence_phase_hst": {
+     "rows": []
+    },
+    "licence_task": {
+     "rows": []
+    },
+    "licence_transfer_hst": {
+     "rows": []
+    },
+    "pipLine": {
+     "rows": []
+    },
+    "prlArea": {
+     "rows": []
+    },
+    "prlAreaSplitByBlock": {
+     "rows": []
+    },
+    "seaArea": {
+     "rows": []
+    },
+    "seaMultiline": {
+     "rows": []
+    },
+    "seis_acquisition": {
+     "rows": []
+    },
+    "seis_acquisition_coordinates_inc_turnarea": {
+     "rows": []
+    },
+    "seis_acquisition_progress": {
+     "rows": []
+    },
+    "strat_litho_wellbore": {
+     "rows": []
+    },
+    "strat_litho_wellbore_core": {
+     "rows": []
+    },
+    "tuf_operator_hst": {
+     "rows": []
+    },
+    "tuf_owner_hst": {
+     "rows": []
+    },
+    "tuf_petreg_licence": {
+     "rows": []
+    },
+    "tuf_petreg_licence_licencee": {
+     "rows": []
+    },
+    "tuf_petreg_licence_oper": {
+     "rows": []
+    },
+    "tuf_petreg_message": {
+     "rows": []
+    },
+    "wellbore_casing_and_lot": {
+     "rows": []
+    },
+    "wellbore_coordinates": {
+     "rows": []
+    },
+    "wellbore_core": {
+     "rows": []
+    },
+    "wellbore_core_photo": {
+     "rows": []
+    },
+    "wellbore_development_all": {
+     "rows": []
+    },
+    "wellbore_document": {
+     "rows": []
+    },
+    "wellbore_dst": {
+     "rows": []
+    },
+    "wellbore_exploration_all": {
+     "rows": []
+    },
+    "wellbore_formation_top": {
+     "rows": []
+    },
+    "wellbore_mud": {
+     "rows": []
+    },
+    "wellbore_npdid_overview": {
+     "rows": []
+    },
+    "wellbore_oil_sample": {
+     "rows": []
+    },
+    "wellbore_shallow_all": {
+     "rows": []
+    },
+    "wlbPoint": {
+     "rows": []
+    }
+   }
+  },
+  "C": {
+   "tables": {
+    "apaAreaGross": {
+     "rows": []
+    },
+    "apaAreaNet": {
+     "rows": []
+    },
+    "baaArea": {
+     "rows": []
+    },
+    "bsns_arr_area": {
+     "rows": []
+    },
+    "bsns_arr_area_area_poly_hst": {
+     "rows": []
+    },
+    "bsns_arr_area_licensee_hst": {
+     "rows": []
+    },
+    "bsns_arr_area_operator": {
+     "rows": []
+    },
+    "bsns_arr_area_transfer_hst": {
+     "rows": []
+    },
+    "company": {
+     "rows": []
+    },
+    "company_reserves": {
+     "rows": []
+    },
+    "discovery": {
+     "rows": []
+    },
+    "discovery_reserves": {
+     "rows": []
+    },
+    "dscArea": {
+     "rows": []
+    },
+    "facility_fixed": {
+     "rows": []
+    },
+    "facility_moveable": {
+     "rows": []
+    },
+    "fclPoint": {
+     "rows": []
+    },
+    "field": {
+     "rows": []
+    },
+    "field_activity_status_hst": {
+     "rows": []
+    },
+    "field_investment_yearly": {
+     "rows": []
+    },
+    "field_licensee_hst": {
+     "rows": []
+    },
+    "field_operator_hst": {
+     "rows": []
+    },
+    "field_owner_hst": {
+     "rows": []
+    },
+    "field_production_monthly": {
+     "rows": []
+    },
+    "field_production_totalt_NCS_month": {
+     "rows": []
+    },
+    "field_production_totalt_NCS_year": {
+     "rows": []
+    },
+    "field_production_yearly": {
+     "rows": []
+    },
+    "field_reserves": {
+     "rows": []
+    },
+    "fldArea": {
+     "rows": []
+    },
+    "licence": {
+     "rows": []
+    },
+    "licence_area_poly_hst": {
+     "rows": []
+    },
+    "licence_licensee_hst": {
+     "rows": []
+    },
+    "licence_oper_hst": {
+     "rows": []
+    },
+    "licence_petreg_licence": {
+     "rows": []
+    },
+    "licence_petreg_licence_licencee": {
+     "rows": []
+    },
+    "licence_petreg_licence_oper": {
+     "rows": []
+    },
+    "licence_petreg_message": {
+     "rows": []
+    },
+    "licence_phase_hst": {
+     "rows": []
+    },
+    "licence_task": {
+     "rows": []
+    },
+    "licence_transfer_hst": {
+     "rows": []
+    },
+    "pipLine": {
+     "rows": []
+    },
+    "prlArea": {
+     "rows": []
+    },
+    "prlAreaSplitByBlock": {
+     "rows": []
+    },
+    "seaArea": {
+     "rows": []
+    },
+    "seaMultiline": {
+     "rows": []
+    },
+    "seis_acquisition": {
+     "rows": []
+    },
+    "seis_acquisition_coordinates_inc_turnarea": {
+     "rows": []
+    },
+    "seis_acquisition_progress": {
+     "rows": []
+    },
+    "strat_litho_wellbore": {
+     "rows": []
+    },
+    "strat_litho_wellbore_core": {
+     "rows": []
+    },
+    "tuf_operator_hst": {
+     "rows": []
+    },
+    "tuf_owner_hst": {
+     "rows": []
+    },
+    "tuf_petreg_licence": {
+     "rows": []
+    },
+    "tuf_petreg_licence_licencee": {
+     "rows": []
+    },
+    "tuf_petreg_licence_oper": {
+     "rows": []
+    },
+    "tuf_petreg_message": {
+     "rows": []
+    },
+    "wellbore_casing_and_lot": {
+     "rows": []
+    },
+    "wellbore_coordinates": {
+     "rows": []
+    },
+    "wellbore_core": {
+     "rows": []
+    },
+    "wellbore_core_photo": {
+     "rows": []
+    },
+    "wellbore_development_all": {
+     "rows": []
+    },
+    "wellbore_document": {
+     "rows": []
+    },
+    "wellbore_dst": {
+     "rows": []
+    },
+    "wellbore_exploration_all": {
+     "rows": []
+    },
+    "wellbore_formation_top": {
+     "rows": []
+    },
+    "wellbore_mud": {
+     "rows": []
+    },
+    "wellbore_npdid_overview": {
+     "rows": []
+    },
+    "wellbore_oil_sample": {
+     "rows": []
+    },
+    "wellbore_shallow_all": {
+     "rows": []
+    },
+    "wlbPoint": {
+     "rows": []
+    }
+   }
+  }
+ }
+}

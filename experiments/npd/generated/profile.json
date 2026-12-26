@@ -1,0 +1,387 @@
+{
+ "version": 1,
+ "reference_predicates": [],
+ "local_positions": [
+  {
+   "predicate": "*",
+   "index": 1
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#DSTForWellbore",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#LOTForWellbore",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#baaLicensee",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#baaOperatorCompany",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#baaTransferCompany",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#belongsToFacility",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#belongsToWell",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#blockLocation",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#containsWellbore",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#coordinateForSurvey",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#coordinateForWellbore",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#coreForWellbore",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#corePhotoForWellbore",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#corePhotoURL",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#coresForWellbore",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#currentFieldOperator",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#currentFieldOwner",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#currentResponsibleCompany",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#dependsOnTask",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#developmentWellboreForField",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#developmentWellboreForLicence",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#discoveryWellbore",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#documentForWellbore",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#documentURL",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#drillingFacility",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#drillingOperatorCompany",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#explorationWellboreForField",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#explorationWellboreForLicence",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#factMapURL",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#factPageURL",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#fieldLicensee",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#fieldOperator",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#inLithostratigraphicUnit",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#includedInField",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#investmentForField",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#isGeometryOfFeature",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#lastOperatorCompany",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#licenceLicensee",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#licenceOperatorCompany",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#licenceTransferCompany",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#licenseeForBAA",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#licenseeForField",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#licenseeForLicence",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#member",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#messageForLicence",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#mudTestForWellbore",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#npdPageURL",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#oilSampleTestForWellbore",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#operatorForField",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#operatorForLicence",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#ownerForField",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#pipelineFromFacility",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#pipelineOperator",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#pipelineToFacility",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#pressReleaseURL",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#productionFacility",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#productionForDiscovery",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#productionForField",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#provinceLocation",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#quadrantLocation",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#reclassedFromWellbore",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#reportingCompany",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#reservesForCompany",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#reservesForDiscovery",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#reservesForField",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#resourcesIncludedInDiscovery",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#shallowWellboreForLicence",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#statusForField",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#statusForLicence",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#statusForSurvey",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#stratigraphicParent",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#stratumForWellbore",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#taskForCompany",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#taskForLicence",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#transferredBAA",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#transferredLicence",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#wellOperator",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#wellboreForDiscovery",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#wellboreForField",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#wellboreFormationHc",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#wellboreFormationHcLevel1",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#wellboreFormationHcLevel2",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#wellboreFormationHcLevel3",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2#wellboreFormationTD",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2-ptl#TUFLicenceeCompany",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2-ptl#TUFLicenceeForTUF",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2-ptl#TUFOperatorCompany",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2-ptl#TUFOperatorForLicence",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2-ptl#TUFOwnerCompany",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2-ptl#TUFOwnerForLicence",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2-ptl#licenceLicenceeCompany",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2-ptl#licenceOperatorCompany",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2-ptl#licenceeForLicence",
+   "index": 2
+  },
+  {
+   "predicate": "http://sws.ifi.uio.no/vocab/npd-v2-ptl#messageForTUF",
+   "index": 2
+  }
+ ],
+ "site_prefixes": []
+}

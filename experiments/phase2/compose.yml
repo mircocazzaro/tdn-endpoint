@@ -17,7 +17,11 @@ x-endpoint: &endpoint
   restart: "no"
   networks: [hdn]
   cpus: ${ENDPOINT_CPUS:-4}
-  mem_limit: ${ENDPOINT_MEM:-8g}
+  mem_limit: ${ENDPOINT_MEM:-16g}
+  environment:
+    ONTOP_JAVA_ARGS: ${ONTOP_JAVA_ARGS:--Xmx6g}      # the real NPD mapping has 1,176 assertions: Ontop's default heap (512 MB) is too small
+  volumes:
+    - sitedb:/sitedb                                  # the DuckDB file of the site, read by Ontop here and by Dremio (phases 3-4 on the real NPD)
   # Nessuna porta pubblicata: Ontop (8080) e il servizio di query (8084) non devono essere raggiungibili da fuori
   # (README dell'endpoint, "network isolation is mandatory"). Si raggiungono dagli altri container.
 
@@ -61,13 +65,14 @@ services:
     networks: [hdn]
     hostname: dremio
     cpus: ${DREMIO_CPUS:-4}
-    mem_limit: ${DREMIO_MEM:-8g}
+    mem_limit: ${DREMIO_MEM:-32g}
     environment:
-      DREMIO_MAX_HEAP_MEMORY_SIZE_MB: "3072"
-      DREMIO_MAX_DIRECT_MEMORY_SIZE_MB: "3072"
+      DREMIO_MAX_HEAP_MEMORY_SIZE_MB: ${DREMIO_HEAP_MB:-8192}
+      DREMIO_MAX_DIRECT_MEMORY_SIZE_MB: ${DREMIO_DIRECT_MB:-8192}
     volumes:
       - dremio-data:/var/lib/dremio
       - obdf-db:/obdf-db
+      - sitedb:/sitedb:ro                             # the sites' DuckDB files, the same ones the endpoints read
   ep-obdf:                    # Ontop on Dremio, on Java 17 (see obdf/Dockerfile.ontop); started by obdf.sh
     build:
       context: ../..
@@ -90,3 +95,4 @@ volumes:
   central-state:
   dremio-data:
   obdf-db:
+  sitedb:
