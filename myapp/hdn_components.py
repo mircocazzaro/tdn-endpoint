@@ -178,12 +178,40 @@ def _triple_json(triple):
     return [encode_term(t) for t in triple]
 
 
+ANONYMOUS_PREFIX = "_bn_"
+
+
+def anonymous_as_variables(triples, bgp_id):
+    """I triple del BGP con ogni blank node sostituito da una variabile a nome fisso.
+
+    In un pattern SPARQL un blank node e' una variabile non selezionabile: ``[ a :C ; :p ?x ]`` vale
+    ``?_b a :C ; :p ?x`` con ``?_b`` fuori dalla proiezione (e da ``SELECT *``). RDFLib da' ai blank node
+    etichette casuali a ogni traduzione, quindi il nome si deriva dall'ordine in cui compaiono nei triple
+    del BGP, che e' quello del testo: ``_bn_<bgp>_<k>``, uguale su ogni endpoint e su Central. Le variabili
+    nuove non compaiono fuori dal BGP, quindi una componente che esporta solo le variabili di interfaccia
+    non le esporta e conta le loro soluzioni (molteplicita'), come per ogni variabile interna.
+    """
+    names, out = {}, []
+    for tr in triples:
+        row = []
+        for t in tr:
+            if isinstance(t, Variable) and str(t).startswith(ANONYMOUS_PREFIX):
+                raise Unplannable(f"variabile con il prefisso riservato {ANONYMOUS_PREFIX}")
+            if isinstance(t, BNode):
+                if t not in names:
+                    names[t] = Variable(f"{ANONYMOUS_PREFIX}{bgp_id}_{len(names)}")
+                t = names[t]
+            row.append(t)
+        out.append(tuple(row))
+    return out
+
+
 def bgp_atoms(node, bgp_id):
     """Atomi del BGP: ``[{"id", "pattern"}]`` ordinati e numerati."""
     for tr in node.triples:
         if isinstance(tr[1], RdfPath):
             raise Unplannable("property path nei pattern")
-    patterns = sorted((_triple_json(t) for t in node.triples), key=canonical_json)
+    patterns = sorted((_triple_json(t) for t in anonymous_as_variables(node.triples, bgp_id)), key=canonical_json)
     return [{"id": f"{bgp_id}.a{i}", "pattern": p} for i, p in enumerate(patterns)]
 
 
