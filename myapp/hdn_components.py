@@ -186,24 +186,48 @@ def anonymous_as_variables(triples, bgp_id):
 
     In un pattern SPARQL un blank node e' una variabile non selezionabile: ``[ a :C ; :p ?x ]`` vale
     ``?_b a :C ; :p ?x`` con ``?_b`` fuori dalla proiezione (e da ``SELECT *``). RDFLib da' ai blank node
-    etichette casuali a ogni traduzione, quindi il nome si deriva dall'ordine in cui compaiono nei triple
-    del BGP, che e' quello del testo: ``_bn_<bgp>_<k>``, uguale su ogni endpoint e su Central. Le variabili
-    nuove non compaiono fuori dal BGP, quindi una componente che esporta solo le variabili di interfaccia
-    non le esporta e conta le loro soluzioni (molteplicita'), come per ogni variabile interna.
+    etichette casuali a ogni traduzione e non garantisce nemmeno l'ordine dei triple: il nome si deriva
+    quindi dalla sola struttura. Ogni blank node ha un "colore" fatto dei triple in cui compare (gli altri
+    termini, i blank node vicini con il loro colore), raffinato finche' non cambia piu'; i nomi
+    ``_bn_<bgp>_<k>`` seguono l'ordine dei colori. Blank node con lo stesso colore sono indistinguibili
+    (simmetrici) e l'ordine fra loro non cambia il piano. Le variabili nuove non compaiono fuori dal BGP,
+    quindi una componente che esporta solo le variabili di interfaccia non le esporta e conta le loro
+    soluzioni (molteplicita'), come per ogni variabile interna.
     """
-    names, out = {}, []
+    triples = [tuple(t) for t in triples]
     for tr in triples:
-        row = []
         for t in tr:
             if isinstance(t, Variable) and str(t).startswith(ANONYMOUS_PREFIX):
                 raise Unplannable(f"variabile con il prefisso riservato {ANONYMOUS_PREFIX}")
-            if isinstance(t, BNode):
-                if t not in names:
-                    names[t] = Variable(f"{ANONYMOUS_PREFIX}{bgp_id}_{len(names)}")
-                t = names[t]
-            row.append(t)
-        out.append(tuple(row))
-    return out
+    blanks = sorted({t for tr in triples for t in tr if isinstance(t, BNode)}, key=str)
+    if not blanks:
+        return triples
+
+    def plain(t):
+        if isinstance(t, Variable):
+            return "v:" + str(t)
+        if isinstance(t, URIRef):
+            return "u:" + str(t)
+        if isinstance(t, Literal):
+            return "l:" + canonical_json(encode_term(t))
+        return "?"
+
+    color = {b: "" for b in blanks}
+    for _ in range(len(blanks) + 1):
+        new = {}
+        for b in blanks:
+            signature = sorted(
+                canonical_json([[("b:" + color[t]) if isinstance(t, BNode) else plain(t) for t in tr], [i for i, t in enumerate(tr) if t == b]])
+                for tr in triples if b in tr)
+            new[b] = sha256_text("|".join(signature))
+        stable = len(set(new.values())) == len(set(color.values())) and all(
+            (new[x] == new[y]) == (color[x] == color[y]) for x in blanks for y in blanks)
+        color = new
+        if stable:
+            break
+    ordered = sorted(blanks, key=lambda b: (color[b], str(b)))
+    names = {b: Variable(f"{ANONYMOUS_PREFIX}{bgp_id}_{k}") for k, b in enumerate(ordered)}
+    return [tuple(names.get(t, t) if isinstance(t, BNode) else t for t in tr) for tr in triples]
 
 
 def bgp_atoms(node, bgp_id):
