@@ -113,7 +113,9 @@ def one_v1(sparql):
                   for r in got if isinstance(r.data, dict) and "tuple_pool" in r.data)
     return {"wall_ms": round(wall, 1), "error": run.error, "bytes": sum(r.bytes for r in got), "payload_bytes": payload,
             "tuples": sum(e["tuples"] for e in ex["endpoints"]),
-            "endpoints": [{"name": e["name"], "bytes": e["bytes"], "tuples": e["tuples"], "status": e["status"]}
+            "central_ms": ex["timings"],
+            "endpoints": [{"name": e["name"], "bytes": e["bytes"], "tuples": e["tuples"], "status": e["status"],
+                           "elapsed_ms": e["elapsed_ms"]}
                           for e in ex["endpoints"]]}, v1_rows(run.result)
 
 

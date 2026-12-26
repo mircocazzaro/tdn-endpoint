@@ -32,6 +32,9 @@ services:
     environment:
       HDN_MANAGER_PASSWORD: ${HDN_MANAGER_PASSWORD:?imposta HDN_MANAGER_PASSWORD in .env}
       DREMIO_PASSWORD: ${DREMIO_PASSWORD:?imposta DREMIO_PASSWORD in .env}
+      # limiti di sicurezza di Central sulla ricomposizione (default: quelli del codice)
+      HDN_V1_MAX_JOIN_ROWS: ${HDN_V1_MAX_JOIN_ROWS:-2000000}
+      HDN_V1_MAX_EXPANDED_ROWS: ${HDN_V1_MAX_EXPANDED_ROWS:-1000000}
     volumes:
       - central-state:/app/state
     ports:
