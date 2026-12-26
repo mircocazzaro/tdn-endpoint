@@ -34,6 +34,7 @@ ap.add_argument("--dremio", default="http://dremio:9047")
 ap.add_argument("--repeat", type=int, default=10)
 ap.add_argument("--warmup", type=int, default=2)
 ap.add_argument("--only", default="")
+ap.add_argument("--skip", default="", help="ids of queries to leave out, comma separated")
 ap.add_argument("--oracle-cache", default="", help="JSON file with the oracle's answers (default: in Central's state volume)")
 a = ap.parse_args()
 APP = os.environ.get("HDN_APP", "/app")
@@ -97,6 +98,8 @@ fed = json.loads((Path(a.dir) / "federation.json").read_text(encoding="utf-8"))
 queries = json.loads((Path(a.dir) / "queries.json").read_text(encoding="utf-8"))
 if a.only:
     queries = [q for q in queries if q["id"] in a.only.split(",")]
+if a.skip:
+    queries = [q for q in queries if q["id"] not in a.skip.split(",")]
 site_eps = [Endpoint.objects.get(name=n) for n in a.sites.split(",")]
 
 

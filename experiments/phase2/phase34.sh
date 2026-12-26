@@ -11,7 +11,7 @@ FED=$1; shift
 EXTRA=()
 while [ $# -gt 0 ]; do
   case "$1" in
-    --only|--repeat|--warmup) EXTRA+=("$1" "$2"); shift 2 ;;
+    --only|--skip|--repeat|--warmup) EXTRA+=("$1" "$2"); shift 2 ;;
     *) echo "unknown argument $1"; exit 1 ;;
   esac
 done
