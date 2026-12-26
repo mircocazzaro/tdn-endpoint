@@ -34,6 +34,7 @@ ap.add_argument("--dremio", default="http://dremio:9047")
 ap.add_argument("--repeat", type=int, default=10)
 ap.add_argument("--warmup", type=int, default=2)
 ap.add_argument("--only", default="")
+ap.add_argument("--oracle-cache", default="", help="JSON file with the oracle's answers (default: in Central's state volume)")
 a = ap.parse_args()
 APP = os.environ.get("HDN_APP", "/app")
 os.chdir(APP)
@@ -184,9 +185,34 @@ def log(msg):
     print(f"   .. {msg}", file=sys.stderr, flush=True)
 
 
+# The oracle's answer to a query on a federation never changes, and on the large federation some queries take it very long
+# (three wellbores per company: millions of combinations): it is computed once and kept, keyed by the query text.
+slug = "".join(ch if ch.isalnum() else "_" for ch in fed["name"])
+cache_file = Path(a.oracle_cache or f"{APP}/state/oracle_cache_{slug}.json")
+try:
+    cache = json.loads(cache_file.read_text(encoding="utf-8"))
+except (OSError, ValueError):
+    cache = {}
+
+
+def oracle_answer(q):
+    hit = cache.get(q["id"])
+    if hit and hit["sparql"] == q["sparql"]:
+        log(f"{q['id']}: oracle answer from the cache ({len(hit['rows'])} rows)")
+        return hit["rows"]
+    rows = oracle.global_answer(fed, q["query"], True)
+    try:
+        json.dumps(rows)
+        cache[q["id"]] = {"sparql": q["sparql"], "rows": rows}
+        cache_file.write_text(json.dumps(cache), encoding="utf-8")
+    except (TypeError, OSError) as exc:
+        log(f"oracle answer not cached: {exc}")
+    return rows
+
+
 for q in queries:
     t_q = time.monotonic()
-    glob = canon(oracle.global_answer(fed, q["query"], True))
+    glob = canon(oracle_answer(q))
     log(f"{q['id']}: oracle {time.monotonic() - t_q:.1f} s, {len(glob)} rows")
     rec = {"v1": [], "obdf": []}
     last = {}
