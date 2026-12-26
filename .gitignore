@@ -52,3 +52,5 @@ uploads/*
 central-tdn/
 
 HDN_*.md
+# larger copies of the base federation, made on the machine that runs them by make_scaled.py
+experiments/phase2/generated/base_x[0-9][0-9][0-9][0-9]*/

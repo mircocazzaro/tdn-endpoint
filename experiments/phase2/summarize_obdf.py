@@ -9,7 +9,8 @@ from pathlib import Path
 for path in sys.argv[1:]:
     d = json.loads(Path(path).read_text(encoding="utf-8"))
     qs = d["queries"]
-    print(f"\n== {d['federation']}  ({len(qs)} queries, repeat {d['repeat']}, warmup {d['warmup']})")
+    ref = d.get("reference", "oracle")
+    print(f"\n== {d['federation']}  ({len(qs)} queries, repeat {d['repeat']}, warmup {d['warmup']}, reference: {ref})")
     print(f"{'query':36s} {'HDN ms':>7} {'OBDF ms':>7} | {'HDN tup':>7} {'OBDF rows':>9} | {'HDN B':>8} {'(data)':>8} {'OBDF B':>8} | eq")
     rows = []
     for q in qs:
@@ -23,7 +24,7 @@ for path in sys.argv[1:]:
               f"{v['bytes']:8.0f} {v['payload_bytes']:8.0f} {o['bytes']:8d} | HDN {'ok' if v['equal_to_global'] else 'NO'} OBDF {'ok' if o['equal_to_global'] else 'NO'}"
               + (f"  [{err[:60]}]" if err else ""))
     both = [r for r in rows if r["hdn_equal"] and r["obdf_equal"]]
-    print(f"-- equal to the oracle: HDN {sum(r['hdn_equal'] for r in rows)}/{len(rows)}, OBDF {sum(r['obdf_equal'] for r in rows)}/{len(rows)}")
+    print(f"-- equal to the {ref}: HDN {sum(r['hdn_equal'] for r in rows)}/{len(rows)}, OBDF {sum(r['obdf_equal'] for r in rows)}/{len(rows)}")
     print(f"-- on the {len(both)} queries both answer correctly:")
     for name, a, b in [("latency (ms)", "hdn_ms", "obdf_ms"), ("tuples out of the sites", "hdn_tuples", "obdf_rows"),
                        ("bytes: HDN total vs OBDF", "hdn_bytes", "obdf_bytes"), ("bytes: HDN data only vs OBDF", "hdn_payload_bytes", "obdf_bytes")]:

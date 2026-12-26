@@ -34,6 +34,7 @@ ap.add_argument("--dremio", default="http://dremio:9047")
 ap.add_argument("--repeat", type=int, default=10)
 ap.add_argument("--warmup", type=int, default=2)
 ap.add_argument("--only", default="")
+ap.add_argument("--no-oracle", action="store_true", help="use OBDF's answer as the reference (the oracle is too slow on the scaled federations)")
 ap.add_argument("--skip", default="", help="ids of queries to leave out, comma separated")
 ap.add_argument("--oracle-cache", default="", help="JSON file with the oracle's answers (default: in Central's state volume)")
 a = ap.parse_args()
@@ -190,6 +191,7 @@ def log(msg):
 
 # The oracle's answer to a query on a federation never changes, and on the large federation some queries take it very long
 # (three wellbores per company: millions of combinations): it is computed once and kept, keyed by the query text.
+no_oracle = a.no_oracle or bool(fed.get("scaled_from"))     # the scaled federations carry no rows: nothing for the oracle
 slug = "".join(ch if ch.isalnum() else "_" for ch in fed["name"])
 cache_file = Path(a.oracle_cache or f"{APP}/state/oracle_cache_{slug}.json")
 try:
@@ -215,8 +217,9 @@ def oracle_answer(q):
 
 for q in queries:
     t_q = time.monotonic()
-    glob = canon(oracle_answer(q))
-    log(f"{q['id']}: oracle {time.monotonic() - t_q:.1f} s, {len(glob)} rows")
+    glob = None if no_oracle else canon(oracle_answer(q))
+    if glob is not None:
+        log(f"{q['id']}: oracle {time.monotonic() - t_q:.1f} s, {len(glob)} rows")
     rec = {"v1": [], "obdf": []}
     last = {}
     for i in range(a.warmup + a.repeat):
@@ -228,6 +231,8 @@ for q in queries:
         if i >= a.warmup:
             rec["v1"].append(r1)
             rec["obdf"].append(r2)
+    if glob is None:
+        glob = last["obdf"]          # the reference is OBDF's own answer; HDN must equal it
     scan = scanned_by_one_run(q["sparql"])
     item = {"id": q["id"], "title": q["title"], "category": q["category"], "global_rows": len(glob),
             "v1": {"equal_to_global": last["v1"] == glob, "median_wall_ms": med(rec["v1"], "wall_ms"),
@@ -242,6 +247,6 @@ for q in queries:
           f"{str(item['v1']['equal_to_global']):5s} | OBDF {item['obdf']['median_wall_ms']:>7.0f} ms {scan['rows_scanned']:>6} rows "
           f"{scan['bytes_scanned']:>8} B {str(item['obdf']['equal_to_global']):5s}", flush=True)
 Path(a.out).write_text(json.dumps({"federation": fed["name"], "sites": a.sites, "repeat": a.repeat, "warmup": a.warmup,
-                                   "queries": out}, ensure_ascii=False), encoding="utf-8")
+                                   "reference": "obdf" if no_oracle else "oracle", "queries": out}, ensure_ascii=False), encoding="utf-8")
 ok = lambda m: sum(1 for x in out if x[m]["equal_to_global"])   # noqa: E731
 print(f"equal to the global answer: HDN {ok('v1')}/{len(out)}, OBDF {ok('obdf')}/{len(out)}; saved {a.out}")
