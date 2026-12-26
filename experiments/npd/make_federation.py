@@ -87,18 +87,35 @@ def main(bench, out):
                "site_prefixes": []}
     (out / "profile.json").write_text(json.dumps(profile, indent=1) + "\n", encoding="utf-8")
 
+    decl = re.compile(r"\s*PREFIX\s+([A-Za-z][A-Za-z0-9_-]*)?:\s*<([^<>\"{}|^`\\\x00-\x20]*)>", re.I)
+    prologue = {}
     queries, templates = [], []
     for f in sorted((bench / "queries").glob("*.rq")):
         n = f.stem
         if n in EXCLUDED:
             continue
         text = f.read_text(encoding="utf-8").strip()
+        if re.search(r"(?m)^[ \t]*PREFIX[ \t]*:", text):
+            # the catalog's prologue cannot declare the empty prefix; these queries declare it and never use it
+            text = re.sub(r"(?m)^[ \t]*PREFIX[ \t]*:[ \t]*<[^>]*>[ \t]*\n?", "", text).strip()
+            assert not re.search(r"(^|[\s(,;\[]):[A-Za-z]", text), f"query {n} uses the default prefix"
         feats = [k for k, rx in (("union", r"\bUNION\b"), ("optional", r"\bOPTIONAL\b"), ("aggregate", r"GROUP BY|COUNT\(|SUM\(|AVG\(|MIN\(|MAX\("),
                                  ("order", r"ORDER BY"), ("filter", r"\bFILTER\b")) if re.search(rx, text)]
+        pos = 0
+        while True:                        # the PREFIX declarations of the query: the endpoint only admits those of the catalog's prologue
+            m = decl.match(text, pos)
+            if not m:
+                break
+            name, iri = m.group(1) or "", m.group(2)
+            if prologue.setdefault(name, iri) != iri:
+                raise SystemExit(f"query {n} redefines the prefix {name!r}")
+            pos = m.end()
+        body = text[pos:].strip()
         queries.append({"id": f"q{n}", "title": f"NPD benchmark query {n}", "category": "+".join(feats) or "bgp", "sparql": text})
-        templates.append({"key": f"q{n}", "level": 1, "description": f"NPD benchmark query {n}", "params": {}, "sparql": text})
+        templates.append({"key": f"q{n}", "level": 1, "description": f"NPD benchmark query {n}", "params": {}, "sparql": body})
     (out / "queries.json").write_text(json.dumps(queries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    (out / "catalog.json").write_text(json.dumps({"version": 1, "prologue": "", "templates": templates}, indent=1,
+    (out / "catalog.json").write_text(json.dumps({"version": 1, "prologue": "".join(f"PREFIX {k}: <{v}>\n" for k, v in sorted(prologue.items())),
+                                                  "templates": templates}, indent=1,
                                                  ensure_ascii=False) + "\n", encoding="utf-8")
 
     schema = json.loads((HERE / "generated_schema.json").read_text(encoding="utf-8")) if (HERE / "generated_schema.json").exists() else None

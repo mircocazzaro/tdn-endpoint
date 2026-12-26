@@ -749,10 +749,10 @@ trs-30:component a owl:AnnotationProperty .
     sql:label "Discovery outlines - including field outlines. (table: dscArea)" ;
     sql:table "dscArea" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :resourcesIncludedInDiscovery ;
+            owl:onProperty :isGeometryOfFeature ;
             owl:someValuesFrom :Discovery ],
         [ a owl:Restriction ;
-            owl:onProperty :isGeometryOfFeature ;
+            owl:onProperty :resourcesIncludedInDiscovery ;
             owl:someValuesFrom :Discovery ],
         [ a owl:Restriction ;
             owl:onProperty geo:asWKT ;
@@ -787,11 +787,11 @@ trs-30:component a owl:AnnotationProperty .
             owl:onProperty :isGeometryOfFeature ;
             owl:someValuesFrom :Field ],
         [ a owl:Restriction ;
-            owl:onProperty :isGeometryOfFeature ;
-            owl:someValuesFrom :Discovery ],
-        [ a owl:Restriction ;
             owl:onProperty geo:asWKT ;
             owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :isGeometryOfFeature ;
+            owl:someValuesFrom :Discovery ],
         [ a owl:Restriction ;
             owl:onProperty :resourcesIncludedInDiscovery ;
             owl:someValuesFrom :Discovery ],
@@ -805,25 +805,25 @@ trs-30:component a owl:AnnotationProperty .
             owl:onProperty :producedWater ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :producedOil ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :producedOilEquivalents ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :productionMonth ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :productionYear ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :producedGas ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :producedCondensate ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
+            owl:onProperty :producedOil ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :producedOilEquivalents ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :producedNGL ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :productionMonth ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :productionYear ;
             owl:someValuesFrom rdfs:Literal ],
         <http://www.ifomis.org/bfo/1.1/span#ProcessualEntity> .
 
@@ -832,46 +832,46 @@ trs-30:component a owl:AnnotationProperty .
     sql:label "Field: Reserves (table: field_reserves)" ;
     sql:table "field_reserves" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :recoverableCondensate ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :recoverableOil ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :remainingNGL ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :recoverableGas ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :idNPD ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :recoverableOilEquivalents ;
+            owl:onProperty :remainingOilEquivalents ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :remainingCondensate ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
+            owl:onProperty :recoverableCondensate ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateSyncNPD ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :recoverableOil ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :idNPD ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :recoverableNGL ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :remainingOilEquivalents ;
+            owl:onProperty :recoverableGas ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :reservesForField ;
             owl:someValuesFrom :Field ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
+            owl:onProperty :recoverableOilEquivalents ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :remainingOil ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
+            owl:onProperty :dateResourceEstimate ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :remainingGas ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :dateResourceEstimate ;
+            owl:onProperty :remainingNGL ;
             owl:someValuesFrom rdfs:Literal ],
         :Reserve .
 
@@ -880,25 +880,25 @@ trs-30:component a owl:AnnotationProperty .
     sql:label "Field: Production, yearly by field (table: field_production_yearly)" ;
     sql:table "field_production_yearly" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :producedOilEquivalents ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :producedWater ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :producedCondensate ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :producedGas ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :productionYear ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :producedOil ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
+            owl:onProperty :producedCondensate ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :producedNGL ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :producedGas ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :producedOilEquivalents ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :producedWater ;
             owl:someValuesFrom rdfs:Literal ],
         <http://www.ifomis.org/bfo/1.1/span#ProcessualEntity> .
 
@@ -1016,28 +1016,28 @@ trs-30:component a owl:AnnotationProperty .
     sql:label "Field: Production, monthly total (table: field_production_totalt_NCS_month)" ;
     sql:table "field_production_totalt_NCS_month" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :productionYear ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :productionMonth ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :producedWater ;
+            owl:onProperty :producedCondensate ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :producedOil ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :producedGas ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :producedCondensate ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :producedNGL ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
+            owl:onProperty :producedWater ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :productionMonth ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :producedOilEquivalents ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :producedGas ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :productionYear ;
             owl:someValuesFrom rdfs:Literal ],
         <http://www.ifomis.org/bfo/1.1/span#ProcessualEntity> .
 
@@ -1046,25 +1046,25 @@ trs-30:component a owl:AnnotationProperty .
     sql:label "Field: Production, yearly total (table: field_production_totalt_NCS_year)" ;
     sql:table "field_production_totalt_NCS_year" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :producedCondensate ;
+            owl:onProperty :producedNGL ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :producedOilEquivalents ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :productionYear ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :producedGas ;
+            owl:onProperty :producedWater ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :producedOil ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :producedNGL ;
+            owl:onProperty :productionYear ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :producedWater ;
+            owl:onProperty :producedOilEquivalents ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :producedGas ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :producedCondensate ;
             owl:someValuesFrom rdfs:Literal ],
         <http://www.ifomis.org/bfo/1.1/span#ProcessualEntity> .
 
@@ -1137,29 +1137,29 @@ trs-30:component a owl:AnnotationProperty .
     sql:label "Production licence areas. The dataset shows complete area history. (table: prlArea)" ;
     sql:table "prlArea" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :isStratigraphical ;
+            owl:onProperty :dateLicenceAreaValidFrom ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :ZValueFrom ;
             owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :ZValueTo ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :isGeometryOfFeature ;
+            owl:someValuesFrom :ProductionLicence ],
+        [ a owl:Restriction ;
+            owl:onProperty :isStratigraphical ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :factPageURL ;
+            owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
             owl:onProperty geo:asWKT ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :lastOperatorCompany ;
             owl:someValuesFrom :Company ],
-        [ a owl:Restriction ;
-            owl:onProperty :factPageURL ;
-            owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
-            owl:onProperty :isGeometryOfFeature ;
-            owl:someValuesFrom :ProductionLicence ],
-        [ a owl:Restriction ;
-            owl:onProperty :dateLicenceAreaValidFrom ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :ZValueTo ;
-            owl:someValuesFrom rdfs:Literal ],
         :Area .
 
 :ProductionLicenceAreaPerBlock a owl:Class ;
@@ -1170,41 +1170,41 @@ trs-30:component a owl:AnnotationProperty .
     sql:table "licence_area_poly_hst",
         "prlAreaSplitByBlock" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty geo:asWKT ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :isGeometryOfFeature ;
-            owl:someValuesFrom :ProductionLicence ],
-        [ a owl:Restriction ;
-            owl:onProperty :country ;
-            owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
             owl:onProperty :areaSize ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
+            owl:onProperty :ZValueTo ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty geo:asWKT ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :lastOperatorCompany ;
             owl:someValuesFrom :Company ],
         [ a owl:Restriction ;
+            owl:onProperty :country ;
+            owl:someValuesFrom owl:Thing ],
+        [ a owl:Restriction ;
+            owl:onProperty :ZValueFrom ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :dateLicenceAreaValidFrom ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :polygonNo ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :blockLocation ;
             owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
-            owl:onProperty :ZValueTo ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :isStratigraphical ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :ZValueFrom ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :polygonNo ;
-            owl:someValuesFrom rdfs:Literal ],
+            owl:onProperty :isGeometryOfFeature ;
+            owl:someValuesFrom :ProductionLicence ],
         :Area .
 
 :ProductionWell a owl:Class ;
@@ -1335,29 +1335,29 @@ trs-30:component a owl:AnnotationProperty .
     sql:label "Planned seismic 2D lines after 1.1.2009. (table: seaMultiline)" ;
     sql:table "seaMultiline" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :lengthPlannedBoatKm ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :sensorType ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :isMarketAvailable ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :sensorLength ;
+            owl:onProperty :sourceType ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :sensorNumbers ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :isGeometryOfFeature ;
-            owl:someValuesFrom :SeismicSurvey ],
+            owl:onProperty :lengthPlannedBoatKm ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :sensorLength ;
+            owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty geo:asWKT ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :sourceType ;
-            owl:someValuesFrom rdfs:Literal ],
+            owl:onProperty :isGeometryOfFeature ;
+            owl:someValuesFrom :SeismicSurvey ],
         :Area .
 
 :SuspReenteredLaterWellbore a owl:Class ;
@@ -1433,11 +1433,11 @@ trs-30:component a owl:AnnotationProperty .
     sql:label "Wellbores - exploration, development and shallow wellbores. (table: wlbPoint)" ;
     sql:table "wlbPoint" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty geo:asWKT ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :isGeometryOfFeature ;
             owl:someValuesFrom :Wellbore ],
+        [ a owl:Restriction ;
+            owl:onProperty geo:asWKT ;
+            owl:someValuesFrom rdfs:Literal ],
         :Point .
 
 :WellboreStratigraphicCoreSet a owl:Class ;
@@ -1449,11 +1449,11 @@ trs-30:component a owl:AnnotationProperty .
             owl:onProperty :coreForWellbore ;
             owl:someValuesFrom :Wellbore ],
         [ a owl:Restriction ;
-            owl:onProperty :inLithostratigraphicUnit ;
-            owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
             owl:onProperty :coresTotalLength ;
             owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :inLithostratigraphicUnit ;
+            owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
             owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
@@ -4996,14 +4996,14 @@ gts-30:GeologicTimescale a owl:Class .
         "wellbore_shallow_all (ex)" ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-geometry" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :quadrantLocation ;
-            owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
             owl:onProperty :containsWellbore ;
             owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
             owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :quadrantLocation ;
+            owl:someValuesFrom owl:Thing ],
         :Area .
 
 :CompanyReserve a owl:Class ;
@@ -5011,40 +5011,31 @@ gts-30:GeologicTimescale a owl:Class .
     sql:label "Company: Reserves (table: company_reserves)" ;
     sql:table "company_reserves" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :reservesForCompany ;
-            owl:someValuesFrom :Company ],
-        [ a owl:Restriction ;
-            owl:onProperty :recoverableOil ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :remainingOilEquivalents ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :remainingGas ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :companyShare ;
+            owl:onProperty :remainingOil ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :recoverableCondensate ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :recoverableNGL ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :remainingCondensate ;
-            owl:someValuesFrom rdfs:Literal ],
+            owl:onProperty :reservesForCompany ;
+            owl:someValuesFrom :Company ],
         [ a owl:Restriction ;
             owl:onProperty :recoverableGas ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :remainingNGL ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :remainingOil ;
+            owl:onProperty :recoverableNGL ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :remainingGas ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :remainingCondensate ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :remainingOilEquivalents ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :dateResourceEstimate ;
@@ -5053,7 +5044,16 @@ gts-30:GeologicTimescale a owl:Class .
             owl:onProperty :reservesForField ;
             owl:someValuesFrom :Field ],
         [ a owl:Restriction ;
+            owl:onProperty :companyShare ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :recoverableOil ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :recoverableOilEquivalents ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :remainingNGL ;
             owl:someValuesFrom rdfs:Literal ],
         :Reserve .
 
@@ -5182,11 +5182,11 @@ gts-30:GeologicTimescale a owl:Class .
     sql:label "Field: Owners (table: field_owner_hst)" ;
     sql:table "field_owner_hst" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :ownerForField ;
-            owl:someValuesFrom :Field ],
-        [ a owl:Restriction ;
             owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :ownerForField ;
+            owl:someValuesFrom :Field ],
         [ a owl:Restriction ;
             owl:onProperty :dateFieldOwnerFrom ;
             owl:someValuesFrom rdfs:Literal ],
@@ -5216,10 +5216,10 @@ gts-30:GeologicTimescale a owl:Class .
     sql:label "Updated APA (Awards in predefined areas) gross areas. (table: apaAreaGross)" ;
     sql:table "apaAreaGross" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :mapNo ;
+            owl:onProperty geo:asWKT ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty geo:asWKT ;
+            owl:onProperty :mapNo ;
             owl:someValuesFrom rdfs:Literal ],
         :Area .
 
@@ -5249,10 +5249,10 @@ gts-30:GeologicTimescale a owl:Class .
     sql:label "Areas with planned survey after 1.1. 2009. The dataset contains both gross (included turn area for the boat) and net (acquisition area) for seismic, electromagnetic, site and basement surveys. (table: seaArea)" ;
     sql:table "seaArea" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :isMarketAvailable ;
+            owl:onProperty geo:asWKT ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty geo:asWKT ;
+            owl:onProperty :isMarketAvailable ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :isTurnAreaIncluded ;
@@ -5275,25 +5275,10 @@ gts-30:GeologicTimescale a owl:Class .
     sql:label "Wellbore: Coordinates (table: wellbore_coordinates)" ;
     sql:table "wellbore_coordinates" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :degreesEW ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :utmNS ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :minutesNS ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :utmEW ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :secondsEW ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :decimalDegreesNS ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :decimalDegreesEW ;
@@ -5302,19 +5287,34 @@ gts-30:GeologicTimescale a owl:Class .
             owl:onProperty :minutesEW ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :coordinateForWellbore ;
-            owl:someValuesFrom :Wellbore ],
+            owl:onProperty :degreesEW ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :utmEW ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateSyncNPD ;
+            owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :utmZone ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :secondsNS ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :degreesNS ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
+            owl:onProperty :coordinateForWellbore ;
+            owl:someValuesFrom :Wellbore ],
+        [ a owl:Restriction ;
             owl:onProperty :mainAreaLocation ;
             owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
-            owl:onProperty :secondsNS ;
+            owl:onProperty :decimalDegreesNS ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :minutesNS ;
             owl:someValuesFrom rdfs:Literal ],
         :Point .
 
@@ -6140,19 +6140,19 @@ ptl:ProductionLicenceNotification a owl:Class ;
     sql:table "licence_petreg_message" ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-org" ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ptl:messageNo ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :messageForLicence ;
             owl:someValuesFrom :ProductionLicence ],
         [ a owl:Restriction ;
-            owl:onProperty ptl:dateMessageRegistered ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty ptl:messageType ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty ptl:messageNo ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
+            owl:onProperty ptl:dateMessageRegistered ;
             owl:someValuesFrom rdfs:Literal ],
         <http://www.ifomis.org/bfo/1.1/snap#Continuant> .
 
@@ -6172,19 +6172,19 @@ ptl:TUFNotification a owl:Class ;
     sql:table "tuf_petreg_message" ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-org" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty ptl:dateMessageRegistered ;
+            owl:onProperty ptl:messageNo ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty ptl:messageForTUF ;
             owl:someValuesFrom ptl:TUFacility ],
         [ a owl:Restriction ;
-            owl:onProperty ptl:messageNo ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty ptl:messageType ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty ptl:dateMessageRegistered ;
             owl:someValuesFrom rdfs:Literal ],
         <http://www.ifomis.org/bfo/1.1/snap#Continuant> .
 
@@ -6641,19 +6641,16 @@ gtrs-30:TimeOrdinalEraBoundary a owl:Class .
     sql:table "baaArea",
         "bsns_arr_area_area_poly_hst" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty geo:asWKT ;
+            owl:onProperty :dateBaaAreaValidFrom ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :polygonNo ;
-            owl:someValuesFrom rdfs:Literal ],
+            owl:onProperty :isGeometryOfFeature ;
+            owl:someValuesFrom :BAA ],
         [ a owl:Restriction ;
             owl:onProperty :country ;
             owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
-            owl:onProperty :dateBaaAreaValidFrom ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :areaSize ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :isActive ;
@@ -6662,10 +6659,13 @@ gtrs-30:TimeOrdinalEraBoundary a owl:Class .
             owl:onProperty :idNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :isGeometryOfFeature ;
-            owl:someValuesFrom :BAA ],
+            owl:onProperty geo:asWKT ;
+            owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
+            owl:onProperty :areaSize ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :polygonNo ;
             owl:someValuesFrom rdfs:Literal ],
         :Area .
 
@@ -6678,19 +6678,19 @@ gtrs-30:TimeOrdinalEraBoundary a owl:Class .
             owl:onProperty :transferredBAA ;
             owl:someValuesFrom :BAA ],
         [ a owl:Restriction ;
-            owl:onProperty :dateTransferValidFrom ;
+            owl:onProperty :transferDirection ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :transferDirection ;
+            owl:onProperty :transferredInterest ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :baaTransferCompany ;
             owl:someValuesFrom :Company ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
+            owl:onProperty :dateTransferValidFrom ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :transferredInterest ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         :Transfer .
 
@@ -6699,34 +6699,34 @@ gtrs-30:TimeOrdinalEraBoundary a owl:Class .
     sql:label "Discovery: Reserves (table: discovery_reserves)" ;
     sql:table "discovery_reserves" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :idNPD ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :recoverableCondensate ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :reservesResourceClass ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :recoverableOil ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :dateUpdated ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :reservesForDiscovery ;
             owl:someValuesFrom :Discovery ],
         [ a owl:Restriction ;
-            owl:onProperty :recoverableGas ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :dateResourceEstimate ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
+            owl:onProperty :dateSyncNPD ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :reservesResourceClass ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :recoverableCondensate ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :recoverableNGL ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :recoverableGas ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :recoverableOil ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :idNPD ;
             owl:someValuesFrom rdfs:Literal ],
         :Reserve .
 
@@ -6744,11 +6744,11 @@ gtrs-30:TimeOrdinalEraBoundary a owl:Class .
     sql:label "Field: Investments, yearly (table: field_investment_yearly)" ;
     sql:table "field_investment_yearly" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :investmentForField ;
-            owl:someValuesFrom :Field ],
-        [ a owl:Restriction ;
             owl:onProperty :productionYear ;
             owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :investmentForField ;
+            owl:someValuesFrom :Field ],
         [ a owl:Restriction ;
             owl:onProperty :investmentNOK ;
             owl:someValuesFrom rdfs:Literal ],
@@ -6768,22 +6768,22 @@ gtrs-30:TimeOrdinalEraBoundary a owl:Class .
             owl:onProperty :factPageURL ;
             owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
+            owl:onProperty :facilityType ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :name ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :registeredInCountry ;
             owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :currentResponsibleCompany ;
             owl:someValuesFrom :Company ],
         [ a owl:Restriction ;
-            owl:onProperty :facilityType ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :idNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :name ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         :Facility .
 
@@ -6795,8 +6795,8 @@ gtrs-30:TimeOrdinalEraBoundary a owl:Class .
     sql:label "Production Licence: Operators (table: licence_oper_hst)" ;
     sql:table "licence_oper_hst" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :operatorForLicence ;
-            owl:someValuesFrom :ProductionLicence ],
+            owl:onProperty :dateOperatorValidFrom ;
+            owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
@@ -6804,8 +6804,8 @@ gtrs-30:TimeOrdinalEraBoundary a owl:Class .
             owl:onProperty :licenceOperatorCompany ;
             owl:someValuesFrom :Company ],
         [ a owl:Restriction ;
-            owl:onProperty :dateOperatorValidFrom ;
-            owl:someValuesFrom rdfs:Literal ],
+            owl:onProperty :operatorForLicence ;
+            owl:someValuesFrom :ProductionLicence ],
         :Operator .
 
 :ProductionLicenceTransfer a owl:Class ;
@@ -6814,16 +6814,16 @@ gtrs-30:TimeOrdinalEraBoundary a owl:Class .
     sql:table "licence_transfer_hst" ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-org" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :transferredLicence ;
-            owl:someValuesFrom :ProductionLicence ],
+            owl:onProperty :dateSyncNPD ;
+            owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :transferDirection ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :dateTransferValidFrom ;
-            owl:someValuesFrom rdfs:Literal ],
+            owl:onProperty :transferredLicence ;
+            owl:someValuesFrom :ProductionLicence ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
+            owl:onProperty :dateTransferValidFrom ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :transferredInterest ;
@@ -6843,28 +6843,28 @@ gtrs-30:TimeOrdinalEraBoundary a owl:Class .
     sql:label "Seismic Surveys: Coordinates (table: seis_acquisition_coordinates_inc_turnarea)" ;
     sql:table "seis_acquisition_coordinates_inc_turnarea" ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :degreesEW ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :polygonPointNo ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateSyncNPD ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :minutesEW ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :coordinateForSurvey ;
             owl:someValuesFrom :SeismicSurvey ],
         [ a owl:Restriction ;
-            owl:onProperty :degreesEW ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :secondsEW ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :secondsNS ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :degreesNS ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :polygonPointNo ;
+            owl:onProperty :secondsNS ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :minutesNS ;
@@ -7262,17 +7262,17 @@ ptl:ProductionLicenceLicensee a owl:Class ;
     sql:label "Production Licence: Petroleum register, Licensees (table: licence_petreg_licence_licencee)" ;
     sql:table "licence_petreg_licence_licencee" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty ptl:licenceeForLicence ;
-            owl:someValuesFrom :ProductionLicence ],
-        [ a owl:Restriction ;
             owl:onProperty ptl:licenseeInterest ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty ptl:licenceLicenceeCompany ;
             owl:someValuesFrom :Company ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateSyncNPD ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty ptl:licenceeForLicence ;
+            owl:someValuesFrom :ProductionLicence ],
         :Licensee .
 
 ptl:TUFLicensee a owl:Class ;
@@ -7280,14 +7280,14 @@ ptl:TUFLicensee a owl:Class ;
     sql:label "Transportation and Utilization Facilities: Petroleum register, Licensees (table: tuf_petreg_licence_licencee)" ;
     sql:table "tuf_petreg_licence_licencee" ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ptl:licenseeInterest ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty ptl:TUFLicenceeCompany ;
             owl:someValuesFrom :Company ],
-        [ a owl:Restriction ;
-            owl:onProperty ptl:licenseeInterest ;
-            owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty ptl:TUFLicenceeForTUF ;
             owl:someValuesFrom ptl:TUFacility ],
@@ -8237,22 +8237,22 @@ isc:FormationOfEarth a gtrs-30:TimeOrdinalEraBoundary,
     sql:label "APA (Awards in predefined areas) net areas. (table: apaAreaNet)" ;
     sql:table "apaAreaNet" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :quadrantLocation ;
-            owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
             owl:onProperty geo:asWKT ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :blockId ;
-            owl:someValuesFrom rdfs:Literal ],
+            owl:onProperty :quadrantLocation ;
+            owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
             owl:onProperty :provinceLocation ;
             owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
-            owl:onProperty :npdPageURL ;
+            owl:onProperty :blockLocation ;
             owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
-            owl:onProperty :blockLocation ;
+            owl:onProperty :blockId ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :npdPageURL ;
             owl:someValuesFrom owl:Thing ],
         :Area .
 
@@ -8261,17 +8261,17 @@ isc:FormationOfEarth a gtrs-30:TimeOrdinalEraBoundary,
     sql:label "Field: Status (table: field_activity_status_hst)" ;
     sql:table "field_activity_status_hst" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :dateStatusFrom ;
+            owl:onProperty :statusForField ;
+            owl:someValuesFrom :Field ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :status ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
+            owl:onProperty :dateStatusFrom ;
             owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :statusForField ;
-            owl:someValuesFrom :Field ],
         <http://www.ifomis.org/bfo/1.1/snap#Quality> .
 
 :Operator a owl:Class ;
@@ -8312,10 +8312,19 @@ isc:FormationOfEarth a gtrs-30:TimeOrdinalEraBoundary,
     sql:table "wellbore_shallow_all" ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-well" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :idNPD ;
+            owl:onProperty :dateUpdated ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :minutesNS ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreNamePart4 ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreEntryYear ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :minutesEW ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :wellboreTotalDepth ;
@@ -8324,73 +8333,64 @@ isc:FormationOfEarth a gtrs-30:TimeOrdinalEraBoundary,
             owl:onProperty :wellboreCompletionYear ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :shallowWellboreForLicence ;
-            owl:someValuesFrom :ProductionLicence ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreNamePart3 ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :utmEW ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :minutesEW ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreNamePart2 ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :decimalDegreesNS ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :secondsNS ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreWaterDepth ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreNamePart4 ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :name ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :utmZone ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :dateUpdated ;
+            owl:onProperty :idNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :wellboreNamePart1 ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :degreesEW ;
+            owl:onProperty :mainAreaLocation ;
+            owl:someValuesFrom owl:Thing ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :dateUpdatedMax ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :decimalDegreesEW ;
+            owl:onProperty :secondsNS ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :drillPermit ;
+            owl:onProperty :decimalDegreesNS ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :wellboreEntryYear ;
+            owl:onProperty :wellboreNamePart2 ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :utmNS ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :mainAreaLocation ;
-            owl:someValuesFrom owl:Thing ],
+            owl:onProperty :shallowWellboreForLicence ;
+            owl:someValuesFrom :ProductionLicence ],
         [ a owl:Restriction ;
             owl:onProperty :degreesNS ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
+            owl:onProperty :utmZone ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreNamePart3 ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreWaterDepth ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :secondsEW ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :drillPermit ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :degreesEW ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :decimalDegreesEW ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :utmEW ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :name ;
             owl:someValuesFrom rdfs:Literal ],
         :Wellbore .
 
@@ -8399,17 +8399,17 @@ isc:FormationOfEarth a gtrs-30:TimeOrdinalEraBoundary,
     sql:label "Transportation and Utilization Facilities: Operators (table: tuf_operator_hst)" ;
     sql:table "tuf_operator_hst" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :dateTUFOperatorValidFrom ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty ptl:TUFOperatorCompany ;
             owl:someValuesFrom :Company ],
         [ a owl:Restriction ;
-            owl:onProperty ptl:TUFOperatorForLicence ;
-            owl:someValuesFrom ptl:TUFacility ],
-        [ a owl:Restriction ;
             owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateTUFOperatorValidFrom ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty ptl:TUFOperatorForLicence ;
+            owl:someValuesFrom ptl:TUFacility ],
         :Operator .
 
 :WellboreCore a owl:Class ;
@@ -8417,17 +8417,17 @@ isc:FormationOfEarth a gtrs-30:TimeOrdinalEraBoundary,
     sql:label "Wellbore: Cores (table: wellbore_core)" ;
     sql:table "wellbore_core" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
+            owl:onProperty :isCoreSampleAvailable ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :isCoreSampleAvailable ;
+            owl:onProperty :coreNo ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :coreForWellbore ;
             owl:someValuesFrom :Wellbore ],
-        [ a owl:Restriction ;
-            owl:onProperty :coreNo ;
-            owl:someValuesFrom rdfs:Literal ],
         <http://www.ifomis.org/bfo/1.1/snap#Object> .
 
 :WellboreCorePhoto a owl:Class ;
@@ -8435,9 +8435,6 @@ isc:FormationOfEarth a gtrs-30:TimeOrdinalEraBoundary,
     sql:label "Wellbore: Core photos (table: wellbore_core_photo)" ;
     sql:table "wellbore_core_photo" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :corePhotoTitle ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :corePhotoURL ;
             owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
@@ -8446,19 +8443,22 @@ isc:FormationOfEarth a gtrs-30:TimeOrdinalEraBoundary,
         [ a owl:Restriction ;
             owl:onProperty :coreNo ;
             owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :corePhotoTitle ;
+            owl:someValuesFrom rdfs:Literal ],
         <http://www.ifomis.org/bfo/1.1/snap#Object> .
 
 :WellboreCoreSet a owl:Class ;
     sql:label "Wellbore Cores (extra table: wellbore_core)" ;
     sql:table "wellbore_core (ex)" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :coresTotalNo ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :coresForWellbore ;
             owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
             owl:onProperty :coresTotalLength ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :coresTotalNo ;
             owl:someValuesFrom rdfs:Literal ],
         <http://www.ifomis.org/bfo/1.1/snap#ObjectAggregate> .
 
@@ -8474,8 +8474,8 @@ isc:FormationOfEarth a gtrs-30:TimeOrdinalEraBoundary,
             owl:onProperty :stratumForWellbore ;
             owl:someValuesFrom :Wellbore ],
         [ a owl:Restriction ;
-            owl:onProperty :inLithostratigraphicUnit ;
-            owl:someValuesFrom owl:Thing ],
+            owl:onProperty :dateSyncNPD ;
+            owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :wellboreStratumBottomDepth ;
             owl:someValuesFrom rdfs:Literal ],
@@ -8483,8 +8483,8 @@ isc:FormationOfEarth a gtrs-30:TimeOrdinalEraBoundary,
             owl:onProperty :wellboreStratumTopDepth ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
+            owl:onProperty :inLithostratigraphicUnit ;
+            owl:someValuesFrom owl:Thing ],
         <http://www.ifomis.org/bfo/1.1/snap#Continuant> .
 
 :belongsToWell a owl:ObjectProperty ;
@@ -8690,16 +8690,13 @@ ptl:ProductionLicence a owl:Class ;
         "licence_petreg_licence_oper" ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-org" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty ptl:dateLicenceValidTo ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty ptl:dateAwarded ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty ptl:dateLicenceValidFrom ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty ptl:dateUpdatedMax ;
+            owl:onProperty ptl:name ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty ptl:dateAwarded ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty ptl:licenceOperatorCompany ;
@@ -8708,7 +8705,10 @@ ptl:ProductionLicence a owl:Class ;
             owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty ptl:name ;
+            owl:onProperty ptl:dateLicenceValidTo ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty ptl:dateUpdatedMax ;
             owl:someValuesFrom rdfs:Literal ],
         :Agent .
 
@@ -8861,7 +8861,106 @@ isc:BasePridoli a gts-30:GeochronologicBoundary,
     sql:table "wellbore_development_all" ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-well" ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :degreesNS ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreNamePart1 ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :developmentWellboreForLicence ;
+            owl:someValuesFrom :ProductionLicence ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreNamePart2 ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :utmNS ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :wellboreKellyBushElevation ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateUpdatedMax ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreEntryYear ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreNamePart4 ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :decimalDegreesEW ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :decimalDegreesNS ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateUpdated ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :mainAreaLocation ;
+            owl:someValuesFrom owl:Thing ],
+        [ a owl:Restriction ;
+            owl:onProperty :isMultilateral ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :drillingOperatorCompany ;
+            owl:someValuesFrom :Company ],
+        [ a owl:Restriction ;
+            owl:onProperty :belongsToWell ;
+            owl:someValuesFrom owl:Thing ],
+        [ a owl:Restriction ;
+            owl:onProperty :developmentWellboreForField ;
+            owl:someValuesFrom :Field ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreNamePart3 ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :minutesNS ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :reclassedFromWellbore ;
+            owl:someValuesFrom owl:Thing ],
+        [ a owl:Restriction ;
+            owl:onProperty :idNPD ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellOperator ;
+            owl:someValuesFrom :Company ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreCompletionYear ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :factMapURL ;
+            owl:someValuesFrom owl:Thing ],
+        [ a owl:Restriction ;
+            owl:onProperty :degreesEW ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreForDiscovery ;
+            owl:someValuesFrom :Discovery ],
+        [ a owl:Restriction ;
+            owl:onProperty :name ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :secondsNS ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreType ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :reclassedFromWellbore ;
+            owl:someValuesFrom :Wellbore ],
+        [ a owl:Restriction ;
+            owl:onProperty :drillPermit ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreLicensingActivity ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreTotalDepth ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreWaterDepth ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :utmZone ;
@@ -8870,121 +8969,22 @@ isc:BasePridoli a gts-30:GeochronologicBoundary,
             owl:onProperty :wellborePlotSymbol ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :isDiscoveryWellbore ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :utmEW ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :drillPermit ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreType ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :developmentWellboreForField ;
-            owl:someValuesFrom :Field ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreCompletionYear ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreNamePart4 ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :secondsEW ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :isMultilateral ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreForDiscovery ;
-            owl:someValuesFrom :Discovery ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreWaterDepth ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :decimalDegreesEW ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :drillingOperatorCompany ;
-            owl:someValuesFrom :Company ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellOperator ;
-            owl:someValuesFrom :Company ],
-        [ a owl:Restriction ;
-            owl:onProperty :dateUpdated ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :minutesEW ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreNamePart2 ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :reclassedFromWellbore ;
-            owl:someValuesFrom :Wellbore ],
-        [ a owl:Restriction ;
-            owl:onProperty :minutesNS ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :name ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :reclassedFromWellbore ;
-            owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
-            owl:onProperty :secondsNS ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreEntryYear ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :dateUpdatedMax ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreNamePart1 ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :mainAreaLocation ;
-            owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
-            owl:onProperty :factMapURL ;
-            owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
-            owl:onProperty :idNPD ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :developmentWellboreForLicence ;
-            owl:someValuesFrom :ProductionLicence ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreNamePart3 ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :decimalDegreesNS ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreTotalDepth ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :codeNS ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :degreesEW ;
+            owl:onProperty :utmEW ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :belongsToWell ;
-            owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
-            owl:onProperty :degreesNS ;
+            owl:onProperty :isDiscoveryWellbore ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
+            owl:onProperty :minutesEW ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :wellboreLicensingActivity ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :utmNS ;
+            owl:onProperty :secondsEW ;
             owl:someValuesFrom rdfs:Literal ],
         :Wellbore ;
     owl:disjointWith :ExplorationWellbore,
@@ -8995,20 +8995,20 @@ isc:BasePridoli a gts-30:GeochronologicBoundary,
     sql:label "Field: Licensees (table: field_licensee_hst)" ;
     sql:table "field_licensee_hst" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :dateFieldLicenseeFrom ;
+            owl:onProperty :dateFieldOwnerFrom ;
             owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :fieldLicensee ;
-            owl:someValuesFrom :Company ],
         [ a owl:Restriction ;
             owl:onProperty :licenseeForField ;
             owl:someValuesFrom :Field ],
         [ a owl:Restriction ;
-            owl:onProperty :dateFieldOwnerFrom ;
+            owl:onProperty :dateFieldLicenseeFrom ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :fieldLicensee ;
+            owl:someValuesFrom :Company ],
         [ a owl:Restriction ;
             owl:onProperty :companyShare ;
             owl:someValuesFrom rdfs:Literal ],
@@ -9019,17 +9019,17 @@ isc:BasePridoli a gts-30:GeochronologicBoundary,
     sql:label "Field: Operators (table: field_operator_hst)" ;
     sql:table "field_operator_hst" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :operatorForField ;
-            owl:someValuesFrom :Field ],
+            owl:onProperty :dateSyncNPD ;
+            owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :dateFieldOperatorFrom ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :fieldOperator ;
             owl:someValuesFrom :Company ],
+        [ a owl:Restriction ;
+            owl:onProperty :operatorForField ;
+            owl:someValuesFrom :Field ],
         :Operator .
 
 :ProductionLicenceLicensee a owl:Class ;
@@ -9040,17 +9040,17 @@ isc:BasePridoli a gts-30:GeochronologicBoundary,
             owl:onProperty :licenseeForLicence ;
             owl:someValuesFrom :ProductionLicence ],
         [ a owl:Restriction ;
-            owl:onProperty :licenceLicensee ;
-            owl:someValuesFrom :Company ],
+            owl:onProperty :licenseeInterest ;
+            owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :licenseeInterest ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :dateLicenseeValidFrom ;
             owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :licenceLicensee ;
+            owl:someValuesFrom :Company ],
         :Licensee .
 
 :ProductionLicenceStatus a owl:Class ;
@@ -9059,6 +9059,9 @@ isc:BasePridoli a gts-30:GeochronologicBoundary,
     sql:table "licence_phase_hst" ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-org" ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :statusForLicence ;
+            owl:someValuesFrom :ProductionLicence ],
+        [ a owl:Restriction ;
             owl:onProperty :status ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
@@ -9070,9 +9073,6 @@ isc:BasePridoli a gts-30:GeochronologicBoundary,
         [ a owl:Restriction ;
             owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :statusForLicence ;
-            owl:someValuesFrom :ProductionLicence ],
         <http://www.ifomis.org/bfo/1.1/snap#Quality> .
 
 :decimalDegreesEW a owl:DatatypeProperty ;
@@ -9577,38 +9577,38 @@ isc:Present a gtrs-30:TimeOrdinalEraBoundary,
     sql:table "facility_fixed" ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-facility" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :isSurfaceFacility ;
-            owl:someValuesFrom rdfs:Literal ],
+            owl:onProperty :factMapURL ;
+            owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
+            owl:onProperty :factPageURL ;
+            owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
-            owl:onProperty :facilityType ;
+            owl:onProperty :codeEW ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :idNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :status ;
+            owl:onProperty :codeNS ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :factPageURL ;
-            owl:someValuesFrom owl:Thing ],
+            owl:onProperty :facilityType ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :status ;
+            owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :waterDepth ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :codeNS ;
+            owl:onProperty :isSurfaceFacility ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :name ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :codeEW ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :factMapURL ;
-            owl:someValuesFrom owl:Thing ],
         :Facility .
 
 :Licensee a owl:Class ;
@@ -9626,16 +9626,7 @@ isc:Present a gtrs-30:TimeOrdinalEraBoundary,
     sql:table "licence_task" ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-org" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :dateTaskExpiry ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :name ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :status ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :taskID ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :taskForLicence ;
@@ -9644,8 +9635,17 @@ isc:Present a gtrs-30:TimeOrdinalEraBoundary,
             owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
+            owl:onProperty :dateTaskExpiry ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :taskForCompany ;
             owl:someValuesFrom :Company ],
+        [ a owl:Restriction ;
+            owl:onProperty :name ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :taskID ;
+            owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :taskType ;
             owl:someValuesFrom rdfs:Literal ],
@@ -9656,20 +9656,20 @@ isc:Present a gtrs-30:TimeOrdinalEraBoundary,
     sql:label "Transportation and Utilization Facilities: Owners (table: tuf_owner_hst)" ;
     sql:table "tuf_owner_hst" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :dateTUFOwnerValidFrom ;
-            owl:someValuesFrom rdfs:Literal ],
+            owl:onProperty ptl:TUFOwnerForLicence ;
+            owl:someValuesFrom ptl:TUFacility ],
         [ a owl:Restriction ;
             owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :TUFOwnerShare ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty ptl:TUFOwnerCompany ;
             owl:someValuesFrom :Company ],
         [ a owl:Restriction ;
-            owl:onProperty ptl:TUFOwnerForLicence ;
-            owl:someValuesFrom ptl:TUFacility ],
+            owl:onProperty :dateTUFOwnerValidFrom ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :TUFOwnerShare ;
+            owl:someValuesFrom rdfs:Literal ],
         :Owner .
 
 :dateUpdated a owl:DatatypeProperty ;
@@ -10075,14 +10075,8 @@ isc:Paleoarchean a gts-30:GeochronologicEra,
     sql:label "Wellbore: Lithostratigraphy (extra table: wellbore_formation_top)" ;
     sql:table "wellbore_formation_top (ex)" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
+            owl:onProperty :dateUpdated ;
             owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :stratigraphicParent ;
-            owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
-            owl:onProperty :geochronologicEra ;
-            owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
             owl:onProperty :stratigraphicLevel ;
             owl:someValuesFrom rdfs:Literal ],
@@ -10090,8 +10084,14 @@ isc:Paleoarchean a gts-30:GeochronologicEra,
             owl:onProperty :idNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :dateUpdated ;
+            owl:onProperty :geochronologicEra ;
+            owl:someValuesFrom owl:Thing ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :stratigraphicParent ;
+            owl:someValuesFrom owl:Thing ],
         <http://www.ifomis.org/bfo/1.1/snap#Site> .
 
 :Survey a owl:Class ;
@@ -10107,10 +10107,19 @@ isc:Paleoarchean a gts-30:GeochronologicEra,
     sql:label "Wellbore: Documents (table: wellbore_document)" ;
     sql:table "wellbore_document" ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :documentFormat ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :documentURL ;
             owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
             owl:onProperty :documentName ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :documentSize ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :documentType ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :dateSyncNPD ;
@@ -10118,15 +10127,6 @@ isc:Paleoarchean a gts-30:GeochronologicEra,
         [ a owl:Restriction ;
             owl:onProperty :documentForWellbore ;
             owl:someValuesFrom :Wellbore ],
-        [ a owl:Restriction ;
-            owl:onProperty :documentType ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :documentSize ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :documentFormat ;
-            owl:someValuesFrom rdfs:Literal ],
         <http://www.ifomis.org/bfo/1.1/snap#Continuant> .
 
 :status a owl:DatatypeProperty ;
@@ -10464,14 +10464,14 @@ isc:Tonian a gts-30:GeochronologicEra,
     sql:table "wellbore_npdid_overview (ex)" ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-well" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :name ;
-            owl:someValuesFrom xsd:string ],
+            owl:onProperty :dateSyncNPD ;
+            owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :wellType ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
+            owl:onProperty :name ;
+            owl:someValuesFrom xsd:string ],
         <http://www.ifomis.org/bfo/1.1/snap#Continuant> .
 
 :WellboreCasingAndLeakoffTest a owl:Class ;
@@ -10479,19 +10479,19 @@ isc:Tonian a gts-30:GeochronologicEra,
     sql:label "Wellbore: Casing and leak-off tests (table: wellbore_casing_and_lot)" ;
     sql:table "wellbore_casing_and_lot" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :casingDepth ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :LOTMudDensity ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :LOTForWellbore ;
             owl:someValuesFrom :Wellbore ],
         [ a owl:Restriction ;
+            owl:onProperty :dateSyncNPD ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :wellboreHoleDepth ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :casingDepth ;
             owl:someValuesFrom rdfs:Literal ],
         <http://www.ifomis.org/bfo/1.1/snap#Continuant> .
 
@@ -10500,22 +10500,22 @@ isc:Tonian a gts-30:GeochronologicEra,
     sql:label "Wellbore: Drilling mud (table: wellbore_mud)" ;
     sql:table "wellbore_mud" ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :mudWeight ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :mudYieldPoint ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :mudTestForWellbore ;
             owl:someValuesFrom :Wellbore ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
+            owl:onProperty :mudViscosity ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :mudMeasuredDepth ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :mudWeight ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :mudViscosity ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         <http://www.ifomis.org/bfo/1.1/snap#Continuant> .
 
@@ -12096,13 +12096,13 @@ isc:Zanclean a gts-30:GeochronologicEra,
             owl:onProperty :oilSampleTestForWellbore ;
             owl:someValuesFrom :Wellbore ],
         [ a owl:Restriction ;
-            owl:onProperty :oilSampleBottomDepth ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :oilSampleTopDepth ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :dateSyncNPD ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :oilSampleBottomDepth ;
             owl:someValuesFrom rdfs:Literal ],
         <http://www.ifomis.org/bfo/1.1/snap#Continuant> .
 
@@ -12456,25 +12456,25 @@ ptl:TUFacility a owl:Class ;
     sql:table "tuf_petreg_licence",
         "tuf_petreg_licence_oper" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty ptl:dateUpdatedMax ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty ptl:TUFOperatorCompany ;
-            owl:someValuesFrom :Company ],
-        [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :name ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :idNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty ptl:dateLicenceValidFrom ;
+            owl:onProperty :dateSyncNPD ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty ptl:dateUpdatedMax ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty ptl:dateLicenceValidTo ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty ptl:TUFOperatorCompany ;
+            owl:someValuesFrom :Company ],
+        [ a owl:Restriction ;
+            owl:onProperty ptl:dateLicenceValidFrom ;
             owl:someValuesFrom rdfs:Literal ],
         :Facility .
 
@@ -12821,34 +12821,34 @@ isc:UpperPennsylvanian a gts-30:GeochronologicEra,
     sql:label "Main pipelines. The dataset contains not infield pipelines. (table: pipLine)" ;
     sql:table "pipLine" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :pipelineDimension ;
-            owl:someValuesFrom rdfs:Literal ],
+            owl:onProperty :pipelineFromFacility ;
+            owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
             owl:onProperty :name ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :pipelineToFacility ;
-            owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
-            owl:onProperty :currentStatus ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :pipelineFromFacility ;
-            owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
             owl:onProperty :pipelineOperator ;
             owl:someValuesFrom :Company ],
         [ a owl:Restriction ;
-            owl:onProperty :pipelineMainGrouping ;
+            owl:onProperty :idNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :idNPD ;
+            owl:onProperty :pipelineDimension ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :currentStatus ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :pipelineMedium ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty geo:asWKT ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :pipelineToFacility ;
+            owl:someValuesFrom owl:Thing ],
+        [ a owl:Restriction ;
+            owl:onProperty :pipelineMainGrouping ;
             owl:someValuesFrom rdfs:Literal ],
         :Facility .
 
@@ -13171,23 +13171,23 @@ gts-30:StandardGlobalNumericalAge a owl:Class .
             owl:onProperty :name ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :idNPD ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :dateApproved ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :dateBaaValidFrom ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :factPageURL ;
             owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
+            owl:onProperty :idNPD ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateSyncNPD ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :baaOperatorCompany ;
             owl:someValuesFrom :Company ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateApproved ;
+            owl:someValuesFrom rdfs:Literal ],
         :Agent .
 
 :WellboreDrillStemTest a owl:Class ;
@@ -13198,28 +13198,16 @@ gts-30:StandardGlobalNumericalAge a owl:Class .
             owl:onProperty :DSTDepthTo ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :DSTFinalShutInPressure ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :DSTForWellbore ;
             owl:someValuesFrom :Wellbore ],
         [ a owl:Restriction ;
-            owl:onProperty :DSTOilDensity ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :DSTGasDensity ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :DSTBottomHolePressure ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :DSTGasProducedRate ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :DSTGasOilRelation ;
+            owl:onProperty :DSTOilDensity ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :DSTFinalFlowPressure ;
@@ -13231,10 +13219,22 @@ gts-30:StandardGlobalNumericalAge a owl:Class .
             owl:onProperty :DSTTestNo ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :DSTChokeSize ;
+            owl:onProperty :DSTFinalShutInPressure ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :DSTGasDensity ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :DSTGasOilRelation ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :DSTDepthFrom ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :DSTChokeSize ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :DSTBottomHolePressure ;
             owl:someValuesFrom rdfs:Literal ],
         <http://www.ifomis.org/bfo/1.1/snap#Continuant> .
 
@@ -13299,29 +13299,41 @@ isc:Quaternary a gts-30:GeochronologicEra,
             owl:onProperty :dateUpdatedMax ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :wellboreType ;
+            owl:onProperty :wellOperator ;
+            owl:someValuesFrom :Company ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreForDiscovery ;
+            owl:someValuesFrom :Discovery ],
+        [ a owl:Restriction ;
+            owl:onProperty :reclassedFromWellbore ;
+            owl:someValuesFrom :Wellbore ],
+        [ a owl:Restriction ;
+            owl:onProperty :explorationWellboreForField ;
+            owl:someValuesFrom :Field ],
+        [ a owl:Restriction ;
+            owl:onProperty :drillPermit ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
+            owl:onProperty :wellboreDrillingDays ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :idNPD ;
+            owl:onProperty :decimalDegreesEW ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :codeNS ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellborePlannedPurpose ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :degreesEW ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :factMapURL ;
             owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
-            owl:onProperty :mainAreaLocation ;
+            owl:onProperty :drillingFacility ;
             owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
-            owl:onProperty :degreesEW ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :isDiscoveryWellbore ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreEntryYear ;
-            owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :drillingOperatorCompany ;
             owl:someValuesFrom :Company ],
@@ -13329,88 +13341,19 @@ isc:Quaternary a gts-30:GeochronologicEra,
             owl:onProperty :isMultilateral ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :wellboreNamePart4 ;
+            owl:onProperty :isDiscoveryWellbore ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :wellOperator ;
-            owl:someValuesFrom :Company ],
-        [ a owl:Restriction ;
-            owl:onProperty :degreesNS ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreDrillingDays ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :name ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellborePlannedPurpose ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :secondsEW ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :wellboreCompletionYear ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :wellboreKellyBushElevation ;
+            owl:onProperty :secondsEW ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :utmNS ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :codeNS ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :drillPermit ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :utmZone ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :minutesNS ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellborePlotSymbol ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreTotalDepth ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :drillingFacility ;
-            owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
-            owl:onProperty :reclassedFromWellbore ;
-            owl:someValuesFrom :Wellbore ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreWaterDepth ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreLicensingActivity ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreForDiscovery ;
-            owl:someValuesFrom :Discovery ],
-        [ a owl:Restriction ;
-            owl:onProperty :explorationWellboreForLicence ;
-            owl:someValuesFrom :ProductionLicence ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellborePurpose ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :secondsNS ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :dateUpdated ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :decimalDegreesNS ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :isReentryWellbore ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :decimalDegreesEW ;
+            owl:onProperty :wellboreNamePart1 ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :belongsToWell ;
@@ -13419,25 +13362,82 @@ isc:Quaternary a gts-30:GeochronologicEra,
             owl:onProperty :utmEW ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :reclassedFromWellbore ;
-            owl:someValuesFrom owl:Thing ],
+            owl:onProperty :name ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :decimalDegreesNS ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :isReentryWellbore ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreNamePart4 ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :utmZone ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreKellyBushElevation ;
+            owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :factPageURL ;
             owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
-            owl:onProperty :wellboreNamePart2 ;
+            owl:onProperty :wellboreEntryYear ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :idNPD ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :utmNS ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :codeEW ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :secondsNS ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellborePurpose ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :reclassedFromWellbore ;
+            owl:someValuesFrom owl:Thing ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateUpdated ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :minutesEW ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :explorationWellboreForField ;
-            owl:someValuesFrom :Field ],
-        [ a owl:Restriction ;
-            owl:onProperty :wellboreNamePart1 ;
+            owl:onProperty :wellboreWaterDepth ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :codeEW ;
+            owl:onProperty :wellboreLicensingActivity ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :degreesNS ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :explorationWellboreForLicence ;
+            owl:someValuesFrom :ProductionLicence ],
+        [ a owl:Restriction ;
+            owl:onProperty :minutesNS ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellborePlotSymbol ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :mainAreaLocation ;
+            owl:someValuesFrom owl:Thing ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreType ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreNamePart2 ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :wellboreTotalDepth ;
             owl:someValuesFrom rdfs:Literal ],
         :Wellbore ;
     owl:disjointWith :ShallowWellbore .
@@ -13653,32 +13653,32 @@ isc:Mississippian a gts-30:GeochronologicEra,
     sql:table "discovery" ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-prod" ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :factMapURL ;
+            owl:someValuesFrom owl:Thing ],
+        [ a owl:Restriction ;
             owl:onProperty :includedInField ;
             owl:someValuesFrom :Field ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :status ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :name ;
+            owl:onProperty :discoveryYear ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :factPageURL ;
             owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
-            owl:onProperty :discoveryYear ;
+            owl:onProperty :name ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :status ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :idNPD ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :discoveryWellbore ;
             owl:someValuesFrom :Wellbore ],
-        [ a owl:Restriction ;
-            owl:onProperty :factMapURL ;
-            owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
-            owl:onProperty :idNPD ;
-            owl:someValuesFrom rdfs:Literal ],
         <http://www.ifomis.org/bfo/1.1/snap#Continuant> .
 
 isc:Pennsylvanian a gts-30:GeochronologicEra,
@@ -14065,31 +14065,31 @@ isc:UpperCretaceous a gts-30:GeochronologicEra,
     sql:table "seis_acquisition" ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-seismic" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :mainAreaLocation ;
-            owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
-            owl:onProperty :name ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :reportingCompany ;
             owl:someValuesFrom :Company ],
         [ a owl:Restriction ;
-            owl:onProperty :surveyType ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :dateSurveyPlannedStart ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
+            owl:onProperty :mainAreaLocation ;
+            owl:someValuesFrom owl:Thing ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateSurveyPlannedCompleted ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :idNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :currentStatus ;
+            owl:onProperty :surveyType ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSurveyPlannedCompleted ;
+            owl:onProperty :name ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :currentStatus ;
             owl:someValuesFrom rdfs:Literal ],
         :Survey .
 
@@ -14338,32 +14338,32 @@ isc:Jurassic a gts-30:GeochronologicEra,
     sql:table "field" ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-prod" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :factPageURL ;
-            owl:someValuesFrom owl:Thing ],
-        [ a owl:Restriction ;
-            owl:onProperty :status ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :currentFieldOperator ;
             owl:someValuesFrom :Company ],
+        [ a owl:Restriction ;
+            owl:onProperty :idNPD ;
+            owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :discoveryWellbore ;
             owl:someValuesFrom :Wellbore ],
         [ a owl:Restriction ;
-            owl:onProperty :currentFieldOwner ;
-            owl:someValuesFrom :ProductionLicence ],
-        [ a owl:Restriction ;
-            owl:onProperty :idNPD ;
+            owl:onProperty :status ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :name ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
+            owl:onProperty :currentFieldOwner ;
+            owl:someValuesFrom :ProductionLicence ],
         [ a owl:Restriction ;
             owl:onProperty :factMapURL ;
             owl:someValuesFrom owl:Thing ],
+        [ a owl:Restriction ;
+            owl:onProperty :factPageURL ;
+            owl:someValuesFrom owl:Thing ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateSyncNPD ;
+            owl:someValuesFrom rdfs:Literal ],
         <http://www.ifomis.org/bfo/1.1/snap#IndependentContinuant> .
 
 isc:Cambrian a gts-30:GeochronologicEra,
@@ -14458,31 +14458,31 @@ isc:Precambrian a gts-30:GeochronologicEra,
     sql:table "licence" ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-org" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :dateLicenceValidTo ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :factPageURL ;
             owl:someValuesFrom owl:Thing ],
         [ a owl:Restriction ;
-            owl:onProperty :originalAreaSize ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :licensingActivityName ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :isActive ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateSyncNPD ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :originalAreaSize ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :name ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :dateLicenceGranted ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :idNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
+            owl:onProperty :dateLicenceValidTo ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateLicenceGranted ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :licensingActivityName ;
             owl:someValuesFrom rdfs:Literal ],
         :Agent .
 
@@ -14690,16 +14690,16 @@ geo:SpatialObject a owl:Class ;
     sql:table "company" ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-org" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :shortName ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :dateSyncNPD ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :isCurrentLicenceLicensee ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
+            owl:onProperty :isFormerLicenceOperator ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
             owl:onProperty :isCurrentLicenceOperator ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
             owl:onProperty :idNPD ;
@@ -14708,10 +14708,10 @@ geo:SpatialObject a owl:Class ;
             owl:onProperty :name ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :isFormerLicenceLicensee ;
+            owl:onProperty :shortName ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :isFormerLicenceOperator ;
+            owl:onProperty :isFormerLicenceLicensee ;
             owl:someValuesFrom rdfs:Literal ],
         :Agent .
 
@@ -14723,19 +14723,19 @@ geo:SpatialObject a owl:Class ;
     rdfs:isDefinedBy "http://sws.ifi.uio.no/vocab/version/20130919/npd-well" ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty :name ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:onProperty :belongsToWell ;
+            owl:someValuesFrom owl:Thing ],
+        [ a owl:Restriction ;
+            owl:onProperty :name ;
             owl:someValuesFrom xsd:string ],
         [ a owl:Restriction ;
             owl:onProperty :dateSyncNPD ;
             owl:someValuesFrom rdfs:Literal ],
         [ a owl:Restriction ;
-            owl:onProperty :name ;
-            owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
             owl:onProperty :idNPD ;
             owl:someValuesFrom rdfs:Literal ],
-        [ a owl:Restriction ;
-            owl:onProperty :belongsToWell ;
-            owl:someValuesFrom owl:Thing ],
         <http://www.ifomis.org/bfo/1.1/snap#Continuant> .
 
 geometry:Point a owl:Class .

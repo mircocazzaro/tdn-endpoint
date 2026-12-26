@@ -141,13 +141,13 @@
   "id": "q26",
   "title": "NPD benchmark query 26",
   "category": "filter",
-  "sparql": "PREFIX : <http://sws.ifi.uio.no/vocab/npd-v2#> \nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> \nPREFIX npd: <http://sws.ifi.uio.no/data/npd-v2/> \nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#> \nPREFIX owl: <http://www.w3.org/2002/07/owl#> \nPREFIX nlx: <http://sws.ifi.uio.no/data/norlex/> \nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> \nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> \nSELECT DISTINCT ?licensee ?date ?interest   \nWHERE {\n  ?licensee npdv:licenseeForLicence ?licence;\n\t    npdv:dateLicenseeValidFrom ?date;\n     npdv:licenseeInterest ?interest.\n  FILTER(?date > \"1996-01-01\"^^xsd:date)\n}"
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> \nPREFIX npd: <http://sws.ifi.uio.no/data/npd-v2/> \nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#> \nPREFIX owl: <http://www.w3.org/2002/07/owl#> \nPREFIX nlx: <http://sws.ifi.uio.no/data/norlex/> \nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> \nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> \nSELECT DISTINCT ?licensee ?date ?interest   \nWHERE {\n  ?licensee npdv:licenseeForLicence ?licence;\n\t    npdv:dateLicenseeValidFrom ?date;\n     npdv:licenseeInterest ?interest.\n  FILTER(?date > \"1996-01-01\"^^xsd:date)\n}"
  },
  {
   "id": "q27",
   "title": "NPD benchmark query 27",
   "category": "filter",
-  "sparql": "PREFIX : <http://sws.ifi.uio.no/vocab/npd-v2#> \nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> \nPREFIX npd: <http://sws.ifi.uio.no/data/npd-v2/> \nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#> \nPREFIX owl: <http://www.w3.org/2002/07/owl#> \nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> \nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> \n\nSELECT DISTINCT ?licensee ?date ?interest ?cName    \nWHERE {\n  ?licensee npdv:licenseeForLicence ?licence.\n  ?licensee npdv:dateLicenseeValidFrom ?date.\n  ?licensee npdv:licenseeInterest ?interest;\n\t    npdv:licenceLicensee ?company.\n  ?company npdv:name ?cName.\n  \n  FILTER(?date > \"2005-01-01\"^^xsd:date)\n}"
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> \nPREFIX npd: <http://sws.ifi.uio.no/data/npd-v2/> \nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#> \nPREFIX owl: <http://www.w3.org/2002/07/owl#> \nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> \nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> \n\nSELECT DISTINCT ?licensee ?date ?interest ?cName    \nWHERE {\n  ?licensee npdv:licenseeForLicence ?licence.\n  ?licensee npdv:dateLicenseeValidFrom ?date.\n  ?licensee npdv:licenseeInterest ?interest;\n\t    npdv:licenceLicensee ?company.\n  ?company npdv:name ?cName.\n  \n  FILTER(?date > \"2005-01-01\"^^xsd:date)\n}"
  },
  {
   "id": "q28",
@@ -171,6 +171,6 @@
   "id": "q31",
   "title": "NPD benchmark query 31",
   "category": "order+filter",
-  "sparql": "PREFIX : <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX npd: <http://sws.ifi.uio.no/data/npd-v2/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT *\nWHERE { \n  ?f a npdv:Facility ;\n      npdv:name ?facility ;\n      npdv:registeredInCountry ?country;\n      npdv:idNPD ?id . \n   ?w npdv:productionFacility ?f.\n   ?w rdf:type                      npdv:Wellbore ;\n      npdv:name                     ?wellbore ;\n      npdv:wellboreCompletionYear   ?year ;\n      npdv:drillingOperatorCompany  [ npdv:name ?company ] \nFILTER (?id > \"0\"^^xsd:integer)\n}\nORDER BY ?facility"
+  "sparql": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX npd: <http://sws.ifi.uio.no/data/npd-v2/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX npdv: <http://sws.ifi.uio.no/vocab/npd-v2#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT *\nWHERE { \n  ?f a npdv:Facility ;\n      npdv:name ?facility ;\n      npdv:registeredInCountry ?country;\n      npdv:idNPD ?id . \n   ?w npdv:productionFacility ?f.\n   ?w rdf:type                      npdv:Wellbore ;\n      npdv:name                     ?wellbore ;\n      npdv:wellboreCompletionYear   ?year ;\n      npdv:drillingOperatorCompany  [ npdv:name ?company ] \nFILTER (?id > \"0\"^^xsd:integer)\n}\nORDER BY ?facility"
  }
 ]

@@ -83,16 +83,17 @@ def v1_rows(result):
         return None
     if result["form"] == "ASK":
         return [[]] if result["boolean"] else []
+    order = sorted(range(len(result["vars"])), key=lambda i: result["vars"][i])     # SELECT * lists the columns in an order of its own
     rows = []
     for r in result["rows"]:
-        rows += [[plain(c) for c in r["cells"]]] * r["count"]
+        rows += [[plain(r["cells"][i]) for i in order]] * r["count"]
     return rows
 
 
 def sparql_json_rows(data):
     if "boolean" in data:
         return [[]] if data["boolean"] else []
-    head = data.get("head", {}).get("vars", [])
+    head = sorted(data.get("head", {}).get("vars", []))
     return [[plain(b.get(v)) for v in head] for b in data.get("results", {}).get("bindings", [])]
 
 
