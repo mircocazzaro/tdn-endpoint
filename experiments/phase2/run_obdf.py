@@ -180,13 +180,21 @@ def med(runs, key):
 
 
 out = []
+def log(msg):
+    print(f"   .. {msg}", file=sys.stderr, flush=True)
+
+
 for q in queries:
+    t_q = time.monotonic()
     glob = canon(oracle.global_answer(fed, q["query"], True))
+    log(f"{q['id']}: oracle {time.monotonic() - t_q:.1f} s, {len(glob)} rows")
     rec = {"v1": [], "obdf": []}
     last = {}
     for i in range(a.warmup + a.repeat):
         r1, rows1 = one_v1(q["sparql"])
+        log(f"{q['id']}: run {i + 1} HDN {r1['wall_ms']:.0f} ms (Central {r1['central_ms'].get('algebra_ms')} ms algebra, {r1['central_ms'].get('expanded_rows')} rows)")
         r2, rows2 = one_obdf(q["sparql"])
+        log(f"{q['id']}: run {i + 1} OBDF {r2['wall_ms']:.0f} ms")
         last = {"v1": canon(rows1), "obdf": canon(rows2)}
         if i >= a.warmup:
             rec["v1"].append(r1)
