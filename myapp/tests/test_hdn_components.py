@@ -83,12 +83,48 @@ class UnplannableTests(SimpleTestCase):
     def test_property_path_is_outside_the_fragment(self):
         self.check("SELECT ?x WHERE { ?x <urn:a>/<urn:b> ?y }")
 
-    def test_blank_node_pattern_is_outside_the_fragment(self):
-        self.check("SELECT ?x WHERE { ?x <urn:a> [ <urn:b> ?y ] }")
+    def test_a_reserved_variable_name_is_outside_the_fragment(self):
+        self.check("SELECT ?x WHERE { ?x <urn:a> ?_bn_b0_0 }")
 
     def test_syntax_error_and_non_select_forms(self):
         self.check("SELECT ?x WHERE { ?x <urn:a> ")
         self.check("CONSTRUCT { ?x <urn:a> ?y } WHERE { ?x <urn:a> ?y }")
+
+
+class BlankNodeTests(SimpleTestCase):
+    """A blank node of a pattern is a variable that cannot be selected: the plan names it, the same way every time."""
+    Q = "PREFIX t: <urn:t:> SELECT ?x ?d WHERE { ?x t:variant ?v . [] t:takes ?d . }"
+    STAR = "PREFIX t: <urn:t:> SELECT * WHERE { ?x t:variant ?v . [] t:takes ?d . }"
+    G = ("@prefix t: <urn:t:> . <urn:a> t:variant <urn:v> . <urn:b> t:takes <urn:r> . "
+         "<urn:c> t:takes <urn:r> . <urn:d> t:takes <urn:s> .")
+
+    def plan(self, query):
+        return hdn_planner.plan_query(query, hdn_planner.Profile())
+
+    def test_the_plan_is_the_same_on_every_translation(self):
+        digests = {hc.plan_digest(self.plan(self.Q)) for _ in range(5)}
+        self.assertEqual(len(digests), 1)
+        atoms = {a["id"]: a["pattern"][0] for a in self.plan(self.Q)["bgps"][0]["atoms"]}
+        self.assertIn({"type": "var", "value": "_bn_b0_0"}, atoms.values())
+
+    def test_the_blank_node_is_not_exported_but_its_solutions_are_counted(self):
+        plan = self.plan(self.Q)
+        for comp in plan["components"]:
+            self.assertFalse([v for v in comp["vars"] if v.startswith(hc.ANONYMOUS_PREFIX)])
+        comp = next(c for c in plan["components"] if c["vars"] == ["d"])
+        rows = json.loads(graph_of(self.G).query(hdn_planner.component_query(plan, comp)).serialize(format="json"))
+        self.assertEqual([b["d"]["value"] for b in rows["results"]["bindings"]], ["urn:r", "urn:r", "urn:s"])
+
+    def test_select_star_does_not_project_it(self):
+        plan = self.plan(self.STAR)
+        projected = {v for c in plan["components"] for v in c["vars"]}
+        self.assertFalse([v for v in projected if v.startswith(hc.ANONYMOUS_PREFIX)])
+
+    def test_two_blank_nodes_get_two_names_and_a_reused_one_keeps_its_name(self):
+        q = "PREFIX t: <urn:t:> SELECT ?x WHERE { ?x t:p [ t:q ?y ] . ?x t:r [] . }"
+        names = sorted({t["value"] for a in self.plan(q)["bgps"][0]["atoms"] for t in a["pattern"]
+                        if t["type"] == "var" and t["value"].startswith(hc.ANONYMOUS_PREFIX)})
+        self.assertEqual(names, ["_bn_b0_0", "_bn_b0_1"])
 
 
 class DecoderRejectionTests(SimpleTestCase):
